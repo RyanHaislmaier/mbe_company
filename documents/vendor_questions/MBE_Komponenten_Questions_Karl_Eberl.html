@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBE-Komponenten Technical Questions - OCTOPLUS 800</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e3a5f;
+            --accent: #0ea5e9;
+            --accent-light: #38bdf8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --critical: #dc2626;
+            --critical-bg: #fef2f2;
+            --important: #f59e0b;
+            --important-bg: #fffbeb;
+            --standard: #22c55e;
+            --standard-bg: #f0fdf4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        header .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .meta-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-block .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .meta-block .value {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .meta-block a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        .meta-block a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section Navigation */
+        .section-nav {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-nav h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-grid a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-grid a:hover {
+            background: white;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14,165,233,0.15);
+        }
+
+        .nav-grid a .num {
+            width: 28px;
+            height: 28px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .nav-grid a:hover .num {
+            background: var(--accent);
+        }
+
+        /* Question Sections */
+        .section {
+            background: var(--card);
+            border-radius: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-header h2 .section-num {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .section-count {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .section-context {
+            background: linear-gradient(90deg, #f0f9ff 0%, #f8fafc 100%);
+            padding: 20px 32px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Question List */
+        .question-list {
+            padding: 8px 0;
+        }
+
+        .question-item {
+            display: grid;
+            grid-template-columns: 90px 100px 1fr;
+            gap: 20px;
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: background 0.2s;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-item:hover {
+            background: #fafbfc;
+        }
+
+        .q-id {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .priority {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .priority.critical {
+            background: var(--critical-bg);
+            color: var(--critical);
+            border: 1px solid #fecaca;
+        }
+
+        .priority.important {
+            background: var(--important-bg);
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .priority.standard {
+            background: var(--standard-bg);
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .q-content {
+            line-height: 1.7;
+        }
+
+        .q-text {
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .q-ref {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+        }
+
+        .q-ref a {
+            color: var(--accent);
+        }
+
+        .q-answer {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #166534;
+            border-left: 3px solid var(--standard);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        /* Print */
+        @media print {
+            .section-nav { display: none; }
+            header { break-after: avoid; }
+            .section { break-inside: avoid; }
+            body { background: white; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 40px 24px; }
+            header h1 { font-size: 1.75rem; }
+            .question-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .q-id, .priority { width: fit-content; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Technical Questions for Dr. Karl Eberl</h1>
+            <p class="subtitle">MBE-Komponenten GmbH - OCTOPLUS 800 (8" / 200mm) Platform Evaluation</p>
+            <div class="header-meta">
+                <div class="meta-block">
+                    <span class="label">Contact</span>
+                    <span class="value">+49 7033 6937-0</span>
+                </div>
+                <div class="meta-block">
+                    <span class="label">Email</span>
+                    <span class="value">info@mbe-komponenten.de</span>
+                </div>
+                <div class="meta-block">
+                    <span class="label">Website</span>
+                    <span class="value"><a href="https://www.mbe-komponenten.de/" target="_blank">mbe-komponenten.de</a></span>
+                </div>
+                <div class="meta-block">
+                    <span class="label">Application</span>
+                    <span class="value">Oxide MBE (BaTiO₃/SrTiO₃ on Si)</span>
+                </div>
+                <div class="meta-block">
+                    <span class="label">Date</span>
+                    <span class="value">December 2025</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section Navigation -->
+        <nav class="section-nav">
+            <h3>Jump to Section</h3>
+            <div class="nav-grid">
+                <a href="#sec-1"><span class="num">1</span>RHEED System</a>
+                <a href="#sec-2"><span class="num">2</span>Particle Management</a>
+                <a href="#sec-3"><span class="num">3</span>Transfer System</a>
+                <a href="#sec-4"><span class="num">4</span>Source Configuration</a>
+                <a href="#sec-5"><span class="num">5</span>Oxygen Delivery</a>
+                <a href="#sec-6"><span class="num">6</span>Effusion Cells</a>
+                <a href="#sec-7"><span class="num">7</span>Manipulator & Heater</a>
+                <a href="#sec-8"><span class="num">8</span>Pumping System</a>
+                <a href="#sec-9"><span class="num">9</span>Control Software</a>
+                <a href="#sec-10"><span class="num">10</span>Multi-Chamber</a>
+                <a href="#sec-11"><span class="num">11</span>In-Situ Monitoring</a>
+                <a href="#sec-12"><span class="num">12</span>Service & Warranty</a>
+                <a href="#sec-13"><span class="num">13</span>Safety & Interlocks</a>
+                <a href="#sec-14"><span class="num">14</span>TTIP Injector System</a>
+            </div>
+        </nav>
+
+        <!-- Section 1: RHEED -->
+        <div class="section" id="sec-1">
+            <div class="section-header">
+                <h2><span class="section-num">1</span>RHEED System & In-Situ Growth Monitoring</h2>
+                <span class="section-count">6 Questions</span>
+            </div>
+            <div class="section-context">
+                RHEED is critical for monitoring layer-by-layer growth of BTO/STO. We need rotational triggering for azimuthal RHEED movies during in-situ growth. kSpace software has limitations we've encountered.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">RHEED-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Which RHEED system/software do you integrate? kSpace Associates?</div>
+                        <div class="q-ref">Website mentions RHEED as an in-situ monitoring option but no vendor specified</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">RHEED-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Does kSpace support rotational triggering for azimuthal RHEED movies during growth? Essential for monitoring crystallographic orientation.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">RHEED-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Have you considered in-house RHEED software? kSpace has limited customization for advanced monitoring.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">RHEED-04</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Any interference between source shutters and RHEED beam position? Critical for sub-second shuttering during BTO monolayer growth.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">RHEED-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">RHEED gun geometry: glancing angle, phosphor screen positioning for 200mm substrates?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">RHEED-06</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Is RHEED differentially pumped? Gun chamber pressure during growth at 10⁻⁵-10⁻⁶ Torr O₂?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Particle Management -->
+        <div class="section" id="sec-2">
+            <div class="section-header">
+                <h2><span class="section-num">2</span>Particle Management & Chamber Cleanliness</h2>
+                <span class="section-count">6 Questions</span>
+            </div>
+            <div class="section-context">
+                We have significant experience with particle issues from oxide MBE. Flaking from oxidized Ba, Ti, Sr builds up rapidly. Flakes contaminate gate valve seals and drop onto wafer backsides during transfer. This is a showstopper for production.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">PART-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Have you performed particle testing for oxide MBE applications? Specifically, have you measured particle levels from flake accumulation inside the chamber when growing with Ba, Ti, Sr sources in oxygen ambient?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PART-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What measures are in place to prevent flakes from accumulating on the chamber ceiling and subsequently dropping onto wafer backsides during transfer in/out of the growth chamber?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PART-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How are gate valve seals protected from flake contamination? What is the recommended maintenance interval for gate valve seal replacement/cleaning in oxide MBE operation?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PART-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the design of the cooling shrouds (LN2/water-cooled)? Are they designed to capture and contain flakes? How easily can they be removed and cleaned?</div>
+                        <div class="q-ref">Website shows "LN2 or other cooling liquid" shroud options</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PART-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What chamber materials are used for the growth chamber interior? Are there any special coatings or surface treatments to minimize flake adhesion and facilitate cleaning?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PART-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the recommended chamber cleaning procedure and frequency for oxide MBE? What is the typical downtime for a full chamber clean?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Transfer System -->
+        <div class="section" id="sec-3">
+            <div class="section-header">
+                <h2><span class="section-num">3</span>Transfer System & Automation</h2>
+                <span class="section-count">7 Questions</span>
+            </div>
+            <div class="section-context">
+                Website indicates OCTOPLUS 800 has fully automatic transfer with 10-substrate magazine. We need to understand pressure management between chambers to prevent particle redistribution during transfers.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">TRAN-01</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Is the 8" wafer transfer fully automated with no manual loading/unloading required for routine operation?</div>
+                        <div class="q-ref">Website confirms "Fully automatic wafer transfer" for OCTOPLUS 800</div>
+                        <div class="q-answer">Confirmed: Fully automatic via central handling arm in face-down geometry</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-02</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">The website indicates a 10-substrate magazine capacity. Is it possible to install a larger storage cassette that can hold 25 or more 8" wafers for higher throughput production?</div>
+                        <div class="q-ref">Website shows "Load lock magazine: 10 substrates" as standard</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How do you regulate pressure between the transfer/buffer chamber and the deposition chamber during wafer transfers? Is there active pressure equalization?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-04</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How do you prevent "coughing" or "inhaling" between chambers during gate valve operation? Any pressure deltas can cause flakes on the chamber ceiling to dislodge and fall onto wafer backsides.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the transfer mechanism design? Is it face-down geometry throughout the transfer path to minimize particle deposition on the wafer front side?</div>
+                        <div class="q-ref">Website confirms "face-down geometry" for OCTOPLUS 800</div>
+                        <div class="q-answer">Confirmed: Face-down geometry</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-06</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the typical transfer time from load lock to growth position? What is the maximum temperature the wafer can be at during transfer back to the load lock?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TRAN-07</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Is there a heated station available in the transfer path for pre-heating or degassing wafers before introduction to the growth chamber?</div>
+                        <div class="q-ref">Website mentions "heated station" as an option</div>
+                        <div class="q-answer">Available as option per website</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Source Configuration -->
+        <div class="section" id="sec-4">
+            <div class="section-header">
+                <h2><span class="section-num">4</span>Source Configuration & Geometry</h2>
+                <span class="section-count">6 Questions</span>
+            </div>
+            <div class="section-context">
+                For 8" substrates, source geometry is critical for uniformity. We need large crucible half-angles to cover the entire wafer. Website shows 12 source ports on OCTOPLUS 800.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">SRC-01</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">How many source ports are available on the OCTOPLUS 800 for 8" substrates? What flange sizes (DN125CF, DN150CF)?</div>
+                        <div class="q-ref">Website shows "12 ports with DN125CF / DN150CF flanges"</div>
+                        <div class="q-answer">12 ports, DN125CF/DN150CF per website</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SRC-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the source-to-substrate distance for the 8" platform? What is the angle of the effusion cells with respect to the substrate normal? Are detailed geometry schematics available?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SRC-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">For 8" substrate coverage, what crucible half-angles or crucible collimator angles are required? What uniformity (&lt;3%?) can be achieved with standard crucible geometries for Ba, Sr, and Ti sources?</div>
+                        <div class="q-ref">WEZ cells mention "taper angles up to 10°" but no half-angle specs for large substrates</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SRC-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Can you provide flux uniformity simulation results for the 8" platform with your standard source configurations? Do you offer simulation/consulting services for custom geometries?</div>
+                        <div class="q-ref">Website mentions "Simulation for flux and uniformity" consulting service</div>
+                        <div class="q-answer">Simulation service available per website</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SRC-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the shutter design for the source ports? The website mentions "soft-acting linear shutters" - what is the actuation time, and is this fast enough for monolayer-by-monolayer deposition (&lt;1 second)?</div>
+                        <div class="q-ref">Website shows "soft-acting linear shutters" for OCTOPLUS 800</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SRC-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Are the source ports positioned to allow simultaneous operation of all 12 sources, or are there geometric conflicts? What is the maximum number of sources that can operate concurrently?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Oxygen Delivery -->
+        <div class="section" id="sec-5">
+            <div class="section-header">
+                <h2><span class="section-num">5</span>Oxygen Delivery System</h2>
+                <span class="section-count">5 Questions</span>
+            </div>
+            <div class="section-context">
+                Precise oxygen control is essential for oxide MBE. We need feedback-controlled O₂ delivery with ion gauge monitoring. Website shows OBS (Oxygen Atom Beam Source) with thermal cracking.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">O2-01</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">How many oxygen inlet sources are available on the 8" platform? What are their orientations/angles with respect to the substrate normal?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">O2-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Is there a feedback loop using a dedicated ion gauge to control oxygen flow to the chamber? How is the flow controlled - via MFC (Mass Flow Controller) or linear leak valves?</div>
+                        <div class="q-ref">OBS page mentions "UHV leak valve or mass flow controller" for flow regulation</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">O2-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you recommend molecular O₂ or atomic oxygen (via the OBS thermal cracker) for BaTiO₃/SrTiO₃ growth? What are the trade-offs for each approach?</div>
+                        <div class="q-ref">OBS provides "up to 80% O₂ dissociation" with ion-free beam</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">O2-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What oxygen partial pressure range can be stably maintained during growth? We typically operate at 1-5×10⁻⁶ Torr O₂. What is the response time for oxygen pressure changes?</div>
+                        <div class="q-ref">OBS page mentions "gas switching within several seconds"</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">O2-05</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Is an RF plasma source (RFP) available as an alternative to the thermal cracker OBS? What are the advantages/disadvantages of each for oxide MBE?</div>
+                        <div class="q-ref">Website lists RFP as a gas source option</div>
+                        <div class="q-answer">RFP available per website</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Effusion Cells -->
+        <div class="section" id="sec-6">
+            <div class="section-header">
+                <h2><span class="section-num">6</span>High-Temperature Effusion Cell Compatibility</h2>
+                <span class="section-count">7 Questions</span>
+            </div>
+            <div class="section-context">
+                Solid-state STO growth requires Ti sublimation at ~1900°C. We need HTEZ/HTEZ-W cells. Ba and Sr are lower temperature but need large crucibles for production runs. Website shows HTEZ up to 1900°C, HTEZ-W up to 2000°C.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">EFF-01</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Is the OCTOPLUS 800 platform compatible with the HTEZ and HTEZ-W high-temperature effusion cells for Ti sublimation (1900-2000°C)?</div>
+                        <div class="q-ref">HTEZ: 1900°C, HTEZ-W: 2000°C, DN40-DN100 flanges</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">For the HTEZ-W cells used for Ti, what crucible half-angles are available to achieve &lt;3% uniformity across 8" substrates? The standard 10cm³/32mm lip diameter seems small for 200mm coverage.</div>
+                        <div class="q-ref">HTEZ-W shows "10 cm³ nominal capacity, 32mm lip diameter"</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">For Ba and Sr effusion cells, what crucible sizes and geometries do you recommend for 8" substrate coverage? We need large capacity (&gt;100cm³) for extended production runs.</div>
+                        <div class="q-ref">WEZ cells available up to 200cm³, OREZ up to 125cm³</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-04</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Are the effusion cells retractable for servicing without venting the main chamber? Is there a differential pumping manifold to isolate pumping between cells and the main chamber?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer the OREZ oxygen-resistant cells for Ba/Sr evaporation in oxygen ambient? What is the maximum operating temperature and pressure range?</div>
+                        <div class="q-ref">OREZ: up to 1200°C, 10⁻⁶ to 10⁻³ mbar optimal, Pt shielding</div>
+                        <div class="q-answer">OREZ: 1200°C max, Pt shielded, optimized for 10⁻⁶-10⁻³ mbar</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the expected lifetime and maintenance interval for HTEZ-W cells operating at 1900°C+ for Ti sublimation? What consumables need regular replacement?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">EFF-07</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">TCs per effusion cell: single or redundant? Position (base/side/lip)?</div>
+                        <div class="q-ref">Website specs show "W5%Re/W26%Re (type C)" TC but no quantity specified</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Manipulator -->
+        <div class="section" id="sec-7">
+            <div class="section-header">
+                <h2><span class="section-num">7</span>Manipulator & Substrate Heater</h2>
+                <span class="section-count">10 Questions</span>
+            </div>
+            <div class="section-context">
+                We need 850-900°C substrate temperature in 1×10⁻⁵ Torr O₂ for extended periods. Our DCA manipulator showed severe oxidation damage. Website shows SH-O with SiC heaters up to 900-1000°C. Thermal radiation from manipulator causes significant chamber temperature drift requiring hours to stabilize.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">MAN-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">SH-O heaters (SiC) tested at 900°C in 10⁻⁵ Torr O₂ for 100s of hours? Failure modes observed?</div>
+                        <div class="q-ref">SH-O specs show "900°C with SiC heater depending on oxygen partial pressure"</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Heater shielding materials? Our DCA Ta shields oxidized and crumpled, shorting with SiC heater.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Fastener durability (nuts/washers) in high-temp O₂? We've had loosening/detachment over thermal cycles.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">How many heating zones does the 8" manipulator have? We need at least 2 zones (inner/outer) to tune the temperature profile for &lt;±5°C uniformity across the wafer.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the temperature uniformity specification across the 8" wafer? What measurement method do you use to validate uniformity (thermocouple mapping, pyrometry)?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-06</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the maximum ramp rate for heating and cooling? What is the typical time to ramp from room temperature to 900°C and back?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-07</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What rotation speed range is available? What is the wobble/eccentricity specification at growth temperature?</div>
+                        <div class="q-ref">SH specs show "10-30 RPM typical" rotation</div>
+                        <div class="q-answer">10-30 RPM per website</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-08</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Thermal radiation from manipulator to chamber: expected stabilization time after ramping to 750°C+? SiC heater heats cells/walls by dozens of degrees.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-09</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Mitigation for multi-hour thermal stabilization drift? Shields/baffles to reduce radiative coupling to effusion cells?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MAN-10</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">TC count on 8" manipulator: redundancy and spatial profiling capability? TC types (C, K, R, S)?</div>
+                        <div class="q-ref">Website specs show "W5%Re/W26%Re (type C)" standard, type K on request</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Pumping -->
+        <div class="section" id="sec-8">
+            <div class="section-header">
+                <h2><span class="section-num">8</span>Pumping System</h2>
+                <span class="section-count">5 Questions</span>
+            </div>
+            <div class="section-context">
+                Oxide MBE requires operation at high O₂ pressure (10⁻⁵-10⁻⁶ Torr) but also rapid pump-down for STO processing steps. Multiple pumps may be needed.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">PUMP-01</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What pumping configuration do you recommend for oxide MBE on the OCTOPLUS 800? How many pumps (cryo, turbo, ion, TSP)?</div>
+                        <div class="q-ref">Website shows "TSP, ion getter pump, cryopump and/or turbopump" options</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PUMP-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the pumping speed of the chamber? Specifically, what is the time to pump from 1×10⁻⁶ Torr back down to 1×10⁻⁹ Torr? This is critical for certain STO process steps.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PUMP-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">For dual-pump configurations, can both pumps operate simultaneously, or is there interlocking? How is the pumping load distributed during high-O₂ operation?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PUMP-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the recommended cryopump regeneration frequency for oxide MBE operation? How long does regeneration take, and can it be done without venting the chamber?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">PUMP-05</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What base pressure can be achieved after bakeout? What is the typical bakeout procedure and duration?</div>
+                        <div class="q-ref">Website shows base pressure "&lt;5×10⁻¹¹ mbar", bakeout "up to 200°C"</div>
+                        <div class="q-answer">&lt;5×10⁻¹¹ mbar, 200°C bakeout per website</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Software -->
+        <div class="section" id="sec-9">
+            <div class="section-header">
+                <h2><span class="section-num">9</span>Control Software & Automation</h2>
+                <span class="section-count">9 Questions</span>
+            </div>
+            <div class="section-context">
+                We've built custom growth recipe software in C# (SILK code) and Python due to limitations in vendor software. Website mentions "Tiny Tusker MBE control system" but no details on programmability. We need raw telemetry access for RHEED feedback recipes and AI-assisted growth integration.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">SW-01</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What are the capabilities of the "Tiny Tusker" MBE control system? Can you provide documentation or a demo?</div>
+                        <div class="q-ref">OCTOPLUS 1000 page mentions "Tiny Tusker MBE control system"</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How easy is it to interface with your control software using external code (Python, C#)? Is there an API, SDK, or documented communication protocol (e.g., TCP/IP, serial commands)?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How are growth recipes created and programmed? Is there a graphical recipe editor, scripting language, or sequence builder? What is and is not possible with the recipe system?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Can recipes include conditional logic (if/then), loops, and real-time feedback from sensors (QCM, RHEED, pyrometer) to adjust parameters during growth?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What data logging capabilities are included? Can all process parameters, sensor readings, and events be logged with timestamps for post-growth analysis?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Is there remote monitoring/control capability? Can the system send alerts (email, SMS) for process events or alarms?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-07</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Full telemetry access: can we read ALL sensors, send ALL commands? Required for RHEED-feedback recipes and AI/ML integration.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-08</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Can we bypass Tiny Tusker entirely for direct low-level control? We build custom MBE control systems.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SW-09</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Would MBE-Komponenten collaborate to extend Tiny Tusker based on our specs (RHEED-feedback, AI integration)?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Multi-Chamber -->
+        <div class="section" id="sec-10">
+            <div class="section-header">
+                <h2><span class="section-num">10</span>Multi-Chamber Configuration</h2>
+                <span class="section-count">4 Questions</span>
+            </div>
+            <div class="section-context">
+                STO and BTO processes are significantly different. Having dedicated chambers for each material would be ideal. We want to understand cluster tool options.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">MULTI-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Can multiple OCTOPLUS 800 chambers be connected to a central distribution/buffer chamber (cluster tool configuration)? What is the maximum number of chambers that can be clustered?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MULTI-02</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">For a two-chamber configuration (one for STO, one for BTO), how would wafer transfer between chambers work? Would there be a common vacuum transfer module?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MULTI-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the approximate footprint and cost premium for a dual-chamber cluster configuration versus two standalone systems?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MULTI-04</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Have you delivered any multi-chamber oxide MBE systems? Can you provide references or case studies?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 11: Monitoring -->
+        <div class="section" id="sec-11">
+            <div class="section-header">
+                <h2><span class="section-num">11</span>In-Situ Monitoring & Diagnostics</h2>
+                <span class="section-count">6 Questions</span>
+            </div>
+            <div class="section-context">
+                Beyond RHEED, we need QCMs, cameras, pyrometry, and potentially ellipsometry for process control. Heated QCMs are essential for thermal stability during flux measurement.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">MON-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Heated QCM option? Unheated QCMs have severe thermal drift from high-temp sources like Ti.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MON-02</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer mass spectrometers (QMA/QMS) for in-situ atomic flux measurement during growth? This would be valuable for process monitoring beyond QCM.</div>
+                        <div class="q-ref">Website lists "QMA" and "QMS" as in-situ monitoring options</div>
+                        <div class="q-answer">QMA/QMS available per website</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MON-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer spectroscopic ellipsometry attachment for in-situ film thickness and optical property monitoring?</div>
+                        <div class="q-ref">OCTOPLUS 1000 page lists "ellipsometry" as option</div>
+                        <div class="q-answer">Ellipsometry listed as option</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MON-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Are there viewports and IR camera options for monitoring substrate temperature in-situ? Do you install IR pyrometers as standard, and what temperature ranges are covered?</div>
+                        <div class="q-ref">Website mentions "pyrometer" and "band-edge thermometry" options</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MON-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Are normal optical cameras (visible light) installed viewing the manipulator/substrate and effusion sources? Being able to see inside the chamber is critical for process monitoring and troubleshooting.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">MON-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer wafer curvature measurement capability for in-situ stress monitoring during growth?</div>
+                        <div class="q-ref">OCTOPLUS 800 page lists "wafer curvature measurement" option</div>
+                        <div class="q-answer">Available as option per website</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 12: Service -->
+        <div class="section" id="sec-12">
+            <div class="section-header">
+                <h2><span class="section-num">12</span>Service, Warranty & Support</h2>
+                <span class="section-count">6 Questions</span>
+            </div>
+            <div class="section-context">
+                Installation at PDI Berlin requires significant on-site support. We need to understand service engineer availability, warranty terms, and spare parts strategy during the critical first year.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">SVC-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What service engineer support is available during installation and Site Acceptance Test (SAT) at PDI Berlin? How many engineer-days are included, and what is the typical installation timeline?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SVC-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the warranty period and what does it cover? Can the warranty be extended, and at what cost?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SVC-03</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">During the warranty period, do we need to build our own spare parts inventory, or can we lean on MBE-Komponenten for parts supply with guaranteed response times?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SVC-04</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the typical lead time for spare parts and consumables (crucibles, filaments, thermocouples)? Do you maintain stock in Germany?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SVC-05</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer training programs for system operation and maintenance? What is the recommended training duration for new operators?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SVC-06</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What ongoing support/service contracts are available post-warranty? Do you offer preventive maintenance programs?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 13: Safety -->
+        <div class="section" id="sec-13">
+            <div class="section-header">
+                <h2><span class="section-num">13</span>Safety, Interlocks & Facility Requirements</h2>
+                <span class="section-count">4 Questions</span>
+            </div>
+            <div class="section-context">
+                System safety, broken wafer detection, and UPS requirements need to be addressed for production environment planning.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">SAFE-01</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What interlocks are in place for wafer transfer? How is a broken wafer detected, and what is the system response to prevent damage propagation?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SAFE-02</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you offer or recommend UPS (Uninterruptible Power Supply) solutions for the system? What critical components require protected power, and what capacity is needed?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SAFE-03</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What are the facility requirements (power, cooling water, LN2, compressed air, exhaust)? Can you provide a detailed facilities specification sheet?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">SAFE-04</span>
+                    <span class="priority standard">Standard</span>
+                    <div class="q-content">
+                        <div class="q-text">What safety certifications does the system have (CE marking, etc.)? Are there any special safety considerations for operating with oxygen and reactive metals (Ba, Sr)?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 14: TTIP Injector -->
+        <div class="section" id="sec-14">
+            <div class="section-header">
+                <h2><span class="section-num">14</span>TTIP Injector System</h2>
+                <span class="section-count">8 Questions</span>
+            </div>
+            <div class="section-context">
+                TTIP (Titanium Tetra-isopropoxide) is our preferred Ti precursor for self-regulated stoichiometric BaTiO₃ growth. The injector design, heating, flow control, and pumping are critical for reproducible TTIP-based MOMBE processes.
+            </div>
+            <div class="question-list">
+                <div class="question-item">
+                    <span class="q-id">TTIP-01</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the design of the TTIP injector cone/nozzle? Is it a showerhead design with multiple orifices, or a single open orifice? What is the geometry (cone angle, orifice diameter, distance to substrate)?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-02</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How is the TTIP injector heated? What temperature range is achievable, and how is the temperature controlled and monitored? TTIP requires heating to ~80-120°C to maintain vapor pressure and prevent condensation in the delivery line.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-03</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">How is the TTIP flow regulated? Is a capacitance manometer used for pressure-based flow control? What is the flow rate range and stability specification?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-04</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Do you have a dedicated ion gauge (BFM) positioned at or near the TTIP injector opening to verify constant flux of the TTIP gas during growth? Real-time flux monitoring is essential for reproducibility.</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-05</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">Can the chamber be equipped with a cryopump in addition to the turbo pump to handle large volumes of TTIP and its decomposition byproducts (isopropanol, etc.)? What pumping configuration do you recommend for TTIP-based oxide MBE?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-06</span>
+                    <span class="priority critical">Critical</span>
+                    <div class="q-content">
+                        <div class="q-text">PM procedures tested for TTIP at 900°C in 10⁻⁵-10⁻⁶ Torr O₂? Degradation or coating issues observed?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-07</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the TTIP delivery line design? Is it fully heated from the bubbler/source to the injector? What materials are used (stainless steel, coated tubing)? How is condensation prevented throughout the delivery path?</div>
+                    </div>
+                </div>
+                <div class="question-item">
+                    <span class="q-id">TTIP-08</span>
+                    <span class="priority important">Important</span>
+                    <div class="q-content">
+                        <div class="q-text">What is the expected TTIP flux uniformity across an 8" substrate? Have you performed any TTIP flux distribution simulations or measurements for the OCTOPLUS 800 geometry?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>CONFIDENTIAL</strong> - Epitaxial Oxide Platform GmbH</p>
+            <p>December 2025 | 89 Questions across 14 Sections</p>
+        </footer>
+    </div>
+</body>
+</html>

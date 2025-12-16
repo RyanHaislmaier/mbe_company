@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Startup Development System - Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #1e40af;
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #2563eb;
+        }
+
+        h3 {
+            color: #1e40af;
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .step {
+            background: #f8fafc;
+            border-left: 4px solid #22c55e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .time-estimate {
+            color: #f59e0b;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        code {
+            background: #1e293b;
+            color: #22d3ee;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #d97706;
+        }
+
+        .tip {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip strong {
+            color: #1e40af;
+        }
+
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #22c55e;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #15803d;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #1e40af;
+            text-decoration: none;
+        }
+
+        .screenshot-placeholder {
+            background: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            padding: 40px;
+            text-align: center;
+            color: #64748b;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .timeline {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .timeline-time {
+            background: #2563eb;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 80px;
+            text-align: center;
+            margin-right: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card h4 {
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .troubleshooting {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .troubleshooting strong {
+            color: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background: #1e40af;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .quick-links {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .quick-links h3 {
+            color: #15803d;
+            margin-top: 0;
+        }
+
+        .quick-links ul {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AI Startup Development System</h1>
+        <p class="subtitle">Complete Setup Guide: Claude Pro + Desktop Commander MCP + Project Knowledge</p>
+
+        <div class="timeline">
+            <h3 style="margin-top: 0; margin-bottom: 15px;">⏱️ Total Setup Time: ~30 minutes</h3>
+            <div class="timeline-item">
+                <div class="timeline-time">5 min</div>
+                <div>Claude Pro subscription + desktop app download</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">10 min</div>
+                <div>Desktop Commander MCP installation</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">5 min</div>
+                <div>Project creation + knowledge upload</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">10 min</div>
+                <div>Test system + first research task</div>
+            </div>
+        </div>
+
+        <h2>What You're Building</h2>
+        <p>This system combines three powerful components:</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🤖 Claude Pro</h4>
+                <p>Advanced AI with extended conversation length, priority access, and desktop app with computer use capabilities</p>
+            </div>
+            <div class="feature-card">
+                <h4>💻 Desktop Commander MCP</h4>
+                <p>Gives Claude access to your file system, ability to run code, create documents, and execute complex tasks</p>
+            </div>
+            <div class="feature-card">
+                <h4>📚 Project Knowledge</h4>
+                <p>Custom knowledge base with your technical background, market research, funding strategies—Claude references this in every response</p>
+            </div>
+        </div>
+
+        <div class="success">
+            <strong>What You'll Be Able to Do:</strong>
+            <ul style="margin-top: 10px;">
+                <li>Generate comprehensive business plans, investor decks, technical documents in minutes</li>
+                <li>Conduct deep market research with automatic synthesis and citation</li>
+                <li>Create financial models, risk analyses, competitive landscapes</li>
+                <li>Draft legal documents, patent applications, grant proposals</li>
+                <li>Analyze complex technical papers and extract key insights</li>
+                <li>Build interactive HTML presentations and visualizations</li>
+            </ul>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step">
+            <h3><span class="step-number">1</span><span class="step-title">Get Claude Pro Subscription</span> <span class="time-estimate">~2 minutes</span></h3>
+            
+            <p><strong>What you need:</strong> €20/month subscription (cancel anytime)</p>
+            
+            <ol>
+                <li>Go to <a href="https://claude.ai/upgrade" target="_blank">https://claude.ai/upgrade</a></li>
+                <li>Click <strong>"Upgrade to Pro"</strong></li>
+                <li>Enter payment details (credit card or PayPal)</li>
+                <li>Confirm subscription</li>
+            </ol>
+
+            <div class="tip">
+                <strong>💡 Why Pro vs. Free?</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Extended usage:</strong> 5x more messages per day (critical for research-heavy work)</li>
+                    <li><strong>Desktop app access:</strong> Required for MCP tools and file system integration</li>
+                    <li><strong>Priority access:</strong> No waiting during peak times</li>
+                    <li><strong>Early access:</strong> New features and capabilities first</li>
+                </ul>
+            </div>
+
+            <p><strong>Verification:</strong> After subscribing, you should see "Claude Pro" badge in top-right of claude.ai</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step">
+            <h3><span class="step-number">2</span><span class="step-title">Download Claude Desktop App</span> <span class="time-estimate">~3 minutes</span></h3>
+            
+            <p><strong>What you need:</strong> Mac, Windows, or Linux computer</p>
+            
+            <ol>
+                <li>Go to <a href="https://claude.ai/download" target="_blank">https://claude.ai/download</a></li>
+                <li>Select your operating system:
+                    <ul>
+                        <li><strong>macOS:</strong> Download .dmg file</li>
+                        <li><strong>Windows:</strong> Download .exe installer</li>
+                        <li><strong>Linux:</strong> Download .AppImage or .deb</li>
+                    </ul>
+                </li>
+                <li>Install the application:
+                    <ul>
+                        <li><strong>macOS:</strong> Open .dmg → drag Claude to Applications folder</li>
+                        <li><strong>Windows:</strong> Run installer → follow prompts</li>
+                        <li><strong>Linux:</strong> Make AppImage executable or install .deb</li>
+                    </ul>
+                </li>
+                <li>Launch Claude Desktop app</li>
+                <li>Sign in with your Claude Pro account</li>
+            </ol>
+
+            <div class="warning">
+                <strong>⚠️ macOS Security Note:</strong> If macOS blocks the app (says "unidentified developer"), go to System Preferences → Security & Privacy → Click "Open Anyway" next to Claude message.
+            </div>
+
+            <p><strong>Verification:</strong> Claude Desktop should open to chat interface. You should see your conversation history sync from web.</p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step">
+            <h3><span class="step-number">3</span><span class="step-title">Install Desktop Commander MCP</span> <span class="time-estimate">~10 minutes</span></h3>
+            
+            <p><strong>What you need:</strong> Node.js installed (we'll guide you through this)</p>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Step 3a: Install Node.js (if you don't have it)</h4>
+            
+            <ol>
+                <li>Check if you already have Node.js:
+                    <ul>
+                        <li>Open Terminal (Mac/Linux) or Command Prompt (Windows)</li>
+                        <li>Type: <code>node --version</code></li>
+                        <li>If you see a version number (like <code>v20.11.0</code>), skip to Step 3b</li>
+                    </ul>
+                </li>
+                <li>If you don't have Node.js:
+                    <ul>
+                        <li>Go to <a href="https://nodejs.org" target="_blank">https://nodejs.org</a></li>
+                        <li>Download the <strong>LTS version</strong> (recommended for most users)</li>
+                        <li>Install using default settings</li>
+                        <li>Restart your terminal/command prompt</li>
+                        <li>Verify: <code>node --version</code> should now show version number</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Step 3b: Install Desktop Commander via NPM</h4>
+            
+            <ol>
+                <li>Open Terminal (Mac/Linux) or Command Prompt (Windows)</li>
+                <li>Run this command:</li>
+            </ol>
+
+            <div class="code-block">npm install -g @cyanheads/desktop-commander</div>
+
+            <p>This installs Desktop Commander globally on your system (takes 1-2 minutes)</p>
+
+            <div class="tip">
+                <strong>💡 What is Desktop Commander?</strong> It's an MCP (Model Context Protocol) server that gives Claude superpowers:
+                <ul style="margin-top: 10px;">
+                    <li><strong>File system access:</strong> Read/write files, create directories, search codebases</li>
+                    <li><strong>Code execution:</strong> Run Python, Node.js, bash commands</li>
+                    <li><strong>Process management:</strong> Start long-running processes, manage terminals</li>
+                    <li><strong>Document generation:</strong> Create .docx, .pptx, .xlsx, .pdf files</li>
+                </ul>
+            </div>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Step 3c: Configure Claude Desktop to Use Desktop Commander</h4>
+
+            <p>You need to tell Claude Desktop where to find the MCP server:</p>
+
+            <ol>
+                <li><strong>Locate your Claude Desktop config file:</strong>
+                    <ul>
+                        <li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+                        <li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+                        <li><strong>Linux:</strong> <code>~/.config/Claude/claude_desktop_config.json</code></li>
+                    </ul>
+                </li>
+                <li>Open this file in a text editor (create it if it doesn't exist)</li>
+                <li>Add this configuration:</li>
+            </ol>
+
+            <div class="code-block">{
+  "mcpServers": {
+    "desktop-commander": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cyanheads/desktop-commander"
+      ]
+    }
+  }
+}</div>
+
+            <div class="warning">
+                <strong>⚠️ JSON Formatting:</strong> Make sure the JSON is valid (proper commas, brackets, quotes). Invalid JSON will prevent Claude from loading the MCP server.
+            </div>
+
+            <ol start="4">
+                <li>Save the file</li>
+                <li><strong>Restart Claude Desktop app</strong> (completely quit and reopen)</li>
+            </ol>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Step 3d: Verify Desktop Commander is Working</h4>
+
+            <ol>
+                <li>Open Claude Desktop</li>
+                <li>Start a new chat</li>
+                <li>Look for a <strong>🔧 tools icon</strong> in the input area or menu</li>
+                <li>Click it—you should see "desktop-commander" listed with various capabilities</li>
+                <li>Test it by asking: <strong>"Can you create a test file on my desktop?"</strong></li>
+            </ol>
+
+            <div class="success">
+                <strong>✅ Success indicators:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>You see tool usage messages when Claude accesses files</li>
+                    <li>Claude can create/read files in your file system</li>
+                    <li>No error messages about missing MCP servers</li>
+                </ul>
+            </div>
+
+            <div class="troubleshooting">
+                <strong>🔧 Troubleshooting:</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Error: "npx not found"</strong> → Node.js not installed correctly, reinstall Node.js</li>
+                    <li><strong>Config file not loading</strong> → Check JSON syntax at <a href="https://jsonlint.com" target="_blank">jsonlint.com</a></li>
+                    <li><strong>Permission errors</strong> → Run <code>sudo npm install -g @cyanheads/desktop-commander</code> (Mac/Linux)</li>
+                    <li><strong>MCP not showing in Claude</strong> → Completely quit Claude Desktop (Cmd+Q / Alt+F4), restart</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step">
+            <h3><span class="step-number">4</span><span class="step-title">Create Project with Knowledge Base</span> <span class="time-estimate">~5 minutes</span></h3>
+            
+            <p><strong>What Projects do:</strong> They give Claude permanent memory and context. Every conversation in a Project has access to all documents you've added.</p>
+
+            <ol>
+                <li>In Claude Desktop, click <strong>"Projects"</strong> in the left sidebar</li>
+                <li>Click <strong>"Create Project"</strong></li>
+                <li>Name your project: <strong>"Oxide MBE Foundry"</strong> (or your preferred name)</li>
+                <li>Add project description (optional but helpful):
+                    <div class="code-block" style="margin-top: 10px;">Building the world's first commercial MBE foundry for complex oxide thin films on 300mm silicon. Strategic planning, funding applications, market research, and technical development.</div>
+                </li>
+                <li>Click <strong>"Create"</strong></li>
+            </ol>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Add Knowledge to Your Project</h4>
+
+            <p>Now upload all the foundational documents and context:</p>
+
+            <ol>
+                <li>Click <strong>"Add Content"</strong> or <strong>"Project Knowledge"</strong> in your new project</li>
+                <li>You can add content in multiple ways:
+                    <ul>
+                        <li><strong>Upload files:</strong> Drag & drop PDFs, Word docs, presentations, spreadsheets</li>
+                        <li><strong>Paste text:</strong> Copy/paste emails, notes, research findings</li>
+                        <li><strong>Add links:</strong> Important websites, GitHub repos, documentation</li>
+                    </ul>
+                </li>
+                <li><strong>Recommended documents to add initially:</strong>
+                    <ul>
+                        <li>Ryan's email to you (context on system capabilities)</li>
+                        <li>SPRIND business plan (HTML or text)</li>
+                        <li>Legal analysis document</li>
+                        <li>European funding guide</li>
+                        <li>Any technical papers on BaTiO₃/SrTiO₃ MBE</li>
+                        <li>Your CV / publication list</li>
+                        <li>Market research on silicon photonics, quantum computing</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="tip">
+                <strong>💡 Project Knowledge Best Practices:</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Add incrementally:</strong> Start with key docs, add more as you go</li>
+                    <li><strong>Keep it relevant:</strong> Only add docs that Claude should reference regularly</li>
+                    <li><strong>Organize logically:</strong> Use clear filenames (e.g., "2024_SPRIND_Business_Plan.pdf")</li>
+                    <li><strong>Update regularly:</strong> Add new research, customer data, funding decisions as they happen</li>
+                    <li><strong>Size limits:</strong> Up to 100 documents, ~10MB total (plenty for startup work)</li>
+                </ul>
+            </div>
+
+            <p><strong>Verification:</strong> Click "Project Knowledge" in sidebar—you should see all your uploaded documents listed</p>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step">
+            <h3><span class="step-number">5</span><span class="step-title">Test the System</span> <span class="time-estimate">~5 minutes</span></h3>
+            
+            <p>Let's make sure everything works by running a few test queries:</p>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Test 1: Project Knowledge Access</h4>
+            <p>In your project chat, ask:</p>
+            <div class="code-block">"Based on the project knowledge, what are the key advantages of TTIP-based MBE over traditional e-beam titanium sources for complex oxide growth?"</div>
+            
+            <p><strong>What to expect:</strong> Claude should reference specific documents from your project knowledge and provide a detailed technical answer.</p>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Test 2: Desktop Commander File Creation</h4>
+            <p>Ask Claude to create a document:</p>
+            <div class="code-block">"Create a simple markdown file on my desktop summarizing the three-phase buildout plan for the MBE foundry (Phase 1: Pilot, Phase 2: Scaling, Phase 3: Full Foundry). Use project knowledge for details."</div>
+
+            <p><strong>What to expect:</strong> You should see tool usage indicators, and Claude will create a .md file on your desktop.</p>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Test 3: Research + Synthesis</h4>
+            <p>Give it a research task:</p>
+            <div class="code-block">"Research the latest silicon photonics transceiver market projections for 2025-2030. Find 3-5 authoritative sources and create a brief market summary document. Compare findings to what's in our project knowledge."</div>
+
+            <p><strong>What to expect:</strong> Claude will search the web, synthesize findings, and create a document combining external research with your project knowledge.</p>
+
+            <div class="success">
+                <strong>✅ If all three tests work, your system is fully operational!</strong>
+            </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step">
+            <h3><span class="step-number">6</span><span class="step-title">Advanced Configuration (Optional)</span> <span class="time-estimate">~5-10 minutes</span></h3>
+            
+            <p>Fine-tune Desktop Commander for your specific needs:</p>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Set Allowed Directories</h4>
+            <p>By default, Desktop Commander can access your entire file system. To restrict access to specific folders:</p>
+
+            <ol>
+                <li>In Claude, ask: <strong>"Show me the Desktop Commander config"</strong></li>
+                <li>Claude will display current settings</li>
+                <li>Ask: <strong>"Set allowed directories to only access my Documents folder and Desktop"</strong></li>
+            </ol>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Block Certain Commands</h4>
+            <p>If you want to prevent Claude from running specific shell commands:</p>
+            <div class="code-block">Ask Claude: "Block the 'rm -rf' command in Desktop Commander for safety"</div>
+
+            <h4 style="margin-top: 20px; color: #1e40af;">Customize Default Shell</h4>
+            <p>Choose which shell Claude uses for commands (bash, zsh, PowerShell, etc.):</p>
+            <div class="code-block">Ask Claude: "Set Desktop Commander default shell to zsh"</div>
+
+            <div class="tip">
+                <strong>💡 Security Note:</strong> Desktop Commander runs with your user permissions. Claude won't execute dangerous commands without explicit confirmation, but you can add extra safeguards by restricting directories and blocking commands.
+            </div>
+        </div>
+
+        <h2>Using Your System Effectively</h2>
+
+        <h3>What You Can Ask Claude to Do</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Task Type</th>
+                    <th>Example Prompt</th>
+                    <th>What Claude Does</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Document Generation</strong></td>
+                    <td>"Create a 10-slide investor pitch deck for SPRIND highlighting our technology, market, and team"</td>
+                    <td>Generates HTML presentation with data from project knowledge + web research</td>
+                </tr>
+                <tr>
+                    <td><strong>Deep Research</strong></td>
+                    <td>"What are the key technical challenges in 300mm oxide epitaxy and how do competitors address them?"</td>
+                    <td>Searches papers, patents, articles; synthesizes findings; cites sources</td>
+                </tr>
+                <tr>
+                    <td><strong>Strategic Planning</strong></td>
+                    <td>"Develop a 12-month roadmap for facility site selection, including decision criteria and milestones"</td>
+                    <td>Creates comprehensive plan with timelines, dependencies, risk analysis</td>
+                </tr>
+                <tr>
+                    <td><strong>Financial Modeling</strong></td>
+                    <td>"Build a 5-year financial model with three scenarios: conservative, base, and aggressive growth"</td>
+                    <td>Generates Excel/CSV with revenue, costs, headcount, cash flow projections</td>
+                </tr>
+                <tr>
+                    <td><strong>Grant Applications</strong></td>
+                    <td>"Review our SPRIND business plan against their 7 evaluation criteria. What's strong? What needs work?"</td>
+                    <td>Detailed analysis with specific recommendations for improvement</td>
+                </tr>
+                <tr>
+                    <td><strong>Competitive Analysis</strong></td>
+                    <td>"Who are potential competitors in oxide MBE foundry services? What's their status and timeline?"</td>
+                    <td>Research + analysis document with company profiles, capabilities, threat assessment</td>
+                </tr>
+                <tr>
+                    <td><strong>Legal Documents</strong></td>
+                    <td>"Draft a term sheet for advisors: 0.5% equity, 2-year vesting, monthly commitments"</td>
+                    <td>Professional legal document (not legal advice, but solid starting point)</td>
+                </tr>
+                <tr>
+                    <td><strong>Technical Specs</strong></td>
+                    <td>"Create detailed MBE system specifications for 300mm BTO/STO growth with TTIP precursor"</td>
+                    <td>Comprehensive spec sheet for equipment vendors with all requirements</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Power User Tips</h3>
+
+        <div class="tip">
+            <strong>💡 Tip 1: Be Specific About Output Format</strong>
+            <p style="margin-top: 10px;">Instead of: "Research silicon photonics market"</p>
+            <p>Try: "Research silicon photonics market and create an HTML report with: (1) market size projections 2024-2030, (2) key players and their revenue, (3) technology trends, (4) implications for our BTO modulator positioning. Include charts and cite all sources."</p>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Tip 2: Multi-Step Workflows</strong>
+            <p style="margin-top: 10px;">Give Claude complex, multi-step tasks:</p>
+            <p>"First, search for recent oxide MBE papers (2023-2024). Then extract key process parameters (temperature, pressure, growth rates). Then create a comparison table showing our approach vs. literature. Finally, generate a technical brief document."</p>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Tip 3: Iterative Refinement</strong>
+            <p style="margin-top: 10px;">Claude can refine its own output:</p>
+            <ul style="margin-top: 10px;">
+                <li>"Make that presentation more data-driven—add specific market numbers"</li>
+                <li>"Rewrite the executive summary to be more compelling for non-technical investors"</li>
+                <li>"Add a risk analysis section to the business plan"</li>
+            </ul>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Tip 4: Cross-Reference Project Knowledge</strong>
+            <p style="margin-top: 10px;">Force Claude to connect dots across documents:</p>
+            <p>"Based on our funding guide, which 3 grant programs best match our technology readiness level and funding needs? Cross-reference with our SPRIND business plan to see if we're addressing their criteria."</p>
+        </div>
+
+        <h3>Common Pitfalls to Avoid</h3>
+
+        <div class="warning">
+            <strong>⚠️ Don't: Ask Vague Questions</strong>
+            <p style="margin-top: 10px;">Bad: "Help me with funding"<br>
+            Good: "Create a prioritized funding roadmap for Years 1-3, including: grant sources, VC targets, estimated amounts, application timelines, and success probability"</p>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Don't: Expect Claude to Read Your Mind</strong>
+            <p style="margin-top: 10px;">Claude doesn't know what you want unless you specify. Include details about format, length, audience, tone, and specific requirements.</p>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Don't: Forget to Verify Critical Info</strong>
+            <p style="margin-top: 10px;">Claude can make mistakes, especially with numbers, dates, or specific regulations. Always verify critical data points (financial projections, legal requirements, grant deadlines) independently.</p>
+        </div>
+
+        <h2>Example Startup Workflows</h2>
+
+        <h3>Workflow 1: Preparing for Investor Meeting</h3>
+        <ol>
+            <li>"Research [Investor Name]. Find their portfolio, investment thesis, recent deals, what they look for in deep-tech hardware startups"</li>
+            <li>"Create a custom pitch deck for this investor emphasizing elements that match their thesis"</li>
+            <li>"Generate a list of 10 tough questions they're likely to ask, with suggested answers"</li>
+            <li>"Draft follow-up email with key takeaways and data room link"</li>
+        </ol>
+
+        <h3>Workflow 2: Grant Application Sprint</h3>
+        <ol>
+            <li>"Review SPRIND evaluation criteria. Map each criterion to our project strengths with specific evidence"</li>
+            <li>"Identify gaps in our current business plan where we're weak on criteria"</li>
+            <li>"Generate 3-5 paragraphs of content for each weak section, backed by market research"</li>
+            <li>"Create executive summary that directly addresses breakthrough innovation potential"</li>
+            <li>"Format entire application as PDF with proper headers, page numbers, citations"</li>
+        </ol>
+
+        <h3>Workflow 3: Market Intelligence Gathering</h3>
+        <ol>
+            <li>"Monitor silicon photonics news: search for announcements in past 30 days"</li>
+            <li>"Track quantum computing substrate developments: academic papers + company announcements"</li>
+            <li>"Analyze competitor moves: patent filings, job postings, conference talks"</li>
+            <li>"Synthesize into weekly intelligence brief: opportunities, threats, strategic implications"</li>
+        </ol>
+
+        <h2>Maintaining Your System</h2>
+
+        <h3>Regular Updates</h3>
+        <ul>
+            <li><strong>Project Knowledge:</strong> Add new documents weekly (customer conversations, market research, technical findings)</li>
+            <li><strong>Desktop Commander:</strong> Update monthly via <code>npm update -g @cyanheads/desktop-commander</code></li>
+            <li><strong>Claude Desktop:</strong> App auto-updates, but check for major releases quarterly</li>
+        </ul>
+
+        <h3>Backup Your Work</h3>
+        <ul>
+            <li>Claude conversations auto-save to your account</li>
+            <li>Documents created by Claude → save to Dropbox/Google Drive/GitHub</li>
+            <li>Export Project Knowledge periodically (download all docs)</li>
+        </ul>
+
+        <h3>Organize Your Outputs</h3>
+        <p>Create a folder structure for Claude-generated content:</p>
+        <div class="code-block">~/OxideMBE-Foundry/
+├── Funding/
+│   ├── SPRIND/
+│   ├── EIC/
+│   └── VCs/
+├── Business-Plans/
+├── Technical-Docs/
+├── Market-Research/
+├── Legal/
+└── Presentations/</div>
+
+        <div class="quick-links">
+            <h3>🔗 Quick Reference Links</h3>
+            <ul>
+                <li><strong>Claude Pro:</strong> <a href="https://claude.ai/upgrade" target="_blank">claude.ai/upgrade</a></li>
+                <li><strong>Claude Desktop Download:</strong> <a href="https://claude.ai/download" target="_blank">claude.ai/download</a></li>
+                <li><strong>Desktop Commander GitHub:</strong> <a href="https://github.com/cyanheads/desktop-commander" target="_blank">github.com/cyanheads/desktop-commander</a></li>
+                <li><strong>Node.js Download:</strong> <a href="https://nodejs.org" target="_blank">nodejs.org</a></li>
+                <li><strong>MCP Documentation:</strong> <a href="https://modelcontextprotocol.io" target="_blank">modelcontextprotocol.io</a></li>
+            </ul>
+        </div>
+
+        <h2>Troubleshooting Guide</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Solution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Claude Desktop won't start</td>
+                    <td>1. Check system requirements<br>2. Reinstall app<br>3. Check if another instance is running</td>
+                </tr>
+                <tr>
+                    <td>MCP server not loading</td>
+                    <td>1. Verify config file JSON syntax<br>2. Check Node.js installation<br>3. Restart Claude Desktop completely<br>4. Try manual MCP server start: <code>npx @cyanheads/desktop-commander</code></td>
+                </tr>
+                <tr>
+                    <td>Project knowledge not being referenced</td>
+                    <td>1. Verify documents uploaded successfully<br>2. Explicitly mention "use project knowledge"<br>3. Check file formats (some may not be readable)</td>
+                </tr>
+                <tr>
+                    <td>File permission errors</td>
+                    <td>1. Check folder permissions<br>2. Set allowed directories in Desktop Commander<br>3. Run with appropriate user privileges</td>
+                </tr>
+                <tr>
+                    <td>Claude gives generic responses</td>
+                    <td>1. Be more specific in prompts<br>2. Reference specific documents: "According to the SPRIND plan..."<br>3. Ask for sources: "Cite which documents you're using"</td>
+                </tr>
+                <tr>
+                    <td>Tool usage is slow</td>
+                    <td>1. Check internet connection<br>2. Reduce number of simultaneous tool calls<br>3. Upgrade to faster machine (if very old hardware)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Getting Help</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>📧 Email Ryan</h4>
+                <p>Questions about setup or usage? Ryan can help troubleshoot or do a screenshare walkthrough</p>
+            </div>
+            <div class="feature-card">
+                <h4>📚 Documentation</h4>
+                <p>Desktop Commander docs: <a href="https://github.com/cyanheads/desktop-commander" target="_blank">GitHub</a><br>
+                MCP Protocol: <a href="https://modelcontextprotocol.io" target="_blank">Official docs</a></p>
+            </div>
+            <div class="feature-card">
+                <h4>💬 Claude Support</h4>
+                <p>For Claude Pro issues: <a href="https://support.anthropic.com" target="_blank">support.anthropic.com</a></p>
+            </div>
+        </div>
+
+        <div class="success" style="margin-top: 40px;">
+            <h3 style="margin-top: 0;">🎉 You're All Set!</h3>
+            <p>Your AI startup development system is ready. Start with simple tasks to get comfortable, then tackle increasingly complex strategic work. The system gets better as you add more knowledge and learn to prompt effectively.</p>
+            <p style="margin-top: 15px;"><strong>First real task suggestion:</strong> "Based on our project knowledge, create a one-page executive summary of the Oxide MBE Foundry opportunity for potential advisors. Focus on: unique technology advantage, market validation, team credentials, and 18-month milestones."</p>
+        </div>
+
+        <p style="text-align: center; margin-top: 40px; color: #666; font-size: 14px;">
+            Setup Guide v1.0 | Last Updated: January 2025
+        </p>
+    </div>
+</body>
+</html>

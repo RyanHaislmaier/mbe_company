@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8" (200mm) Komponenten MBE Tool - FAT/SAT/PAT Schedule</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1b4965 0%, #5fa8d3 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            margin: 5px;
+        }
+
+        .header .location {
+            color: #bee9e8;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #bee9e8;
+            text-decoration: none;
+            border: 1px solid rgba(190,233,232,0.3);
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(190,233,232,0.2);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #5fa8d3;
+        }
+
+        .info-card h3 {
+            color: #5fa8d3;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9em;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .value {
+            color: #bee9e8;
+            font-weight: 600;
+        }
+
+        /* Gantt Section */
+        .gantt-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .gantt-section h2 {
+            color: #5fa8d3;
+            margin-bottom: 10px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .gantt-section h2 .phase-badge {
+            background: linear-gradient(135deg, #5fa8d3, #1b4965);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.6em;
+            color: #fff;
+        }
+
+        .gantt-section .description {
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .gantt-container {
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        .gantt-chart {
+            min-width: 1400px;
+        }
+
+        /* Week-based header */
+        .gantt-header {
+            display: grid;
+            grid-template-columns: 300px repeat(24, 1fr);
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .gantt-header-task {
+            padding: 12px 15px;
+            font-weight: 600;
+            color: #5fa8d3;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .gantt-header-cell {
+            padding: 8px 2px;
+            text-align: center;
+            font-size: 0.7em;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+        }
+
+        .gantt-header-cell.month {
+            background: rgba(95,168,211,0.1);
+            font-weight: 600;
+            color: #5fa8d3;
+            font-size: 0.75em;
+        }
+
+        .gantt-row {
+            display: grid;
+            grid-template-columns: 300px repeat(24, 1fr);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            min-height: 50px;
+            align-items: center;
+        }
+
+        .gantt-row:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .gantt-row.category {
+            background: rgba(95,168,211,0.1);
+            min-height: 45px;
+        }
+
+        .gantt-row.subcategory {
+            background: rgba(95,168,211,0.05);
+        }
+
+        .gantt-task {
+            padding: 10px 15px;
+            font-size: 0.85em;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gantt-task.indent-1 { padding-left: 30px; }
+        .gantt-task.indent-2 { padding-left: 50px; font-size: 0.8em; color: #999; }
+
+        .task-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .icon-fat { background: #e63946; }
+        .icon-sat { background: #2a9d8f; }
+        .icon-pat { background: #e9c46a; color: #333; }
+        .icon-prep { background: #457b9d; }
+        .icon-test { background: #8338ec; }
+        .icon-doc { background: #ff6b6b; }
+
+        .gantt-cell {
+            border-right: 1px solid rgba(255,255,255,0.02);
+            height: 100%;
+            position: relative;
+        }
+
+        .gantt-bar {
+            position: absolute;
+            height: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65em;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            padding: 0 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gantt-bar:hover {
+            transform: translateY(-50%) scale(1.03);
+            z-index: 10;
+        }
+
+        .bar-fat { background: linear-gradient(90deg, #e63946, #f4a261); }
+        .bar-sat { background: linear-gradient(90deg, #2a9d8f, #52b788); }
+        .bar-pat { background: linear-gradient(90deg, #e9c46a, #f4a261); color: #333; }
+        .bar-prep { background: linear-gradient(90deg, #457b9d, #1d3557); }
+        .bar-test { background: linear-gradient(90deg, #8338ec, #c77dff); }
+        .bar-doc { background: linear-gradient(90deg, #ff6b6b, #ee5a6f); }
+        .bar-milestone { background: linear-gradient(90deg, #ff8c00, #ffa500); }
+        .bar-critical { animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(230,57,70,0.4); }
+            50% { opacity: 0.9; box-shadow: 0 0 0 8px rgba(230,57,70,0); }
+        }
+
+        .milestone-diamond {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ff8c00;
+            transform: translateY(-50%) rotate(45deg);
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(255,140,0,0.5);
+        }
+
+        /* Checklist Styles */
+        .checklist-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .checklist-section h2 {
+            color: #5fa8d3;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .checklist-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 25px;
+            border-top: 4px solid;
+        }
+
+        .checklist-card.fat { border-color: #e63946; }
+        .checklist-card.sat { border-color: #2a9d8f; }
+        .checklist-card.pat { border-color: #e9c46a; }
+
+        .checklist-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .checklist-card h3 .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.6em;
+            font-weight: 600;
+        }
+
+        .checklist-card.fat h3 .badge { background: #e63946; }
+        .checklist-card.sat h3 .badge { background: #2a9d8f; }
+        .checklist-card.pat h3 .badge { background: #e9c46a; color: #333; }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9em;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #5fa8d3;
+            border-radius: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            color: #5fa8d3;
+        }
+
+        .checkbox.checked {
+            background: #5fa8d3;
+            color: #fff;
+        }
+
+        .checklist .spec {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 4px;
+        }
+
+        /* Criteria Tables */
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.85em;
+        }
+
+        .criteria-table th {
+            background: rgba(95,168,211,0.2);
+            padding: 12px;
+            text-align: left;
+            color: #5fa8d3;
+            border-bottom: 2px solid rgba(95,168,211,0.3);
+        }
+
+        .criteria-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .criteria-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .status-pass { color: #2a9d8f; font-weight: 600; }
+        .status-fail { color: #e63946; font-weight: 600; }
+        .status-pending { color: #e9c46a; font-weight: 600; }
+
+        /* Timeline Summary */
+        .timeline-summary {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item {
+            text-align: center;
+        }
+
+        .timeline-item .date {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #5fa8d3;
+        }
+
+        .timeline-item .label {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .timeline-arrow {
+            color: #5fa8d3;
+            font-size: 2em;
+            align-self: center;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>8" (200mm) Komponenten MBE Tool</h1>
+            <div>
+                <span class="badge">FAT/SAT/PAT Schedule</span>
+                <span class="badge">Research & Development Phase</span>
+            </div>
+            <div class="location">Installation Site: Paul Drude Institute (PDI), Berlin</div>
+            <div class="nav-links">
+                <a href="../strategy/Strategic_Business_Plan_2025_2035.html" class="nav-link">Master Plan</a>
+                <a href="12inch_FAT_SAT_PAT_Schedule.html" class="nav-link">12" Tool Schedule</a>
+            </div>
+        </div>
+
+        <!-- Timeline Summary -->
+        <div class="timeline-summary">
+            <div class="timeline-item">
+                <div class="date">Q2 2026</div>
+                <div class="label">Purchase Order</div>
+            </div>
+            <div class="timeline-arrow">&rarr;</div>
+            <div class="timeline-item">
+                <div class="date">Q1 2027</div>
+                <div class="label">FAT @ Komponenten</div>
+            </div>
+            <div class="timeline-arrow">&rarr;</div>
+            <div class="timeline-item">
+                <div class="date">Q2 2027</div>
+                <div class="label">SAT @ PDI</div>
+            </div>
+            <div class="timeline-arrow">&rarr;</div>
+            <div class="timeline-item">
+                <div class="date">Q3 2027</div>
+                <div class="label">PAT Complete</div>
+            </div>
+            <div class="timeline-arrow">&rarr;</div>
+            <div class="timeline-item">
+                <div class="date">Q4 2027</div>
+                <div class="label">Production Ready</div>
+            </div>
+        </div>
+
+        <!-- System Specifications -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>System Specifications</h3>
+                <ul>
+                    <li>Vendor: <span class="value">Dr. Eberl MBE-Komponenten GmbH</span></li>
+                    <li>System Type: <span class="value">Custom Oxide MBE</span></li>
+                    <li>Substrate Size: <span class="value">200mm (8") Silicon</span></li>
+                    <li>Base Pressure: <span class="value">&lt; 5 x 10<sup>-11</sup> mbar</span></li>
+                    <li>Max Substrate Temp: <span class="value">&gt; 800C</span></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Source Configuration</h3>
+                <ul>
+                    <li>TTIP Delivery: <span class="value">Gas Injection + Bubbler</span></li>
+                    <li>Barium Cell: <span class="value">High-T Effusion (500-700C)</span></li>
+                    <li>Strontium Cell: <span class="value">High-T Effusion (350-500C)</span></li>
+                    <li>Ti Cell: <span class="value">High-T Effusion (up to 1800C)</span></li>
+                    <li>Oxygen Source: <span class="value">RF Plasma / Molecular O2</span></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Diagnostics</h3>
+                <ul>
+                    <li>RHEED: <span class="value">15-25 keV, CCD Camera</span></li>
+                    <li>QCM: <span class="value">Flux Calibration</span></li>
+                    <li>RGA: <span class="value">1-300 amu</span></li>
+                    <li>Pyrometer: <span class="value">Optical, 400-1000C</span></li>
+                    <li>BFM: <span class="value">Beam Flux Monitor</span></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Key Contacts</h3>
+                <ul>
+                    <li>Vendor: <span class="value">Dr. Karl Eberl</span></li>
+                    <li>PDI Director: <span class="value">Prof. Roman Engel-Herbert</span></li>
+                    <li>PDI Technicians: <span class="value">Existing DCA Team</span></li>
+                    <li>Process Lead: <span class="value">TBD (Hire Q3 2026)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FAT Section -->
+        <div class="gantt-section">
+            <h2>
+                <span class="task-icon icon-fat">FAT</span>
+                Factory Acceptance Test (FAT) @ Komponenten, Germany
+                <span class="phase-badge">Q1 2027 | 4-6 Weeks</span>
+            </h2>
+            <p class="description">Testing performed at Komponenten facility in Weil der Stadt before shipping. Purpose: Verify system meets specifications under controlled conditions.</p>
+
+            <div class="gantt-container">
+                <div class="gantt-chart">
+                    <div class="gantt-header">
+                        <div class="gantt-header-task">FAT Test Item</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 1</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 2</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 3</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 4</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 5</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 4;">Week 6</div>
+                    </div>
+
+                    <!-- Day labels -->
+                    <div class="gantt-header" style="background: rgba(0,0,0,0.15);">
+                        <div class="gantt-header-task" style="font-size: 0.7em; color: #555;">Days</div>
+                        <div class="gantt-header-cell">1-2</div><div class="gantt-header-cell">3-4</div><div class="gantt-header-cell">5</div><div class="gantt-header-cell">6-7</div>
+                        <div class="gantt-header-cell">8-9</div><div class="gantt-header-cell">10-11</div><div class="gantt-header-cell">12</div><div class="gantt-header-cell">13-14</div>
+                        <div class="gantt-header-cell">15-16</div><div class="gantt-header-cell">17-18</div><div class="gantt-header-cell">19</div><div class="gantt-header-cell">20-21</div>
+                        <div class="gantt-header-cell">22-23</div><div class="gantt-header-cell">24-25</div><div class="gantt-header-cell">26</div><div class="gantt-header-cell">27-28</div>
+                        <div class="gantt-header-cell">29-30</div><div class="gantt-header-cell">31-32</div><div class="gantt-header-cell">33</div><div class="gantt-header-cell">34-35</div>
+                        <div class="gantt-header-cell">36-37</div><div class="gantt-header-cell">38-39</div><div class="gantt-header-cell">40</div><div class="gantt-header-cell">41-42</div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>VACUUM SYSTEM</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Leak Check (He Detector)</div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Leak Check</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 22;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Pump-Down to Base Pressure</div>
+                        <div class="gantt-cell" style="grid-column: span 2;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">&lt;5x10<sup>-11</sup> mbar</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 19;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>RGA Spectrum Analysis</div>
+                        <div class="gantt-cell" style="grid-column: span 4;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">RGA Scan</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 18;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Bakeout Verification (200C)</div>
+                        <div class="gantt-cell" style="grid-column: span 5;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">48hr Bakeout</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 16;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>SOURCE CELLS</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Ba Effusion Cell Temperature Profile</div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Ba Cell</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 16;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Sr Effusion Cell Temperature Profile</div>
+                        <div class="gantt-cell" style="grid-column: span 7;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Sr Cell</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 15;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>TTIP Bubbler & Delivery Validation</div>
+                        <div class="gantt-cell" style="grid-column: span 8;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-fat bar-critical" style="left: 5%; right: 5%;">TTIP System</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Shutter Response Time (&lt;1 sec)</div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                        <div class="gantt-cell" style="grid-column: span 1; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 10%; right: 10%;">&#10003;</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Flux Calibration (QCM)</div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Flux Cal</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 12;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>SUBSTRATE HANDLING</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Load Lock Cycle Time (&lt;15 min)</div>
+                        <div class="gantt-cell" style="grid-column: span 12;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">LL Test</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Transfer Arm Positioning (0.5mm)</div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Transfer</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 9;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Heater Performance (800C+)</div>
+                        <div class="gantt-cell" style="grid-column: span 14;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Heater</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 8;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>DIAGNOSTICS</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>RHEED Pattern Quality</div>
+                        <div class="gantt-cell" style="grid-column: span 15;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat bar-critical" style="left: 5%; right: 5%;">RHEED</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 7;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Pyrometer Calibration</div>
+                        <div class="gantt-cell" style="grid-column: span 16;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-fat" style="left: 5%; right: 5%;">Pyro</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>DOCUMENTATION & SIGNOFF</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>FAT Protocol Completion</div>
+                        <div class="gantt-cell" style="grid-column: span 18;"></div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-doc" style="left: 5%; right: 5%;">Documentation</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 2;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>FAT Signoff & Ship Approval</div>
+                        <div class="gantt-cell" style="grid-column: span 22;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-milestone" style="left: 5%; right: 5%;">SIGNOFF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAT Section -->
+        <div class="gantt-section">
+            <h2>
+                <span class="task-icon icon-sat">SAT</span>
+                Site Acceptance Test (SAT) @ PDI, Berlin
+                <span class="phase-badge">Q2 2027 | 3-4 Weeks</span>
+            </h2>
+            <p class="description">Testing performed after installation at PDI. Purpose: Verify system operates correctly in final environment with local utilities.</p>
+
+            <div class="gantt-container">
+                <div class="gantt-chart">
+                    <div class="gantt-header">
+                        <div class="gantt-header-task">SAT Test Item</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 6;">Week 1</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 6;">Week 2</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 6;">Week 3</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 6;">Week 4</div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>INSTALLATION & UTILITIES</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-prep">P</span>Mechanical Installation Complete</div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-prep" style="left: 5%; right: 5%;">Install</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 20;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-prep">P</span>Electrical Connections Verified</div>
+                        <div class="gantt-cell" style="grid-column: span 3;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-prep" style="left: 5%; right: 5%;">Elec</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 19;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-prep">P</span>Chilled Water Connected</div>
+                        <div class="gantt-cell" style="grid-column: span 4;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-prep" style="left: 5%; right: 5%;">H2O</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 18;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-prep">P</span>Gas Lines Connected (O2, Ar, N2)</div>
+                        <div class="gantt-cell" style="grid-column: span 5;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-prep" style="left: 5%; right: 5%;">Gas</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 17;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>VACUUM VERIFICATION</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Pump-Down After Transport</div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-sat" style="left: 5%; right: 5%;">Pump Down + Bake</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 14;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Base Pressure Confirmed</div>
+                        <div class="gantt-cell" style="grid-column: span 9;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-sat bar-critical" style="left: 5%; right: 5%;">&lt;1x10<sup>-10</sup></div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>SOURCE RE-CALIBRATION</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>All Source Cells Verified</div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-sat" style="left: 5%; right: 5%;">Source Cal</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>TTIP System Site Verification</div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-sat bar-critical" style="left: 5%; right: 5%;">TTIP Site</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 8;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>CONTROL SYSTEM</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Software & Recipe Verification</div>
+                        <div class="gantt-cell" style="grid-column: span 15;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-sat" style="left: 5%; right: 5%;">Software</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Safety Interlocks Test</div>
+                        <div class="gantt-cell" style="grid-column: span 17;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-sat" style="left: 5%; right: 5%;">Safety</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 5;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>DOCUMENTATION & HANDOVER</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>Training (PDI Technicians)</div>
+                        <div class="gantt-cell" style="grid-column: span 18;"></div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-doc" style="left: 5%; right: 5%;">Training</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 2;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>SAT Protocol & Warranty Start</div>
+                        <div class="gantt-cell" style="grid-column: span 21;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-milestone" style="left: 5%; right: 5%;">SAT COMPLETE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAT Section -->
+        <div class="gantt-section">
+            <h2>
+                <span class="task-icon icon-pat">PAT</span>
+                Process Acceptance Test (PAT) - BTO/STO Qualification
+                <span class="phase-badge">Q2-Q3 2027 | 8-12 Weeks</span>
+            </h2>
+            <p class="description">Process validation for STO buffer layers and BTO growth. Purpose: Demonstrate production-ready process capability with defined quality metrics.</p>
+
+            <div class="gantt-container">
+                <div class="gantt-chart">
+                    <div class="gantt-header">
+                        <div class="gantt-header-task">PAT Process Step</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 1</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 2</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 3</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 4</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 5</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 6</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 7</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 8</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 9</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 10</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 11</div>
+                        <div class="gantt-header-cell month" style="grid-column: span 2;">Wk 12</div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>SrTiO3 BUFFER DEVELOPMENT</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>Si Substrate Prep Optimization</div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-pat" style="left: 5%; right: 5%;">Si Prep</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 22;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>STO Growth Window Mapping</div>
+                        <div class="gantt-cell" style="grid-column: span 2;"></div>
+                        <div class="gantt-cell" style="grid-column: span 4; position: relative;">
+                            <div class="gantt-bar bar-pat" style="left: 5%; right: 5%;">STO Window</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 18;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>RHEED Oscillation Validation</div>
+                        <div class="gantt-cell" style="grid-column: span 5;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">RHEED</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 17;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>XRD Crystallinity Confirmation</div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">XRD</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 16;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>BaTiO3 TTIP GROWTH</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>TTIP Delivery Optimization</div>
+                        <div class="gantt-cell" style="grid-column: span 7;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-pat bar-critical" style="left: 5%; right: 5%;">TTIP Opt</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 14;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>Ba/Ti Flux Ratio Mapping</div>
+                        <div class="gantt-cell" style="grid-column: span 9;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-pat" style="left: 5%; right: 5%;">Flux Ratio</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 12;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>Self-Regulation Window Validation</div>
+                        <div class="gantt-cell" style="grid-column: span 11;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-pat bar-critical" style="left: 5%; right: 5%;">Self-Reg</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 10;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>CHARACTERIZATION</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Stoichiometry (RBS/XPS)</div>
+                        <div class="gantt-cell" style="grid-column: span 13;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">Stoich</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 9;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Uniformity Mapping (Ellipsometry)</div>
+                        <div class="gantt-cell" style="grid-column: span 14;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">Uniform</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 8;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Surface Roughness (AFM)</div>
+                        <div class="gantt-cell" style="grid-column: span 15;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">AFM</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 7;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-test">T</span>Dielectric Properties</div>
+                        <div class="gantt-cell" style="grid-column: span 16;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-test" style="left: 5%; right: 5%;">Dielec</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 6;"></div>
+                    </div>
+
+                    <div class="gantt-row category">
+                        <div class="gantt-task"><strong>REPRODUCIBILITY RUNS</strong></div>
+                        <div class="gantt-cell" style="grid-column: span 24;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-pat">P</span>30-Run Reproducibility Study</div>
+                        <div class="gantt-cell" style="grid-column: span 17;"></div>
+                        <div class="gantt-cell" style="grid-column: span 5; position: relative;">
+                            <div class="gantt-bar bar-pat" style="left: 5%; right: 5%;">30 Runs (2% variation)</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 2;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>Process Documentation & SOP</div>
+                        <div class="gantt-cell" style="grid-column: span 20;"></div>
+                        <div class="gantt-cell" style="grid-column: span 3; position: relative;">
+                            <div class="gantt-bar bar-doc" style="left: 5%; right: 5%;">SOPs</div>
+                        </div>
+                        <div class="gantt-cell" style="grid-column: span 1;"></div>
+                    </div>
+
+                    <div class="gantt-row">
+                        <div class="gantt-task indent-1"><span class="task-icon icon-doc">D</span>PAT SIGNOFF - Production Ready</div>
+                        <div class="gantt-cell" style="grid-column: span 22;"></div>
+                        <div class="gantt-cell" style="grid-column: span 2; position: relative;">
+                            <div class="gantt-bar bar-milestone" style="left: 5%; right: 5%;">PAT OK</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acceptance Criteria Checklists -->
+        <div class="checklist-section">
+            <h2>Acceptance Criteria Checklists</h2>
+
+            <div class="checklist-grid">
+                <div class="checklist-card fat">
+                    <h3>FAT Acceptance Criteria <span class="badge">FACTORY</span></h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Base Pressure</strong>
+                                <div class="spec">&lt; 5 x 10<sup>-11</sup> mbar after 48hr bakeout</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Leak Rate</strong>
+                                <div class="spec">&lt; 1 x 10<sup>-10</sup> mbar L/s (He detector)</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Ba Effusion Cell</strong>
+                                <div class="spec">500-700C, 1% stability over 2hr</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Sr Effusion Cell</strong>
+                                <div class="spec">350-500C, 1% stability over 2hr</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Ti High-T Effusion Cell</strong>
+                                <div class="spec">Up to 1800C, 1% stability over 2hr</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>TTIP Delivery</strong>
+                                <div class="spec">5% flux stability, no condensation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Shutter Response</strong>
+                                <div class="spec">&lt; 1 second open/close</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>RHEED Pattern</strong>
+                                <div class="spec">Clear diffraction, stable during heating</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Substrate Heater</strong>
+                                <div class="spec">&gt; 800C, 5C uniformity</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="checklist-card sat">
+                    <h3>SAT Acceptance Criteria <span class="badge">SITE</span></h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Post-Transport Vacuum</strong>
+                                <div class="spec">&lt; 1 x 10<sup>-10</sup> mbar achieved</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Utility Connections</strong>
+                                <div class="spec">All utilities verified operational</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Source Recalibration</strong>
+                                <div class="spec">All sources within 5% of FAT values</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Control System</strong>
+                                <div class="spec">All recipes execute correctly</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Safety Interlocks</strong>
+                                <div class="spec">All safety systems verified</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Load Lock Function</strong>
+                                <div class="spec">&lt; 15 min cycle, particle-free</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Training Complete</strong>
+                                <div class="spec">PDI staff certified on operation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Documentation</strong>
+                                <div class="spec">All manuals and SOPs delivered</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="checklist-card pat">
+                    <h3>PAT Acceptance Criteria <span class="badge">PROCESS</span></h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>STO Buffer Quality</strong>
+                                <div class="spec">Single-phase, (001) oriented, XRD FWHM &lt; 0.5</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>BTO Stoichiometry</strong>
+                                <div class="spec">Ti/Ba ratio 1.00 0.02 (RBS/XPS)</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Thickness Uniformity</strong>
+                                <div class="spec">&lt; 5% across 200mm wafer</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Surface Roughness</strong>
+                                <div class="spec">&lt; 1 nm RMS (AFM)</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Dielectric Constant</strong>
+                                <div class="spec">&gt; 250 @ 1 MHz</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>RHEED Oscillations</strong>
+                                <div class="spec">Layer-by-layer growth confirmed</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Reproducibility</strong>
+                                <div class="spec">30 runs, 2% run-to-run variation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="checkbox">&#9744;</span>
+                            <div>
+                                <strong>Process Documentation</strong>
+                                <div class="spec">Complete SOPs, recipes, parameters</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Test Protocol Table -->
+        <div class="checklist-section">
+            <h2>Critical Test Protocol Summary</h2>
+            <table class="criteria-table">
+                <thead>
+                    <tr>
+                        <th>Test Category</th>
+                        <th>Parameter</th>
+                        <th>Target Spec</th>
+                        <th>Test Method</th>
+                        <th>Pass/Fail Criteria</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3"><strong>Vacuum</strong></td>
+                        <td>Base Pressure</td>
+                        <td>&lt; 5x10<sup>-11</sup> mbar</td>
+                        <td>Ion gauge, 48hr bakeout</td>
+                        <td class="status-pending">PASS if &lt; spec</td>
+                    </tr>
+                    <tr>
+                        <td>Leak Rate</td>
+                        <td>&lt; 1x10<sup>-10</sup> mbar L/s</td>
+                        <td>He leak detector</td>
+                        <td class="status-pending">PASS if &lt; spec</td>
+                    </tr>
+                    <tr>
+                        <td>RGA Cleanliness</td>
+                        <td>H2O &lt; 1x10<sup>-11</sup></td>
+                        <td>RGA scan</td>
+                        <td class="status-pending">PASS if clean spectrum</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>Sources</strong></td>
+                        <td>Ba Cell Stability</td>
+                        <td>1% over 2hr</td>
+                        <td>QCM monitoring</td>
+                        <td class="status-pending">PASS if &lt; 1%</td>
+                    </tr>
+                    <tr>
+                        <td>TTIP Flux Stability</td>
+                        <td>5% over 2hr</td>
+                        <td>QCM + RGA</td>
+                        <td class="status-pending">PASS if &lt; 5%</td>
+                    </tr>
+                    <tr>
+                        <td>Shutter Speed</td>
+                        <td>&lt; 1 second</td>
+                        <td>Optical sensor</td>
+                        <td class="status-pending">PASS if &lt; 1s</td>
+                    </tr>
+                    <tr>
+                        <td>Cross-talk</td>
+                        <td>None detected</td>
+                        <td>RGA during operation</td>
+                        <td class="status-pending">PASS if isolated</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>Film Quality</strong></td>
+                        <td>Stoichiometry</td>
+                        <td>Ti/Ba = 1.00  0.02</td>
+                        <td>RBS / XPS</td>
+                        <td class="status-pending">PASS if in range</td>
+                    </tr>
+                    <tr>
+                        <td>Crystallinity</td>
+                        <td>XRD FWHM &lt; 0.5</td>
+                        <td>X-ray diffraction</td>
+                        <td class="status-pending">PASS if &lt; 0.5</td>
+                    </tr>
+                    <tr>
+                        <td>Uniformity (200mm)</td>
+                        <td>&lt; 5%</td>
+                        <td>Ellipsometry map</td>
+                        <td class="status-pending">PASS if &lt; 5%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Learnings for 12" Tool -->
+        <div class="info-card" style="background: rgba(255,140,0,0.1); border-left-color: #ff8c00; margin-top: 30px;">
+            <h3 style="color: #ff8c00;">Key Learnings to Feed into 12" (300mm) Tool Specification</h3>
+            <ul>
+                <li><strong>TTIP Delivery Optimization:</strong> <span class="value">Document optimal bubbler temp, line heating, injector design</span></li>
+                <li><strong>Self-Regulation Window:</strong> <span class="value">Map Ba-excess regime for automatic stoichiometry control</span></li>
+                <li><strong>Growth Recipe Parameters:</strong> <span class="value">Finalize temperatures, flux ratios, O2 pressure for 300mm scale</span></li>
+                <li><strong>EFEM Integration Requirements:</strong> <span class="value">Define automation interface based on 8" manual handling experience</span></li>
+                <li><strong>Maintenance Schedule:</strong> <span class="value">Determine source refill frequency, cleaning intervals</span></li>
+                <li><strong>Safety Protocols:</strong> <span class="value">Document all safety learnings for commercial facility</span></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>Epitaxial Oxide Platform GmbH - 8" Tool FAT/SAT/PAT Schedule</p>
+            <p style="font-size: 0.85em; margin-top: 10px;">Last Updated: December 2025 | Document Version: 1.0</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "meeting_id": "2025-12-01-001",
+  "date": "2025-12-01",
+  "attendees": ["Ryan", "Roman Engel-Herbert"],
+  "location": "Virtual/Phone",
+  "duration_minutes": null,
+  "summary": "Strategic planning discussion covering Komponenten vendor update, PDI development pathway, de-risking strategy, and customer discovery priorities",
+
+  "key_updates": {
+    "komponenten_300mm_capability": {
+      "status": "CONFIRMED",
+      "details": "Komponenten has 300mm (12-inch) chamber capability - not publicly announced",
+      "source": "Roman's direct conversation with Dr. Karl Eberl (Komponenten owner)",
+      "evidence": "Already sold a 12-inch system to an undisclosed company (non-Chinese)",
+      "impact": "Major upgrade in vendor scoring - Komponenten now definitively ahead of DCA for 300mm capability",
+      "action_items": ["Update vendor comparison documents", "Revise SPRIND application if needed"]
+    },
+
+    "pdi_development_pathway": {
+      "timeline": {
+        "2026": "200mm Komponenten tool installation and testing at PDI",
+        "2027": "Scale to 300mm based on learnings"
+      },
+      "purpose": "De-risk BTO material development before full commercial scale",
+      "roman_role": "Director at PDI - can leverage facility for R&D",
+      "synergy": "PDI work feeds directly into startup technical capability"
+    },
+
+    "komponenten_technical_advantages": {
+      "uniformity_simulation": "Extensive simulation work on flux uniformity in chambers",
+      "expertise_level": "Way ahead of any other vendor in oxide MBE space",
+      "additional_capability": "Expert expertise in Si and SiGe growth",
+      "future_opportunity": "Strain engineering via SiGe buffer layers for enhanced BTO/STO properties"
+    }
+  },
+
+  "business_development": {
+    "company_formation": {
+      "entity_type": "LLC",
+      "target_timing": "Early 2026",
+      "roman_position": "Can maintain PDI director role while having startup (revenue generation potential for PDI)"
+    },
+
+    "de_risking_priority": {
+      "primary_need": "Customer discovery and validation",
+      "goal": "List of potential companies AND specific people/contacts",
+      "use_case": "Roman can 'serendipitously' meet at conferences for sales pitches",
+      "investor_value": "Hard evidence of demand (X dollars for Y wafers over Z years) = de-risked investment"
+    },
+
+    "funding_timeline": {
+      "first_pitch_target": "April 2026",
+      "funding_sources_to_research": ["EXIST (European?)", "Humboldt Innovation Funding"]
+    }
+  },
+
+  "insider_market_intelligence": {
+    "nvidia_bto_demand": {
+      "source": "Ryan's PsiQuantum insider knowledge",
+      "details": "NVIDIA wants to purchase BTO substrates through GlobalFoundries and PsiQuantum",
+      "application": "Optical transceivers for data centers",
+      "significance": "MAJOR - validates large-scale commercial demand from tier-1 player",
+      "psiquantum_strategy": "Planning to develop own BTO-based transceiver devices (higher margin than substrate-only)"
+    },
+
+    "kepler_computing_sto_sale": {
+      "product": "Pure seed STO (5-10nm on Silicon)",
+      "price_point": "$25,000 per wafer",
+      "volume": "~10 wafers initial order",
+      "status": "COMPLETED SALE",
+      "significance": "Validates premium pricing and real commercial demand",
+      "action_item": "Research Kepler Computing's use case and extrapolate similar companies"
+    }
+  },
+
+  "team_capabilities_to_leverage": {
+    "expert_theorists": {
+      "roman_collaborator": "Name TBD - theoretical materials expertise",
+      "penn_state_venkat_gopalan": "Ryan's former professor - metrology and materials characterization",
+      "penn_state_long_qing_chen": "Phase-field modeling and ferroelectric theory"
+    },
+    "ai_mbe_expertise": {
+      "capability": "AI-assisted MBE growth using RHEED feedback",
+      "status": "Proven implementation",
+      "applicability": "Can apply to BTO and STO growth optimization"
+    }
+  },
+
+  "strategic_roadmap": {
+    "phase_1": "STO and BTO growth development (next 2 years)",
+    "phase_2": "Komponenten MBE platform collaboration and development",
+    "future_rd": "Strain engineering with SiGe buffer layers for enhanced properties"
+  },
+
+  "action_items": [
+    {
+      "owner": "Ryan",
+      "task": "Deep research on potential BTO/STO substrate buyers",
+      "priority": "HIGH",
+      "details": "Leverage Bay Area network (limited) and insider knowledge from PsiQuantum"
+    },
+    {
+      "owner": "Ryan",
+      "task": "Research Kepler Computing - use case and similar companies",
+      "priority": "HIGH"
+    },
+    {
+      "owner": "Ryan",
+      "task": "Research EXIST funding program",
+      "priority": "MEDIUM"
+    },
+    {
+      "owner": "Ryan",
+      "task": "Research Humboldt Innovation Funding",
+      "priority": "MEDIUM"
+    },
+    {
+      "owner": "Roman",
+      "task": "LLC formation planning",
+      "priority": "MEDIUM",
+      "timeline": "Early 2026"
+    },
+    {
+      "owner": "Both",
+      "task": "Prepare materials for April 2026 funding pitch",
+      "priority": "HIGH"
+    }
+  ],
+
+  "next_meeting": null,
+  "notes_author": "Ryan",
+  "last_updated": "2025-12-01"
+}

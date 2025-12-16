@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s /b c:Usersryanhworkspacembe_company)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(cat:*)",
+      "Bash(python3 -c \"\ncontent = ''''''# CLAUDE.md\n\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\n\n## Repository Overview\n\nThis is a **strategic planning and business development repository** for founding a deep-tech semiconductor materials startup: **Epitaxial Oxide Platform GmbH** - the world''s first commercial MBE (Molecular Beam Epitaxy) foundry for complex oxide thin films (BaTiO3/SrTiO3) on 300mm silicon substrates.\n\n**Not a software project** - this repository contains business plans, funding applications, technical specifications, and strategic documents for building a physical semiconductor materials company.\n\n## Project Structure\n\n\\`\\`\\`\nmbe_company/\n├── CLAUDE.md                             # This file - project guidance for Claude\n├── archive/\n│   └── scripts/\n│       └── download_funding_guide.py     # Archived utility scripts\n├── contacts/\n│   ├── conference_leads/                 # Conference speaker contacts\n│   ├── databases/\n│   │   └── customer_contacts_database.csv\n│   ├── PRIORITY_SALES_TARGETS.md\n│   └── Sales_Playbook_2025.html\n├── documents/\n│   ├── business_plans/\n│   │   ├── SPRIND_Business_Plan.html     # 1M SPRIND grant application\n│   │   └── SPRIND_Presentation_Oxide_MBE_Foundry.html\n│   ├── setup_guides/\n│   │   ├── AI_System_Setup_Guide_for_Roman.html\n│   │   └── Claude_Code_Setup_Guide_for_Ranju.html\n│   ├── technical_specs/\n│   │   └── 20251008_technical_specs.txt  # Master technical specification\n│   └── PDI_Legal_Boundary_Analysis.html\n├── meeting_notes/                        # Meeting transcripts and notes\n├── research/\n│   ├── funding/\n│   │   ├── Complete_Funding_Roadmap.html\n│   │   ├── European_Deep_Tech_Funding_Guide_2025_2026.html\n│   │   ├── European_Funding_Guide.html\n│   │   ├── European Deep-Tech Hardware Funding.pdf\n│   │   └── European Deep.docx\n│   ├── market_intelligence/              # Market research reports\n│   └── vendor_analysis/                  # MBE equipment vendor comparisons\n\\`\\`\\`\n''''''\n\nwith open(''CLAUDE.md'', ''w'', encoding=''utf-8'') as f:\n    f.write(content)\n\nprint(''Project structure section written'')\n\")",
+      "Bash(python:*)",
+      "Bash(dir \"c:\\Users\\ryanh\\workspace\\mbe_company\")",
+      "Bash(dir \"c:\\Users\\ryanh\\workspace\\mbe_company\\meeting_notes\")",
+      "Bash(dir \"c:\\Users\\ryanh\\workspace\\mbe_company\\documents\\business_plans\")",
+      "Bash(dir:*)",
+      "Bash(del \"c:\\Users\\ryanh\\workspace\\mbe_company\\documents\\business_plans\\Master_Business_Plan_2025_2035.html\")",
+      "Bash(pip install:*)",
+      "Bash(del \"c:\\Users\\ryanh\\workspace\\mbe_company\\documents\\vendor_questions\\MBE_Komponenten_Questions_Karl_Eberl.csv\")",
+      "Bash(del \"c:\\Users\\ryanh\\workspace\\mbe_company\\documents\\vendor_questions\\create_excel.py\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

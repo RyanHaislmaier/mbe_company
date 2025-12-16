@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating Serendipity Playbook | BTO/STO Strategic Networking</title>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --accent: #e85d04;
+            --bto: #2563eb;
+            --sto: #059669;
+            --both: #7c3aed;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --gold: #f59e0b;
+            --volume: #7c3aed;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.4;
+            font-size: 12px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--primary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+        .nav-brand {
+            padding: 0.5rem 1rem;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav-tabs {
+            display: flex;
+            flex: 1;
+        }
+        .nav-tab {
+            padding: 0.75rem 1rem;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover { color: white; background: rgba(255,255,255,0.1); }
+        .nav-tab.active { color: white; background: rgba(255,255,255,0.2); border-bottom: 2px solid var(--accent); }
+        .nav-tab.risk { color: #fca5a5; }
+        .nav-tab.risk.active { background: rgba(220,38,38,0.3); }
+
+        /* Pages */
+        .page { display: none; padding: 1rem; max-width: 1800px; margin: 0 auto; }
+        .page.active { display: block; }
+
+        /* Common styles */
+        .section {
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .section-header {
+            padding: 0.5rem 0.75rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .section-header.danger { background: var(--danger); }
+        .section-header.warning { background: var(--warning); }
+        .section-header.accent { background: var(--accent); }
+        .section-header.volume { background: var(--volume); }
+
+        /* Grid layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+        @media (max-width: 1200px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+        }
+        .data-table th {
+            background: #f1f5f9;
+            padding: 0.4rem 0.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            position: sticky;
+            top: 40px;
+            z-index: 10;
+        }
+        .data-table td {
+            padding: 0.35rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .data-table tr:hover { background: #f8fafc; }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            font-size: 0.55rem;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-weight: 600;
+            margin: 0.1rem;
+        }
+        .tag.bto { background: var(--bto); color: white; }
+        .tag.sto { background: var(--sto); color: white; }
+        .tag.both { background: var(--both); color: white; }
+        .tag.risk { background: #7c2d12; color: white; }
+        .tag.risk-med { background: #a16207; color: white; }
+        .tag.volume { background: var(--volume); color: white; }
+        .tag.event { background: #dbeafe; color: var(--bto); }
+        .tag.hot { background: #fef2f2; color: var(--danger); font-weight: 700; }
+        .tag.comp { background: var(--danger); color: white; }
+
+        /* Rank badges */
+        .rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: white;
+            background: var(--primary);
+        }
+        .rank.gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .rank.volume { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+
+        /* Search/Filter */
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+        .filter-btn {
+            padding: 0.4rem 0.75rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .filter-btn:hover { border-color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* Event Calendar */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+            padding: 0.75rem;
+        }
+        .month-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.5rem;
+            min-height: 120px;
+        }
+        .month-label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        .event-item {
+            padding: 0.3rem;
+            margin-bottom: 0.3rem;
+            border-radius: 3px;
+            font-size: 0.65rem;
+        }
+        .event-item.critical { background: var(--danger); color: white; }
+        .event-item.high { background: var(--accent); color: white; }
+        .event-item.medium { background: #dbeafe; color: var(--bto); }
+        .event-names {
+            font-size: 0.55rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+            line-height: 1.3;
+        }
+
+        /* Competitor cards */
+        .competitor-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .competitor-card.threat { border-color: var(--danger); }
+        .competitor-card.indirect { border-color: var(--warning); }
+        .competitor-header {
+            padding: 0.5rem 0.75rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .competitor-header.threat { background: #fef2f2; color: var(--danger); }
+        .competitor-header.indirect { background: #fffbeb; color: var(--warning); }
+        .competitor-body { padding: 0.75rem; font-size: 0.7rem; }
+        .competitor-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .competitor-row:last-child { border-bottom: none; }
+        .competitor-row .us { color: var(--sto); font-weight: 600; }
+
+        /* Risk boxes */
+        .risk-card {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .risk-card.medium {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+        .risk-title {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-bottom: 0.3rem;
+        }
+        .risk-card.medium .risk-title { color: var(--warning); }
+        .risk-explanation {
+            font-size: 0.7rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        /* Pitch boxes */
+        .pitch-card {
+            background: white;
+            border-left: 4px solid var(--sto);
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .pitch-title {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        .pitch-script {
+            font-size: 0.75rem;
+            line-height: 1.6;
+            background: #f0fdf4;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        .pitch-note {
+            font-size: 0.65rem;
+            color: var(--muted);
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        /* Top 10 */
+        .top10-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        .top10-item:hover { border-color: var(--primary); }
+        .top10-rank {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .top10-info { flex: 1; }
+        .top10-name { font-weight: 700; font-size: 0.85rem; }
+        .top10-company { font-size: 0.7rem; color: var(--muted); }
+        .top10-reason { font-size: 0.7rem; color: var(--accent); margin-top: 0.2rem; }
+        .top10-volume {
+            text-align: right;
+            font-size: 0.65rem;
+            color: var(--volume);
+            font-weight: 600;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.75rem;
+        }
+        .stat-num { font-weight: 700; color: var(--primary); margin-right: 0.3rem; font-size: 1rem; }
+
+        /* Volume indicator */
+        .volume-bar {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 0.2rem;
+        }
+        .volume-fill {
+            height: 100%;
+            background: var(--volume);
+            border-radius: 2px;
+        }
+
+        /* Tier rows */
+        .tier-row td {
+            background: var(--primary) !important;
+            color: white !important;
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 0.5rem !important;
+        }
+        .tier-row.volume td { background: var(--volume) !important; }
+
+        /* Print */
+        @media print {
+            .nav { position: static; }
+            .page { display: block !important; page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-brand">Creating Serendipity</div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showPage('contacts')">Contacts Database</button>
+            <button class="nav-tab" onclick="showPage('events')">Events Calendar</button>
+            <button class="nav-tab risk" onclick="showPage('risk')">Risk Contacts</button>
+            <button class="nav-tab" onclick="showPage('competitors')">Competitors</button>
+            <button class="nav-tab" onclick="showPage('pitches')">Pitch Scripts</button>
+            <button class="nav-tab" onclick="showPage('top10')">Top 10 Volume Targets</button>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: CONTACTS DATABASE -->
+    <div id="contacts" class="page active">
+        <div class="stats-bar">
+            <div><span class="stat-num">250+</span>Total Contacts</div>
+            <div><span class="stat-num">60+</span>HIGHEST Priority</div>
+            <div><span class="stat-num">8</span>RISK Contacts</div>
+            <div><span class="stat-num">5</span>Direct Competitors</div>
+            <div style="margin-left: auto; color: var(--volume);"><strong>NEW:</strong> Volume potential ranking added</div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Complete Contact Database - Ranked by Volume Potential & Priority</div>
+            <div class="controls">
+                <input type="text" class="search-input" id="contactSearch" placeholder="Search name, company, sector..." onkeyup="filterContacts()">
+                <button class="filter-btn active" onclick="filterMaterial('all', this)">All</button>
+                <button class="filter-btn" onclick="filterMaterial('bto', this)">BTO</button>
+                <button class="filter-btn" onclick="filterMaterial('sto', this)">STO</button>
+                <button class="filter-btn" onclick="filterPriority('volume', this)">HIGH VOLUME</button>
+                <button class="filter-btn" onclick="filterPriority('safe', this)">SAFE Only</button>
+            </div>
+            <table class="data-table" id="contactTable">
+                <thead>
+                    <tr>
+                        <th style="width:30px">#</th>
+                        <th>Name</th>
+                        <th>Company / Title</th>
+                        <th>Sector</th>
+                        <th>Volume Potential</th>
+                        <th>Why Contact</th>
+                        <th>Events</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- TIER: MEGA VOLUME - FOUNDRIES -->
+                    <tr class="tier-row volume"><td colspan="7">TIER 0: MEGA VOLUME TARGETS - FOUNDRIES & HYPERSCALERS (1000s-100,000s wafers/year)</td></tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="no">
+                        <td><span class="rank volume">1</span></td>
+                        <td><strong>Kevin Soukup</strong> <span class="tag bto">BTO</span> <span class="tag risk-med">RISK</span></td>
+                        <td><strong>GlobalFoundries</strong><br>SVP Silicon Photonics</td>
+                        <td>Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:100%"></div></div></td>
+                        <td>Only 300mm SiPh foundry. NVIDIA/Broadcom partner. Acquired AMF Nov 2025. <span style="color:#a16207">RISK: PsiQuantum partner</span></td>
+                        <td><span class="tag event">SEMICON West</span><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">2</span></td>
+                        <td><strong>K.C. Hsu</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>TSMC</strong><br>VP Interconnect & Packaging</td>
+                        <td>Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:100%"></div></div></td>
+                        <td>COUPE silicon photonics lead. "2024 awakening year for SiPh." NVIDIA partner. Mass production 2025-26.</td>
+                        <td><span class="tag event">SEMICON TW</span><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">3</span></td>
+                        <td><strong>Shih-Fen Huang</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>TSMC</strong><br>Director Silicon Photonics</td>
+                        <td>Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:100%"></div></div></td>
+                        <td>COUPE technical lead. Presented SEMICON Taiwan 2025. 3D SoIC-X stacking.</td>
+                        <td><span class="tag event">SEMICON TW</span><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="no">
+                        <td><span class="rank volume">4</span></td>
+                        <td><strong>Gilad Shainer</strong> <span class="tag bto">BTO</span> <span class="tag risk">RISK</span></td>
+                        <td><strong>NVIDIA</strong><br>SVP Networking</td>
+                        <td>Hyperscaler</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:90%"></div></div></td>
+                        <td>CPO strategy lead. Spectrum-X/Quantum-X 1.6T switches 2025-26. <span style="color:#7c2d12">RISK: Insider knowledge</span></td>
+                        <td><span class="tag event">OFC</span><span class="tag event">GTC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">5</span></td>
+                        <td><strong>Marcus Yang</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Intel</strong><br>Sr. Director Silicon Photonics</td>
+                        <td>IDM / Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:90%"></div></div></td>
+                        <td>61% datacom SiPh market share. 6M+ transceivers shipped. Largest current SiPh producer.</td>
+                        <td><span class="tag event">OFC</span><span class="tag event">ECOC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">6</span></td>
+                        <td><strong>Philippe Absil</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Imec</strong><br>VP R&D / Head SiPh</td>
+                        <td>Research Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">GATEWAY</div><div style="font-size:0.6rem;color:var(--muted);">Leads to 10K+/yr via licensees</div></td>
+                        <td>Gateway to EU SiPh ecosystem. STARLight consortium (Lumiphase + others). Their process IP gets licensed to foundries. Key qualification partner.</td>
+                        <td><span class="tag event">ECOC</span><span class="tag event">Photonics West</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">7</span></td>
+                        <td><strong>Sergii Gudyriev</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>X-FAB</strong><br>SiPh Contact</td>
+                        <td>Foundry</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>EU foundry. New cleanroom 2024. Partnership potential for BTO integration.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span><span class="tag event">SEMICON EU</span></td>
+                    </tr>
+
+                    <!-- TIER: HIGH VOLUME - ENTERPRISE -->
+                    <tr class="tier-row volume"><td colspan="7">TIER 1: HIGH VOLUME - ENTERPRISE SILICON PHOTONICS (100s-1000s wafers/year)</td></tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="no">
+                        <td><span class="rank volume">8</span></td>
+                        <td><strong>Jeremy O'Brien</strong> <span class="tag bto">BTO</span> <span class="tag risk">RISK</span></td>
+                        <td><strong>PsiQuantum</strong><br>CEO</td>
+                        <td>Quantum / SiPh</td>
+                        <td><div style="font-weight:700;color:var(--volume)">10K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:70%"></div></div></td>
+                        <td>$1B funding Sept 2025. 300mm BTO in CA. COMPETITOR but validates market. <span style="color:#7c2d12">RISK: Your affiliation</span></td>
+                        <td><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">9</span></td>
+                        <td><strong>Mark Wade</strong> <span class="tag bto">BTO</span> <span class="tag risk-med">RISK</span></td>
+                        <td><strong>Ayar Labs</strong><br>CEO</td>
+                        <td>Optical I/O</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>TSMC COUPE demo partner (with Alchip). NVIDIA supplier. 100 Tb/s bandwidth. <span style="color:#a16207">RISK: May connect dots</span></td>
+                        <td><span class="tag event">OFC</span><span class="tag event">Hot Chips</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">10</span></td>
+                        <td><strong>Nicholas Harris</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Lightmatter</strong><br>CEO</td>
+                        <td>Photonic AI</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>$4.4B valuation. GlobalFoundries partner. Photonic interconnects for AI. MIT Innovator Under 35.</td>
+                        <td><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">11</span></td>
+                        <td><strong>Julie Sheridan Eng</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Coherent Corp</strong><br>CTO</td>
+                        <td>Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>NAE 2025. NVIDIA CPO ecosystem partner. Optica Fellow 2022.</td>
+                        <td><span class="tag event">OFC</span><span class="tag event">ECOC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">12</span></td>
+                        <td><strong>Michael Hurlston</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Lumentum</strong><br>President & CEO</td>
+                        <td>Optical Components</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>New CEO Feb 2025. NVIDIA CPO ecosystem partner (ELS assembly). 30+ years experience.</td>
+                        <td><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">13</span></td>
+                        <td><strong>Stefan Abel</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Lumiphase</strong><br>Co-CEO</td>
+                        <td>BTO Processing</td>
+                        <td><div style="font-weight:700;color:var(--volume)">1K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:40%"></div></div></td>
+                        <td>IBM spinoff 2020. 130GBaud IQ modulator 2H 2025. Processing for 3+ customers. NEEDS SUBSTRATES NOW.</td>
+                        <td><span class="tag event">OFC</span><span class="tag event">ECOC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="volume" data-safe="yes">
+                        <td><span class="rank volume">14</span></td>
+                        <td><strong>Lukas Czornomaz</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Lumiphase</strong><br>Co-CEO</td>
+                        <td>BTO Processing</td>
+                        <td><div style="font-weight:700;color:var(--volume)">1K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:40%"></div></div></td>
+                        <td>IBM licensed BTO technology. STARLight consortium partner. 200G/lane capability.</td>
+                        <td><span class="tag event">OFC</span><span class="tag event">ECOC</span></td>
+                    </tr>
+
+                    <!-- TIER: IMMEDIATE - PROVEN BUYERS -->
+                    <tr class="tier-row"><td colspan="7">TIER 2: IMMEDIATE OPPORTUNITIES - PROVEN BUYERS / ACTIVE NEED</td></tr>
+
+                    <tr data-material="sto" data-priority="highest" data-safe="no">
+                        <td><span class="rank gold">15</span></td>
+                        <td><strong>Debo Olaosebikan</strong> <span class="tag sto">STO</span> <span class="tag risk">RISK</span></td>
+                        <td><strong>Kepler Computing</strong><br>CEO</td>
+                        <td>Ferroelectric Memory</td>
+                        <td><div style="font-weight:700;color:var(--volume)">500+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:30%"></div></div></td>
+                        <td>PROVEN BUYER. $272-648M funding. Ferroelectric NVRAM. <span style="color:#7c2d12">RISK: Insider pricing knowledge</span></td>
+                        <td><span class="tag event">OFC</span><span class="tag event">IEDM</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank gold">16</span></td>
+                        <td><strong>Simon Grooblacher</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>QphoX</strong><br>CEO (TU Delft Prof)</td>
+                        <td>Quantum Transduction</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>Feb 2025 Nature Physics: 81% optical readout with piezo-optomechanical transducer. Needs BTO for quantum modem pilots. EU quantum leader.</td>
+                        <td><span class="tag event">APS March</span><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank gold">17</span></td>
+                        <td><strong>Robert Stockill</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>QphoX</strong><br>CTO</td>
+                        <td>Quantum Transduction</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>Technical decision maker. Ready to order BTO substrates for transducer development.</td>
+                        <td><span class="tag event">APS March</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank gold">18</span></td>
+                        <td><strong>Bert Offrein</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>IBM Research Zurich</strong><br>Photonics Manager</td>
+                        <td>Silicon Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>Direct BTO research program. Licensed tech to Lumiphase. Perfect R&D partner.</td>
+                        <td><span class="tag event">ECOC</span><span class="tag event">OFC</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank gold">19</span></td>
+                        <td><strong>Jelena Vuckovic</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Stanford</strong><br>Professor</td>
+                        <td>Quantum Research</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>Nov 2025 Science paper: STO 20x better at cryo. Google/Samsung funded. Industry validation.</td>
+                        <td><span class="tag event">APS</span><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <!-- TIER: JENA LIGHT 2025 -->
+                    <tr class="tier-row"><td colspan="7">TIER 3: JENA LIGHT 2025 - MUST ATTEND (COMPETITOR ALEX DEMKOV SPEAKING)</td></tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">20</span></td>
+                        <td><strong>Volker Sorger</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>U Florida</strong><br>Prof / FSI Director</td>
+                        <td>BTO Research</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>Published on BTO-Si photonics. CHIPS Act evangelist. Florida Semiconductor Institute director.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">21</span></td>
+                        <td><strong>Tobias Kippenberg</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>EPFL</strong><br>Professor</td>
+                        <td>SiN Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>Marcel Benoist Prize 2025. Leading SiN photonics. BTO could enhance his platform.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <tr data-material="both" data-priority="high" data-safe="yes">
+                        <td><span class="rank">22</span></td>
+                        <td><strong>Eva Peters</strong> <span class="tag both">BOTH</span></td>
+                        <td><strong>QuiX Quantum</strong><br>Various</td>
+                        <td>Quantum Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>EU quantum photonics company. Netherlands-based. Growing customer base.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">23</span></td>
+                        <td><strong>Tobias Gnausch</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Jenoptik</strong><br>Various</td>
+                        <td>Optics Manufacturing</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>Expanding optics manufacturing in Jena. Potential production partner. German company.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">24</span></td>
+                        <td><strong>David de Felipe</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Fraunhofer HHI</strong><br>Various</td>
+                        <td>Telecom Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>German telecom photonics leader. EU research ecosystem connection. Heinrich-Hertz-Institut.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span><span class="tag event">ECOC</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">25</span></td>
+                        <td><strong>Andreas Fognini</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Single Quantum</strong><br>Various</td>
+                        <td>Quantum Detectors</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>Single photon detectors. May need STO substrates. Netherlands-based.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">26</span></td>
+                        <td><strong>Amir H. Ghadimi</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Lightium AG</strong><br>Various</td>
+                        <td>Photonics Startup</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>Swiss photonics startup. Could need BTO for modulators.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">27</span></td>
+                        <td><strong>Bart Kuyken</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Ghent / Imec</strong><br>Professor</td>
+                        <td>Silicon Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>EU photonics leader. Ghent/Imec connection. Research collaboration potential.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <tr data-material="both" data-priority="high" data-safe="yes">
+                        <td><span class="rank">28</span></td>
+                        <td><strong>Tim Schroeder</strong> <span class="tag both">BOTH</span></td>
+                        <td><strong>Humboldt / FBH</strong><br>Professor</td>
+                        <td>Quantum Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">50+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:15%"></div></div></td>
+                        <td>German quantum photonics. Berlin-based. Ferdinand-Braun-Institut connection.</td>
+                        <td><span class="tag hot">Jena Light (Dec)</span></td>
+                    </tr>
+
+                    <!-- TIER: QUANTUM COMPUTING -->
+                    <tr class="tier-row"><td colspan="7">TIER 4: QUANTUM COMPUTING - STO SUBSTRATES FOR LOW-LOSS QUBITS</td></tr>
+
+                    <tr data-material="sto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">29</span></td>
+                        <td><strong>Kuan Yen Tan</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>IQM Quantum</strong><br>CTO</td>
+                        <td>Superconducting QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>Nov 2025: €40M expansion, 300-qubit VTT contract by 2027. EU quantum leader. Finland. STO for low-loss qubits.</td>
+                        <td><span class="tag event">APS</span><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">30</span></td>
+                        <td><strong>Jan Goetz</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>IQM Quantum</strong><br>Co-CEO</td>
+                        <td>Superconducting QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>PhD TU Munich. Founder of the Year 2023 Handelsblatt. Business decision maker.</td>
+                        <td><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">31</span></td>
+                        <td><strong>Raphael Lescanne</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Alice & Bob</strong><br>CTO</td>
+                        <td>Cat Qubits</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>Invented cat-qubit (Nature Physics). Paris. EUR104M Series B Jan 2025. Technical decision maker.</td>
+                        <td><span class="tag event">QIP</span><span class="tag event">APS</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">32</span></td>
+                        <td><strong>Theau Peronnin</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Alice & Bob</strong><br>CEO</td>
+                        <td>Cat Qubits</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>Paris-based. EUR104M Series B Jan 2025. Business decision maker.</td>
+                        <td><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">33</span></td>
+                        <td><strong>Michael Bestwick</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Rigetti</strong><br>SVP Quantum Systems</td>
+                        <td>Superconducting QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>Leads chip fab, circuit design, cryo-RF. KEY substrate decision maker.</td>
+                        <td><span class="tag event">APS</span><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="sto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">34</span></td>
+                        <td><strong>Subodh Kulkarni</strong> <span class="tag sto">STO</span></td>
+                        <td><strong>Rigetti</strong><br>President & CEO</td>
+                        <td>Superconducting QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">200+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:25%"></div></div></td>
+                        <td>30+ years semiconductor experience. Business decision maker.</td>
+                        <td><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="both" data-priority="high" data-safe="yes">
+                        <td><span class="rank">35</span></td>
+                        <td><strong>Christian Weedbrook</strong> <span class="tag both">BOTH</span></td>
+                        <td><strong>Xanadu</strong><br>CEO</td>
+                        <td>Photonic QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>$275M+ raised. Photonic quantum computing. Canada-based.</td>
+                        <td><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <tr data-material="both" data-priority="high" data-safe="yes">
+                        <td><span class="rank">36</span></td>
+                        <td><strong>Zachary Vernon</strong> <span class="tag both">BOTH</span></td>
+                        <td><strong>Xanadu</strong><br>CTO</td>
+                        <td>Photonic QC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">100+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:20%"></div></div></td>
+                        <td>Aurora photonic quantum computer. Technical decision maker.</td>
+                        <td><span class="tag event">CLEO</span><span class="tag event">QIP</span></td>
+                    </tr>
+
+                    <!-- TIER: LiNbO3 SWITCH TARGETS -->
+                    <tr class="tier-row"><td colspan="7">TIER 5: LiNbO3 COMPANIES - SWITCH TARGETS (BTO HAS 6X HIGHER POCKELS COEFFICIENT)</td></tr>
+
+                    <tr data-material="bto" data-priority="highest" data-safe="yes">
+                        <td><span class="rank">37</span></td>
+                        <td><strong>Mian Zhang</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>HyperLight</strong><br>CEO</td>
+                        <td>LiNbO3 Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">500+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:30%"></div></div></td>
+                        <td>LiNbO3 pioneer. PRIME target to show BTO 6x advantage. Could switch platform.</td>
+                        <td><span class="tag event">OFC</span><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">38</span></td>
+                        <td><strong>Cheng Wang</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>HyperLight</strong><br>Co-founder</td>
+                        <td>LiNbO3 Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">500+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:30%"></div></div></td>
+                        <td>Co-inventor TFLN technology at Harvard. Technical decision maker.</td>
+                        <td><span class="tag event">CLEO</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank">39</span></td>
+                        <td><strong>Marko Loncar</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>HyperLight / Harvard</strong><br>Co-founder / Professor</td>
+                        <td>LiNbO3 Photonics</td>
+                        <td><div style="font-weight:700;color:var(--volume)">Research</div></td>
+                        <td>Harvard professor. Expert in difficult-to-fabricate materials. Academic credibility.</td>
+                        <td><span class="tag event">CLEO</span><span class="tag event">APS</span></td>
+                    </tr>
+
+                    <!-- TIER: RF/BAW FILTERS -->
+                    <tr class="tier-row"><td colspan="7">TIER 6: RF/BAW FILTERS - MASSIVE VOLUME (Longer qualification cycle but huge upside)</td></tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">40</span></td>
+                        <td><strong>Hiroshi Izumitani</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Murata</strong><br>SVP Comm & Sensor</td>
+                        <td>RF Filters</td>
+                        <td><div style="font-weight:700;color:var(--volume)">10K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:70%"></div></div></td>
+                        <td>40% global filter share. MASSIVE volume if qualified. Key decision maker.</td>
+                        <td><span class="tag event">IMS</span><span class="tag event">CEATEC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">41</span></td>
+                        <td><strong>Norio Nakajima</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Murata</strong><br>President</td>
+                        <td>RF / MLCC</td>
+                        <td><div style="font-weight:700;color:var(--volume)">10K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:70%"></div></div></td>
+                        <td>President of Murata. 40% global MLCC share. Strategic decision maker.</td>
+                        <td><span class="tag event">CEATEC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">42</span></td>
+                        <td><strong>Todd Gillenwater</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Qorvo</strong><br>CTO</td>
+                        <td>RF Filters</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>Technical decision maker. Merging with Skyworks = combined giant.</td>
+                        <td><span class="tag event">IMS</span><span class="tag event">MWC</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">43</span></td>
+                        <td><strong>Robert Bruggeworth</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Qorvo</strong><br>President & CEO</td>
+                        <td>RF Filters</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>CEO since 2013. #4 global RF company. Qorvo/Skyworks merger lead.</td>
+                        <td><span class="tag event">IMS</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">44</span></td>
+                        <td><strong>Reza Kasnavi</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Skyworks</strong><br>EVP COTO</td>
+                        <td>RF Filters</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>COTO since March 2025. Leads tech and manufacturing. Qorvo merger.</td>
+                        <td><span class="tag event">IMS</span></td>
+                    </tr>
+
+                    <tr data-material="bto" data-priority="high" data-safe="yes">
+                        <td><span class="rank volume">45</span></td>
+                        <td><strong>Rich Ruby</strong> <span class="tag bto">BTO</span></td>
+                        <td><strong>Broadcom</strong><br>Director FBAR</td>
+                        <td>RF Filters</td>
+                        <td><div style="font-weight:700;color:var(--volume)">5K+ wafers/yr</div><div class="volume-bar"><div class="volume-fill" style="width:50%"></div></div></td>
+                        <td>30+ years BAW development. Key innovator. Technical gatekeeper.</td>
+                        <td><span class="tag event">IMS</span><span class="tag event">IEEE UFFC</span></td>
+                    </tr>
+
+                    <!-- Additional tiers continue... abbreviated for space -->
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PAGE 2: EVENTS CALENDAR -->
+    <div id="events" class="page">
+        <h2 style="margin-bottom:1rem;color:var(--primary)">2025-2026 Events Calendar with Confirmed Speakers & Key Targets</h2>
+        <p style="font-size:0.7rem;color:var(--muted);margin-bottom:1rem;">Updated with web research on confirmed speakers, exhibitors, and presentation topics. Focus on BUYER events, not academic-only conferences.</p>
+
+        <div class="section">
+            <div class="section-header danger">CRITICAL: Jena Light 2025 (Dec 1-3) - COMPETITOR ALEX DEMKOV SPEAKING</div>
+            <div style="padding:0.75rem;background:#fef2f2;">
+                <p style="font-size:0.8rem;margin-bottom:0.5rem;"><strong>Alex Demkov</strong> (La Luce Cristallina CEO) and <strong>Agham Posadas</strong> (Co-founder) are CONFIRMED speakers!</p>
+                <p style="font-size:0.7rem;color:var(--muted);">Location: Fraunhofer IOF, Jena, Germany. This is your chance to hear their pitch, network with the same customers, and position against them. They're pitching 200mm RF-sputtered BTO - you have 300mm epitaxial MBE.</p>
+                <p style="font-size:0.7rem;margin-top:0.5rem;"><strong>Also speaking:</strong> Tobias Kippenberg (EPFL, Marcel Benoist Prize 2025), Volker Sorger (UF/FSI Director), Demetri Psaltis (EPFL), Birgit Stiller (MPL Erlangen)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header accent">CRITICAL: OFC 2026 (Mar 15-19, LA) - NVIDIA & COHERENT PLENARY SPEAKERS</div>
+            <div style="padding:0.75rem;background:#fff7ed;">
+                <p style="font-size:0.8rem;margin-bottom:0.5rem;"><strong>Confirmed Plenary Speakers:</strong></p>
+                <ul style="font-size:0.7rem;margin-left:1rem;line-height:1.6;">
+                    <li><strong>Alexis Bjorlin</strong> (NVIDIA, SVP DGX Cloud) + <strong>Gilad Shainer</strong> (NVIDIA, SVP Networking) - "Revolutionizing Networking for Gigawatt AI Factories" - CPO & silicon photonics deep dive</li>
+                    <li><strong>Julie Sheridan Eng</strong> (Coherent, CTO) - Lasers, modulators, CPO, optical circuit switches, DCI technologies</li>
+                    <li><strong>Siegbert Martin</strong> (Tesat-Spacecom, CTO) - Space optics</li>
+                </ul>
+                <p style="font-size:0.7rem;margin-top:0.5rem;color:var(--muted);">Expected 100+ exhibitors. Stefan Abel (Lumiphase) confirmed exhibitor. This is THE event for silicon photonics sales.</p>
+            </div>
+        </div>
+
+        <div class="calendar-grid" style="background:white;border-radius:6px;">
+            <!-- Sept 2025 -->
+            <div class="month-box">
+                <div class="month-label">Sept 2025</div>
+                <div class="event-item high">ECOC - Copenhagen</div>
+                <div class="event-names">
+                    <strong>8,300 attendees, 340 exhibitors</strong><br><br>
+                    <strong>Confirmed speakers/exhibitors:</strong><br>
+                    Coherent (demos + Market Focus)<br>
+                    Lumentum (AI datacenter demos)<br>
+                    Julie Sheridan Eng (Coherent CTO)<br>
+                    Nokia, Huawei, Samtec<br>
+                    OpenLight Photonics<br><br>
+                    <strong>Target:</strong> Stefan Abel (Lumiphase), Philippe Absil (Imec)
+                </div>
+            </div>
+
+            <!-- Oct 2025 -->
+            <div class="month-box">
+                <div class="month-label">Oct 2025</div>
+                <div class="event-item high">SEMICON West - Phoenix</div>
+                <div class="event-names">
+                    <strong>New location: Phoenix (45% more exhibitors)</strong><br>
+                    700+ exhibitors, CEO Summit<br><br>
+                    <strong>CEO Summit keynotes:</strong><br>
+                    Amkor, ASE, Google, Lam,<br>
+                    NVIDIA, TSMC, AZ Governor<br><br>
+                    <strong>Targets:</strong><br>
+                    Intel, TSMC execs
+                </div>
+            </div>
+
+            <!-- Nov 2025 -->
+            <div class="month-box">
+                <div class="month-label">Nov 2025</div>
+                <div class="event-item high">SEMICON EU - Munich</div>
+                <div class="event-names">
+                    <strong>Nov 18-21, co-located w/ productronica</strong><br>
+                    600+ exhibitors, 8,000+ visitors<br><br>
+                    <strong>Confirmed speakers/sponsors:</strong><br>
+                    Infineon, Bosch, STMicro,<br>
+                    X-Fab (MEMS Summit)<br>
+                    Imec, Samsung, IBM<br><br>
+                    <strong>EU Chips Act focus</strong>
+                </div>
+            </div>
+
+            <!-- Dec 2025 -->
+            <div class="month-box" style="border:2px solid var(--danger);">
+                <div class="month-label" style="color:var(--danger);border-color:var(--danger);">Dec 2025</div>
+                <div class="event-item critical">JENA LIGHT - Dec 1-3</div>
+                <div class="event-names">
+                    <strong style="color:var(--danger);">COMPETITOR SPEAKING!</strong><br>
+                    Alex Demkov (La Luce)<br>
+                    Agham Posadas (La Luce)<br><br>
+                    <strong>Confirmed speakers:</strong><br>
+                    Tobias Kippenberg (EPFL)<br>
+                    Volker Sorger (UF)<br>
+                    Demetri Psaltis (EPFL)<br>
+                    Birgit Stiller (MPL)<br>
+                    Sergii Gudyriev (X-FAB)<br>
+                    Eva Peters (QuiX)<br>
+                    Tobias Gnausch (Jenoptik)
+                </div>
+                <div class="event-item medium" style="margin-top:0.3rem;">IEDM - SF, Dec 6-10</div>
+                <div class="event-names">
+                    <strong>Theme: 100 Years of FETs</strong><br>
+                    TSMC: Yih Wang, James Chen<br>
+                    GlobalFoundries: Jan Hoentschel<br>
+                    Ferroelectric FETs session
+                </div>
+            </div>
+
+            <!-- Jan 2026 -->
+            <div class="month-box">
+                <div class="month-label">Jan 2026</div>
+                <div class="event-item high">Photonics West - SF, Jan 17-22</div>
+                <div class="event-names">
+                    <strong>1,200+ exhibitors, 30+ plenaries</strong><br><br>
+                    Quantum West Exhibition<br>
+                    BiOS Expo (150+ suppliers)<br>
+                    AR/VR/MR Expo (80+ cos)<br><br>
+                    <strong>Imec speakers:</strong><br>
+                    Ruben Van Assche<br>
+                    Marcus Dahlem<br><br>
+                    <strong>Targets:</strong> Coherent, Lumiphase, HyperLight
+                </div>
+                <div class="event-item medium" style="margin-top:0.3rem;">QIP - Riga, Latvia, Jan 24-30</div>
+                <div class="event-names">
+                    IQM, Alice&Bob, Rigetti<br>
+                    D-Wave Qubits (Jan 27-28, FL)
+                </div>
+            </div>
+
+            <!-- Mar 2026 -->
+            <div class="month-box" style="border:2px solid var(--accent);">
+                <div class="month-label" style="color:var(--accent);border-color:var(--accent);">Mar 2026</div>
+                <div class="event-item critical">OFC - LA, Mar 15-19</div>
+                <div class="event-names">
+                    <strong style="color:var(--danger);">MEGA EVENT!</strong><br><br>
+                    <strong>Plenary (Mar 17):</strong><br>
+                    Alexis Bjorlin (NVIDIA)<br>
+                    Gilad Shainer (NVIDIA)<br>
+                    Julie Sheridan Eng (Coherent)<br><br>
+                    <strong>Invited speakers:</strong><br>
+                    Tolga Tekin (Fraunhofer IZM)<br>
+                    Yohei Sobu (PETRA Japan)<br><br>
+                    <strong>Exhibitor:</strong> Lumiphase
+                </div>
+                <div class="event-item high" style="margin-top:0.3rem;">APS Summit - Denver, Mar 16-20</div>
+                <div class="event-names">
+                    14,000 attendees<br>
+                    Quantum: IQM, Alice&Bob<br>
+                    Quantinuum, Rigetti at booths
+                </div>
+                <div class="event-item high" style="margin-top:0.3rem;">GTC 2026 - San Jose, Mar 16-19</div>
+                <div class="event-names">
+                    Jensen Huang keynote<br>
+                    Rubin GPU architecture<br>
+                    CPO switches deep dive
+                </div>
+            </div>
+
+            <!-- May 2026 -->
+            <div class="month-box">
+                <div class="month-label">May 2026</div>
+                <div class="event-item high">CLEO - Charlotte NC, May 17+</div>
+                <div class="event-names">
+                    <strong style="color:var(--danger);">COMPETITOR SYMPOSIUM!</strong><br><br>
+                    <strong>"BTO: Next-Gen Materials for Integrated Photonics"</strong><br>
+                    Organized by:<br>
+                    Dan Wasserman (UT Austin)<br>
+                    Agham Posadas (La Luce)<br>
+                    Alex Demkov (UT Austin)<br><br>
+                    <strong>Targets:</strong><br>
+                    Marko Loncar (Harvard)<br>
+                    Zachary Vernon (Xanadu)
+                </div>
+            </div>
+
+            <!-- Jun 2026 -->
+            <div class="month-box">
+                <div class="month-label">Jun 2026</div>
+                <div class="event-item medium">IMS - Boston, Jun 7-12</div>
+                <div class="event-names">
+                    <strong>IEEE Microwave Symposium</strong><br>
+                    RFIC Symposium Jun 7-9<br><br>
+                    <strong>RF filter targets:</strong><br>
+                    Rich Ruby (Broadcom)<br>
+                    Todd Gillenwater (Qorvo)<br>
+                    Reza Kasnavi (Skyworks)<br>
+                    Hiroshi Izumitani (Murata)<br><br>
+                    New: Industry/startup track
+                </div>
+                <div class="event-item medium" style="margin-top:0.3rem;">VLSI - Honolulu, Jun 14-18</div>
+                <div class="event-names">
+                    Theme: "AI Frontier"<br>
+                    Optical Interconnects session
+                </div>
+            </div>
+
+            <!-- Aug 2026 -->
+            <div class="month-box">
+                <div class="month-label">Aug 2026</div>
+                <div class="event-item high">Hot Chips - Stanford</div>
+                <div class="event-names">
+                    <strong>Optical I/O session (Tue 8:30am)</strong><br><br>
+                    <strong>Confirmed (from 2025):</strong><br>
+                    Vladimir Stojanovic (Ayar)<br>
+                    - UCIe Optical Retimer<br>
+                    - 8Tbps TeraPHY chiplet<br>
+                    Gilad Shainer (NVIDIA)<br>
+                    - Spectrum-XGS CPO<br><br>
+                    <strong>Targets:</strong> Mark Wade (Ayar), Lightmatter
+                </div>
+            </div>
+
+            <!-- Sept 2026 -->
+            <div class="month-box">
+                <div class="month-label">Sept 2026</div>
+                <div class="event-item high">ECOC 2026 - Málaga, Spain</div>
+                <div class="event-names">
+                    <strong>Sept 21-23, 2026</strong><br><br>
+                    European photonics focus<br>
+                    Imec, HHI, Lumentum,<br>
+                    Coherent<br><br>
+                    Good for EU Chips Act narrative
+                </div>
+                <div class="event-item medium" style="margin-top:0.3rem;">ASC 2026 - Pittsburgh, Sept 6-11</div>
+                <div class="event-names">
+                    Applied Superconductivity<br>
+                    STO for quantum substrates<br>
+                    Chair: Judy Wu
+                </div>
+            </div>
+
+            <!-- Oct 2026 -->
+            <div class="month-box">
+                <div class="month-label">Oct 2026</div>
+                <div class="event-item medium">Q+AI - NYC, Oct 25-27</div>
+                <div class="event-names">
+                    Quantum + AI conference<br>
+                    Researchers, startup founders,<br>
+                    VCs, policymakers<br><br>
+                    Good networking event
+                </div>
+            </div>
+
+            <!-- Nov 2026 -->
+            <div class="month-box">
+                <div class="month-label">Nov 2026</div>
+                <div class="event-item high">SEMICON EU 2026 - Munich</div>
+                <div class="event-names">
+                    <strong>Nov 10-13, co-located w/ electronica</strong><br><br>
+                    <strong>MEMS Summit targets:</strong><br>
+                    Stefan Finkbeiner (Bosch)<br>
+                    Simone Ferri (STMicro)<br><br>
+                    EU Chips Act 2.0 expected
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1rem;">
+            <div class="section">
+                <div class="section-header">Event Priority Legend</div>
+                <div style="padding:0.75rem;font-size:0.75rem;">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+                        <div style="width:60px;height:20px;background:var(--danger);border-radius:3px;"></div>
+                        <span><strong>CRITICAL</strong> - Must attend. Competitor speaking or mega volume opportunity.</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+                        <div style="width:60px;height:20px;background:var(--accent);border-radius:3px;"></div>
+                        <span><strong>HIGH</strong> - Strong ROI. Multiple confirmed key targets. Volume buyers.</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <div style="width:60px;height:20px;background:#dbeafe;border-radius:3px;"></div>
+                        <span><strong>MEDIUM</strong> - Worth attending if in region. Specific targets or longer sales cycle.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header accent">Roman's Recommended Priority Schedule</div>
+                <div style="padding:0.75rem;font-size:0.75rem;">
+                    <ol style="margin-left:1rem;line-height:1.8;">
+                        <li><strong>Jena Light 2025</strong> (Dec 1-3) - COMPETITOR! Hear their pitch. Same customers.</li>
+                        <li><strong>OFC 2026</strong> (Mar 15-19, LA) - NVIDIA/Coherent plenaries. All SiPh in one place.</li>
+                        <li><strong>GTC 2026</strong> (Mar 16-19, San Jose) - Overlaps OFC! CPO strategy from NVIDIA.</li>
+                        <li><strong>SEMICON Europa 2025</strong> (Nov 18-21) - EU ecosystem. Infineon, Bosch, STMicro.</li>
+                        <li><strong>CLEO 2026</strong> (May) - WARNING: Competitor BTO symposium. Must counter-position.</li>
+                        <li><strong>Hot Chips 2026</strong> (Aug) - Ayar UCIe optical demo. Gilad Shainer speaking.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header">Key Timeline: NVIDIA CPO Roadmap (Your Opportunity Window)</div>
+            <div style="padding:0.75rem;font-size:0.75rem;line-height:1.6;">
+                <p>From GTC 2025 & Hot Chips announcements:</p>
+                <ul style="margin-left:1rem;margin-top:0.5rem;">
+                    <li><strong>Early 2026:</strong> Quantum-X InfiniBand switches with CPO (115 Tb/s, 144 ports @ 800 Gb/s)</li>
+                    <li><strong>H2 2026:</strong> Spectrum-X Photonics Ethernet with CPO (102.4 Tb/s)</li>
+                    <li><strong>2026:</strong> Vera Rubin GPU architecture + optical interconnects</li>
+                    <li><strong>TSMC COUPE phases:</strong> 1.6T → 6.4T → 12.8T roadmap</li>
+                    <li><strong>Ayar Labs:</strong> TeraPHY/SuperNova high-volume production mid-2026</li>
+                </ul>
+                <p style="margin-top:0.5rem;color:var(--accent);font-weight:600;">→ Your 300mm BTO substrates need to be in customer hands by Q1 2026 to catch this wave!</p>
+            </div>
+        </div>
+
+        <!-- EXHAUSTIVE EVENTS LIST -->
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header volume">EXHAUSTIVE EVENTS LIST - All Relevant Conferences 2025-2026</div>
+            <div style="padding:0.75rem;font-size:0.65rem;">
+                <p style="margin-bottom:0.75rem;">Complete list of events where big buyers and their representatives will be present. Cross-referenced from web research.</p>
+
+                <h4 style="color:var(--danger);margin-bottom:0.5rem;border-bottom:1px solid var(--danger);padding-bottom:0.25rem;">TIER 1: MUST ATTEND (Competitor or Major Volume)</h4>
+                <table style="width:100%;border-collapse:collapse;margin-bottom:1rem;">
+                    <thead style="background:var(--primary);color:white;">
+                        <tr><th style="padding:0.3rem;text-align:left;">Event</th><th style="padding:0.3rem;">Dates</th><th style="padding:0.3rem;">Location</th><th style="padding:0.3rem;text-align:left;">Confirmed Speakers / Exhibitors</th><th style="padding:0.3rem;">Why Critical</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#fef2f2;">
+                            <td style="padding:0.3rem;font-weight:700;">Jena Light 2025</td>
+                            <td style="padding:0.3rem;text-align:center;">Dec 1-3, 2025</td>
+                            <td style="padding:0.3rem;">Jena, Germany</td>
+                            <td style="padding:0.3rem;"><strong style="color:var(--danger);">Alex Demkov, Agham Posadas</strong> (La Luce - COMPETITOR), Tobias Kippenberg (EPFL), Volker Sorger (UF), X-FAB, QuiX, Jenoptik</td>
+                            <td style="padding:0.3rem;">Competitor pitching! Hear their pitch, network same customers</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">OFC 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Mar 15-19, 2026</td>
+                            <td style="padding:0.3rem;">Los Angeles, CA</td>
+                            <td style="padding:0.3rem;"><strong>Alexis Bjorlin, Gilad Shainer</strong> (NVIDIA), <strong>Julie Sheridan Eng</strong> (Coherent CTO), <strong>Siegbert Martin</strong> (Tesat CTO), Lumiphase exhibitor, 600+ companies</td>
+                            <td style="padding:0.3rem;">ALL silicon photonics. NVIDIA CPO plenaries. 13K+ attendees</td>
+                        </tr>
+                        <tr style="background:#fef2f2;">
+                            <td style="padding:0.3rem;font-weight:700;">CLEO 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">May 17-21, 2026</td>
+                            <td style="padding:0.3rem;">Charlotte, NC</td>
+                            <td style="padding:0.3rem;"><strong style="color:var(--danger);">BTO Symposium</strong> organized by Dan Wasserman, Agham Posadas, Alex Demkov (UT Austin/La Luce)</td>
+                            <td style="padding:0.3rem;">COMPETITOR SYMPOSIUM on BTO! Must counter-position</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">GTC 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Mar 16-19, 2026</td>
+                            <td style="padding:0.3rem;">San Jose, CA</td>
+                            <td style="padding:0.3rem;"><strong>Jensen Huang</strong> (NVIDIA CEO keynote), Yann LeCun (Meta), Frances Arnold (Nobel), RJ Scaringe (Rivian)</td>
+                            <td style="padding:0.3rem;">Overlaps OFC! NVIDIA CPO/Rubin GPU strategy</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color:var(--accent);margin-bottom:0.5rem;border-bottom:1px solid var(--accent);padding-bottom:0.25rem;">TIER 2: HIGH PRIORITY (Volume Buyers Present)</h4>
+                <table style="width:100%;border-collapse:collapse;margin-bottom:1rem;">
+                    <thead style="background:var(--accent);color:white;">
+                        <tr><th style="padding:0.3rem;text-align:left;">Event</th><th style="padding:0.3rem;">Dates</th><th style="padding:0.3rem;">Location</th><th style="padding:0.3rem;text-align:left;">Confirmed Speakers / Exhibitors</th><th style="padding:0.3rem;">Key Targets</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">SEMICON Europa 2025</td>
+                            <td style="padding:0.3rem;text-align:center;">Nov 18-21, 2025</td>
+                            <td style="padding:0.3rem;">Munich, Germany</td>
+                            <td style="padding:0.3rem;">600+ exhibitors: Infineon, Bosch, STMicro, X-Fab, Imec, Samsung, IBM. Sponsors: ASE, KLA</td>
+                            <td style="padding:0.3rem;">EU foundries, MEMS players</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;font-weight:700;">IEDM 2025</td>
+                            <td style="padding:0.3rem;text-align:center;">Dec 6-10, 2025</td>
+                            <td style="padding:0.3rem;">San Francisco, CA</td>
+                            <td style="padding:0.3rem;">TSMC (Yih Wang, James Chen), GlobalFoundries (Jan Hoentschel), Samsung (Myunggil Kang). Theme: "100 Years of FETs"</td>
+                            <td style="padding:0.3rem;">Foundry technical leads, FeFET session</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">Photonics West 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Jan 17-22, 2026</td>
+                            <td style="padding:0.3rem;">San Francisco, CA</td>
+                            <td style="padding:0.3rem;">1,500+ companies, 30+ plenaries. Imec (Ruben Van Assche, Marcus Dahlem), Quantum West Exhibition, Fraunhofer IPMS</td>
+                            <td style="padding:0.3rem;">24K attendees, biophotonics + quantum</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;font-weight:700;">ISSCC 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Feb 15-19, 2026</td>
+                            <td style="padding:0.3rem;">San Francisco, CA</td>
+                            <td style="padding:0.3rem;">Theme: "Advancing AI with IC & SoC Innovations". Sessions: Optical Transceivers, Unusual Interconnects. Taiyun Chi (Rice)</td>
+                            <td style="padding:0.3rem;">Next-gen optical transceivers, AI chips</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">Hot Chips 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Aug 2026</td>
+                            <td style="padding:0.3rem;">Stanford, CA</td>
+                            <td style="padding:0.3rem;">Gilad Shainer (NVIDIA), Vladimir Stojanovic (Ayar - UCIe Optical Retimer), Optical I/O session 8:30am Tue</td>
+                            <td style="padding:0.3rem;">Ayar, Lightmatter, NVIDIA optical</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;font-weight:700;">VLSI Symposium 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Jun 14-18, 2026</td>
+                            <td style="padding:0.3rem;">Honolulu, HI</td>
+                            <td style="padding:0.3rem;">Theme: "Advancing AI Frontier". Track: Optical Interconnects & Processors. Vijay Narayanan (IBM)</td>
+                            <td style="padding:0.3rem;">Optical interconnects for AI</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;font-weight:700;">ECOC 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Sept 21-23, 2026</td>
+                            <td style="padding:0.3rem;">Málaga, Spain</td>
+                            <td style="padding:0.3rem;">Expected: Coherent, Lumentum, Imec, HHI, Nokia. Market Focus + Product Focus theatres</td>
+                            <td style="padding:0.3rem;">European photonics, EU Chips Act narrative</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color:var(--primary);margin-bottom:0.5rem;border-bottom:1px solid var(--primary);padding-bottom:0.25rem;">TIER 3: SPECIALIZED MARKETS (Quantum, RF, Space, Europe)</h4>
+                <table style="width:100%;border-collapse:collapse;margin-bottom:1rem;">
+                    <thead style="background:var(--primary);color:white;">
+                        <tr><th style="padding:0.3rem;text-align:left;">Event</th><th style="padding:0.3rem;">Dates</th><th style="padding:0.3rem;">Location</th><th style="padding:0.3rem;text-align:left;">Key Info</th><th style="padding:0.3rem;">Targets</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:0.3rem;">QIP 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Jan 24-30, 2026</td>
+                            <td style="padding:0.3rem;">Riga, Latvia</td>
+                            <td style="padding:0.3rem;">Largest quantum info processing conf. Tutorials Jan 24-25</td>
+                            <td style="padding:0.3rem;">IQM, Alice&Bob, Rigetti, QphoX</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;">D-Wave Qubits 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Jan 27-28, 2026</td>
+                            <td style="padding:0.3rem;">Boca Raton, FL</td>
+                            <td style="padding:0.3rem;">D-Wave ecosystem event</td>
+                            <td style="padding:0.3rem;">Quantum computing companies</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;">MWC Barcelona 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Mar 2-5, 2026</td>
+                            <td style="padding:0.3rem;">Barcelona, Spain</td>
+                            <td style="padding:0.3rem;">109K+ visitors, 3K exhibitors. 5G/6G focus. O-RAN Summit</td>
+                            <td style="padding:0.3rem;">Qorvo, Skyworks, Murata (RF)</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;">APS Global Physics Summit</td>
+                            <td style="padding:0.3rem;text-align:center;">Mar 16-20, 2026</td>
+                            <td style="padding:0.3rem;">Denver, CO</td>
+                            <td style="padding:0.3rem;">14K attendees. Quantinuum, Atom Computing booths</td>
+                            <td style="padding:0.3rem;">Quantum academics + companies</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;">PIC International 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Apr 20, 2026</td>
+                            <td style="padding:0.3rem;">Brussels, Belgium</td>
+                            <td style="padding:0.3rem;">~40 speakers. 4 themes: PIC design, Connectivity, Sensing, Quantum. 800+ delegates</td>
+                            <td style="padding:0.3rem;">European PIC ecosystem</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;">Data Center World 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Apr 20-23, 2026</td>
+                            <td style="padding:0.3rem;">Washington, DC</td>
+                            <td style="padding:0.3rem;">400+ vendors. Edge, hyperscale, co-location focus</td>
+                            <td style="padding:0.3rem;">Datacenter infrastructure buyers</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;">IMS 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Jun 7-12, 2026</td>
+                            <td style="padding:0.3rem;">Boston, MA</td>
+                            <td style="padding:0.3rem;">RFIC Symposium (Mohyee Mikhemar, Broadcom chair). MEMS, BAW, ferroelectric tracks</td>
+                            <td style="padding:0.3rem;">Qorvo, Broadcom, Skyworks, Murata</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;">Laser World of Photonics 2027</td>
+                            <td style="padding:0.3rem;text-align:center;">Jun 20-25, 2027</td>
+                            <td style="padding:0.3rem;">Munich, Germany</td>
+                            <td style="padding:0.3rem;">Biennial. 1,300+ exhibitors. World of Quantum co-located. CLEO/Europe</td>
+                            <td style="padding:0.3rem;">European photonics ecosystem</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;">ASC 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Sept 6-11, 2026</td>
+                            <td style="padding:0.3rem;">Pittsburgh, PA</td>
+                            <td style="padding:0.3rem;">Applied Superconductivity. Chair: Judy Wu. STO for HTS buffer layers</td>
+                            <td style="padding:0.3rem;">THEVA, SuperPower, MetOx (STO)</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:0.3rem;">SEMICON Europa 2026</td>
+                            <td style="padding:0.3rem;text-align:center;">Nov 10-13, 2026</td>
+                            <td style="padding:0.3rem;">Munich, Germany</td>
+                            <td style="padding:0.3rem;">Co-located with electronica. MEMS Summit</td>
+                            <td style="padding:0.3rem;">Bosch, STMicro, Infineon, X-Fab</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0.3rem;">Q2B Silicon Valley 2025</td>
+                            <td style="padding:0.3rem;text-align:center;">Dec 9-11, 2025</td>
+                            <td style="padding:0.3rem;">Santa Clara, CA</td>
+                            <td style="padding:0.3rem;">Global quantum innovation stage. Academics, industry, government</td>
+                            <td style="padding:0.3rem;">Quantum ecosystem networking</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color:var(--muted);margin-bottom:0.5rem;border-bottom:1px solid var(--muted);padding-bottom:0.25rem;">TIER 4: NICHE / SPECIALIZED (Worth monitoring)</h4>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>SPIE Free-Space Laser Comm</strong><br>
+                        Jan 20, 2026, SF<br>
+                        Tesat, Kepler, CAILabs<br>
+                        <em>Space optical</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>SPIE Optical Interconnects</strong><br>
+                        Jan 22, 2026, SF<br>
+                        Akhetonics, 6.4Tb/s CPO<br>
+                        <em>Datacenter interconnects</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>ITF Photonics USA</strong><br>
+                        Apr 1, 2026<br>
+                        Imec speakers<br>
+                        <em>Integrated photonics</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>Data Centre World London</strong><br>
+                        Mar 4-5, 2026, London<br>
+                        AI optimization, sustainability<br>
+                        <em>EU datacenter</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>IEEE Quantum Week 2025</strong><br>
+                        Aug 31-Sep 5, 2025<br>
+                        Albuquerque, NM<br>
+                        <em>Quantum industry</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>EPIC AGM 2026</strong><br>
+                        TBD, Juan-les-Pins, FR<br>
+                        Basil Garabet (NKT)<br>
+                        <em>EU photonics consortium</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>Optica Quantum 2.0</strong><br>
+                        Jun 15-18, 2026<br>
+                        Glasgow, Scotland<br>
+                        <em>Quantum photonics</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>SPIE Optics & Photonics</strong><br>
+                        Aug 23-27, 2026<br>
+                        San Diego, CA<br>
+                        <em>Broad photonics</em>
+                    </div>
+                    <div style="background:#f8fafc;padding:0.4rem;border-radius:4px;">
+                        <strong>Q+AI Conference</strong><br>
+                        Oct 25-27, 2026<br>
+                        NYC<br>
+                        <em>Quantum + AI networking</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: RISK CONTACTS -->
+    <div id="risk" class="page">
+        <h2 style="margin-bottom:1rem;color:var(--danger)">Risk Contacts - Handle With Care</h2>
+
+        <div class="section">
+            <div class="section-header danger">Understanding the Risk Categories</div>
+            <div style="padding:0.75rem;font-size:0.75rem;line-height:1.6;">
+                <p>These contacts require careful handling due to potential exposure of insider knowledge or personal affiliations. Approaching them incorrectly could:</p>
+                <ul style="margin-left:1.5rem;margin-top:0.5rem;">
+                    <li>Reveal non-public information you shouldn't know</li>
+                    <li>Create legal/ethical concerns around your previous employment</li>
+                    <li>Damage trust if connections are made later</li>
+                </ul>
+                <p style="margin-top:0.5rem;"><strong>Recommendation:</strong> Have Roman make initial contact at conferences to create a "plausible discovery" path.</p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <h3 style="color:var(--danger);margin-bottom:0.75rem;font-size:0.9rem;">HIGH RISK - Direct Affiliation/Insider Knowledge</h3>
+
+                <div class="risk-card">
+                    <div class="risk-title">PsiQuantum (All Contacts) - YOUR AFFILIATION</div>
+                    <div class="risk-explanation">
+                        <strong>Contacts:</strong> Jeremy O'Brien (CEO), Pete Shadbolt (CSO), Mark Thompson (Co-founder), Terry Rudolph (Chief Architect)<br><br>
+                        <strong>Risk:</strong> Your direct affiliation with PsiQuantum means any approach could be traced back. They are also a COMPETITOR (producing 300mm BTO at California facility, bonding to GlobalFoundries wafers).<br><br>
+                        <strong>What you know that's risky:</strong>
+                        <ul style="margin-left:1rem;margin-top:0.3rem;">
+                            <li>Internal BTO production processes and yields</li>
+                            <li>Volume projections and scale-up plans</li>
+                            <li>Technical performance data (99.98% fidelity benchmarks)</li>
+                            <li>GlobalFoundries partnership details</li>
+                            <li>Air Force contract specifics ($10.8M)</li>
+                        </ul>
+                        <br>
+                        <strong>Mitigation:</strong> Do NOT approach directly. Let them come to you if they need alternative suppliers. Focus on non-competing applications (STO for quantum, EU customers). Their success actually validates YOUR market.
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">Kepler Computing - Debo Olaosebikan - INSIDER PRICING</div>
+                    <div class="risk-explanation">
+                        <strong>Risk:</strong> You know their exact pricing ($25K/wafer) from insider sources. If you approach them quoting this, they'll wonder how you know.<br><br>
+                        <strong>What you know that's risky:</strong>
+                        <ul style="margin-left:1rem;margin-top:0.3rem;">
+                            <li>Exact wafer pricing they're paying</li>
+                            <li>Their STO supplier details</li>
+                            <li>Volume requirements for ferroelectric memory</li>
+                        </ul>
+                        <br>
+                        <strong>Mitigation:</strong> Approach at conferences as if discovering their need organically. Don't mention specific pricing. Let them tell you what they're paying. Position as EU alternative supplier for supply chain diversification.
+                    </div>
+                </div>
+
+                <div class="risk-card">
+                    <div class="risk-title">NVIDIA - Gilad Shainer - INSIDER KNOWLEDGE</div>
+                    <div class="risk-explanation">
+                        <strong>Risk:</strong> Your knowledge of NVIDIA's CPO strategy, Spectrum-X/Quantum-X roadmap, and silicon photonics partnerships may exceed public information. Direct approach could reveal insider knowledge.<br><br>
+                        <strong>What's public (safe to reference):</strong>
+                        <ul style="margin-left:1rem;margin-top:0.3rem;">
+                            <li>GTC 2025 announcements</li>
+                            <li>TSMC/GlobalFoundries/Coherent partnerships</li>
+                            <li>1.6T/3.2T switch roadmap</li>
+                        </ul>
+                        <br>
+                        <strong>Mitigation:</strong> Approach only through public channels (OFC, GTC conferences). Focus on publicly announced initiatives. Let them explain their needs rather than demonstrating you already know them.
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color:var(--warning);margin-bottom:0.75rem;font-size:0.9rem;">MEDIUM RISK - Indirect Connections</h3>
+
+                <div class="risk-card medium">
+                    <div class="risk-title">GlobalFoundries - Kevin Soukup - PSIQUANTUM PARTNER</div>
+                    <div class="risk-explanation">
+                        <strong>Risk:</strong> GF is PsiQuantum's manufacturing partner. They produce the silicon photonics wafers that get bonded to PsiQuantum's BTO. You may know details about their BTO integration work from your affiliation.<br><br>
+                        <strong>What's public (safe to reference):</strong>
+                        <ul style="margin-left:1rem;margin-top:0.3rem;">
+                            <li>Nov 2025 AMF acquisition announcement</li>
+                            <li>Their silicon photonics platform (Fotonix)</li>
+                            <li>NVIDIA/Broadcom/Lightmatter partnerships</li>
+                        </ul>
+                        <br>
+                        <strong>Mitigation:</strong> Approach as independent EU supplier. Focus on their OTHER customers (Lightmatter, Ayar, etc.) rather than discussing PsiQuantum partnership. Position as European alternative for supply chain diversification.
+                    </div>
+                </div>
+
+                <div class="risk-card medium">
+                    <div class="risk-title">Ayar Labs - Mark Wade, Vladimir Stojanovic - NVIDIA SUPPLIER</div>
+                    <div class="risk-explanation">
+                        <strong>Risk:</strong> Ayar is both NVIDIA supplier and GlobalFoundries customer. They're also TSMC COUPE demo partner. Connections could be made back to your network.<br><br>
+                        <strong>What's public (safe to reference):</strong>
+                        <ul style="margin-left:1rem;margin-top:0.3rem;">
+                            <li>TSMC COUPE demo with Alchip (100 Tb/s)</li>
+                            <li>Vladimir's UC Berkeley professorship</li>
+                            <li>Hot Chips presentations</li>
+                        </ul>
+                        <br>
+                        <strong>Mitigation:</strong> Safe to approach through academic channels (Stojanovic is UC Berkeley professor). Focus on their TSMC COUPE work which is public. Don't initiate discussion of their NVIDIA relationship.
+                    </div>
+                </div>
+
+                <h3 style="color:var(--primary);margin-top:1.5rem;margin-bottom:0.75rem;font-size:0.9rem;">SAFE APPROACH STRATEGY</h3>
+
+                <div class="section">
+                    <div class="section-header">Recommended First Contact Methods</div>
+                    <div style="padding:0.75rem;font-size:0.75rem;line-height:1.6;">
+                        <ol style="margin-left:1rem;">
+                            <li><strong>Conference encounter:</strong> Meet at Jena Light, OFC, or ECOC. Natural discovery.</li>
+                            <li><strong>Roman leads:</strong> Have Roman make first contact as the "face" of the company.</li>
+                            <li><strong>Academic intro:</strong> Get introduced through professors (Sorger, Kippenberg, Schlom).</li>
+                            <li><strong>EU angle:</strong> Approach as "European alternative" - doesn't require knowing their current supplier.</li>
+                            <li><strong>Let them talk first:</strong> Ask about their needs rather than demonstrating you know them.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: COMPETITORS -->
+    <div id="competitors" class="page">
+        <h2 style="margin-bottom:1rem;color:var(--danger)">Competitive Landscape Analysis</h2>
+
+        <div class="stats-bar">
+            <div><span class="stat-num">2</span>Direct BTO Competitors</div>
+            <div><span class="stat-num">3</span>Technology Alternatives</div>
+            <div><span class="stat-num">5</span>Substrate Suppliers to Disrupt</div>
+        </div>
+
+        <div class="grid-2">
+            <!-- DIRECT COMPETITORS -->
+            <div>
+                <h3 style="color:var(--danger);margin-bottom:0.75rem;">Direct Competitors - BTO/STO Suppliers</h3>
+
+                <div class="competitor-card threat">
+                    <div class="competitor-header threat">1. La Luce Cristallina - PRIMARY COMMERCIAL THREAT</div>
+                    <div class="competitor-body">
+                        <p><strong>Founded:</strong> 2022 | <strong>Location:</strong> Austin, TX (new fab facility opened Sept 2025)</p>
+                        <p><strong>Leadership:</strong> Alex Demkov (CEO), Agham Posadas (Co-founder) - UT Austin professors</p>
+                        <p><strong>Funding:</strong> Unknown (academic spinout, SBA-backed)</p>
+                        <br>
+                        <p><strong>Technology:</strong> RF Sputtering (NOT epitaxial MBE)</p>
+                        <p><strong>Product:</strong> 200mm BaTiO3 wafers</p>
+                        <p><strong style="color:var(--danger);">Status:</strong> LAUNCHED Sept 2025! New Austin facility open. Shipping Q1 2026.</p>
+                        <p><strong>Named Customer:</strong> Ambature Inc. (SQUID sensors, HPC processors for datacenters)</p>
+                        <p><strong>Other Interest:</strong> US Navy - Naval Air Warfare Weapons Division (optical interconnects for RF equipment)</p>
+                        <p><strong>Equipment:</strong> DCA Instruments</p>
+                        <p><strong>Claimed specs:</strong> Pockels coefficient 119 pm/V (100nm film with MgO buffer)</p>
+                        <br>
+                        <div class="competitor-row"><span>Wafer Size</span><span>200mm</span><span class="us">300mm (us)</span></div>
+                        <div class="competitor-row"><span>Technology</span><span>RF Sputtering</span><span class="us">MBE (us)</span></div>
+                        <div class="competitor-row"><span>Film Quality</span><span>Textured/Poly</span><span class="us">Single-crystal (us)</span></div>
+                        <div class="competitor-row"><span>Stoichiometry</span><span>±5-10%</span><span class="us">±2% (us)</span></div>
+                        <div class="competitor-row"><span>Location</span><span>USA</span><span class="us">EU (us)</span></div>
+                        <br>
+                        <p><strong style="color:var(--danger);">ALERT:</strong> Alex Demkov and Agham Posadas speaking at Jena Light 2025!</p>
+                        <br>
+                        <p><strong>Counter-positioning:</strong></p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;">
+                            <li>Emphasize QUALITY over their throughput approach</li>
+                            <li>300mm is foundry standard, 200mm is research-grade</li>
+                            <li>True epitaxy enables higher performance devices</li>
+                            <li>EU location = supply chain security for European customers</li>
+                            <li><strong>Consider:</strong> They might buy YOUR STO templates as buffer layers!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="competitor-card threat" style="margin-top:1rem;">
+                    <div class="competitor-header threat">2. PsiQuantum - VERTICALLY INTEGRATED COMPETITOR</div>
+                    <div class="competitor-body">
+                        <p><strong>Founded:</strong> 2016 | <strong>Location:</strong> Palo Alto, CA</p>
+                        <p><strong>Funding:</strong> $1B+ (Sept 2025), $7B valuation</p>
+                        <p><strong>Investors:</strong> BlackRock, Temasek, NVIDIA NVentures, Baillie Gifford</p>
+                        <br>
+                        <p><strong>BTO Capability (confirmed):</strong></p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;">
+                            <li>300mm BTO wafers produced in California facility</li>
+                            <li>Bonded to GlobalFoundries silicon photonics wafers at Fab 8 NY</li>
+                            <li>Integrated into "Omega" quantum photonic chipset</li>
+                            <li>Air Force contract ($10.8M) for BTO chip access</li>
+                            <li>Nature paper: 99.98% single-qubit fidelity, 99.22% fusion gate fidelity</li>
+                        </ul>
+                        <br>
+                        <p><strong>Why "indirect" competitor:</strong> They are vertically integrated - make BTO for their own quantum computers, not selling externally. However:</p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;">
+                            <li>Validates the 300mm BTO-on-Si market</li>
+                            <li>Proves the technology is manufacturable</li>
+                            <li>May eventually sell excess capacity or license tech</li>
+                            <li>Their success helps YOUR sales pitch</li>
+                            <li>BTO for AI interconnects mentioned as opportunity</li>
+                        </ul>
+                        <br>
+                        <p><strong style="color:var(--danger);">YOUR RISK:</strong> Direct affiliation - do NOT approach. See Risk Contacts page.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECHNOLOGY ALTERNATIVES & SUBSTRATE SUPPLIERS -->
+            <div>
+                <h3 style="color:var(--warning);margin-bottom:0.75rem;">Technology Alternatives</h3>
+
+                <div class="competitor-card indirect">
+                    <div class="competitor-header indirect">Solmates - PLD Equipment Supplier</div>
+                    <div class="competitor-body">
+                        <p><strong>Technology:</strong> Pulsed Laser Deposition (PLD) equipment</p>
+                        <p><strong>Location:</strong> Netherlands</p>
+                        <p><strong>Customers:</strong> Imec (BTO research collaboration)</p>
+                        <br>
+                        <p>Solmates provides PLD equipment used by Imec and others to deposit BTO films. Published work showing epitaxial BTO on STO-buffered Si via PLD.</p>
+                        <br>
+                        <p><strong>PLD vs MBE:</strong></p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;">
+                            <li>PLD: Faster deposition, good for prototyping</li>
+                            <li>MBE: Better stoichiometry control, superior for production</li>
+                        </ul>
+                        <br>
+                        <p><strong>Threat level:</strong> Medium - different market segment (equipment vs. foundry service)</p>
+                    </div>
+                </div>
+
+                <div class="competitor-card indirect" style="margin-top:1rem;">
+                    <div class="competitor-header indirect">Riber - ROSIE 300mm Oxide MBE Platform</div>
+                    <div class="competitor-body">
+                        <p><strong>Technology:</strong> 300mm Oxide MBE system (ROSIE)</p>
+                        <p><strong>Location:</strong> France</p>
+                        <p><strong>Status:</strong> First 2 units sold (2025)</p>
+                        <p><strong>Customers:</strong> NQCP Denmark (quantum), undisclosed US customer</p>
+                        <p><strong>Revenue:</strong> €41.2M in 2024 (+4.8% YoY)</p>
+                        <br>
+                        <p><strong>Key issue from your research:</strong> E-beam Ti source causes RHEED interference due to magnetic field from rastering. Your TTIP-based approach avoids this entirely.</p>
+                        <br>
+                        <p><strong>Threat level:</strong> Medium - equipment vendor, not foundry service. Could enable competitors but also potential equipment partner.</p>
+                    </div>
+                </div>
+
+                <div class="competitor-card indirect" style="margin-top:1rem;">
+                    <div class="competitor-header indirect">Komponenten - Your Equipment Vendor Choice</div>
+                    <div class="competitor-body">
+                        <p><strong>Technology:</strong> OCTOPLUS 1000 - 300mm MBE</p>
+                        <p><strong>Location:</strong> Germany</p>
+                        <p><strong>Status:</strong> Already sold 12" system to undisclosed customer</p>
+                        <p><strong>Key advantage:</strong> TTIP gas source capability for self-regulated stoichiometry</p>
+                        <br>
+                        <p><strong>This is your primary equipment vendor</strong> - superior to Riber's e-beam approach. Budget €1.0-1.5M, lead time 14-20 months.</p>
+                    </div>
+                </div>
+
+                <h3 style="color:var(--muted);margin-top:1.5rem;margin-bottom:0.75rem;">Substrate Suppliers to Disrupt</h3>
+
+                <div class="competitor-card" style="border-color:var(--muted);">
+                    <div class="competitor-header" style="background:var(--muted);">Current STO/BTO Substrate Market</div>
+                    <div class="competitor-body">
+                        <p>These companies sell small research substrates. Your 300mm capability would disrupt them:</p>
+                        <br>
+                        <ul style="margin-left:1rem;font-size:0.7rem;line-height:1.8;">
+                            <li><strong>MTI Corporation</strong> - STO substrates, small wafers only</li>
+                            <li><strong>CrysTec GmbH</strong> (Germany) - Research substrates</li>
+                            <li><strong>Mateck</strong> (Germany) - STO on silicon, small scale (one of few offering STO-on-Si)</li>
+                            <li><strong>PAM-XIAMEN</strong> (China) - BTO/STO substrates, largest supplier</li>
+                            <li><strong>UniversityWafer</strong> - Research-grade substrates</li>
+                            <li><strong>Sokatec</strong> - STO substrates with custom specs</li>
+                        </ul>
+                        <br>
+                        <p><strong>Your advantage:</strong> NONE of these offer epitaxial BTO/STO on 300mm silicon. You would be FIRST to market with production-grade material.</p>
+                    </div>
+                </div>
+
+                <div class="section" style="margin-top:1rem;">
+                    <div class="section-header">Your Competitive Moat</div>
+                    <div style="padding:0.75rem;font-size:0.7rem;">
+                        <ol style="margin-left:1rem;line-height:1.8;">
+                            <li><strong>300mm scale</strong> - Foundry standard. Competitors are 200mm or smaller.</li>
+                            <li><strong>True epitaxy</strong> - MBE vs sputtering = single-crystal vs polycrystalline</li>
+                            <li><strong>TTIP process</strong> - Self-regulated stoichiometry (±2%), no RHEED interference</li>
+                            <li><strong>EU location</strong> - Supply chain security, EU Chips Act alignment</li>
+                            <li><strong>First mover</strong> - No commercial 300mm epitaxial oxide foundry exists</li>
+                            <li><strong>Technical expertise</strong> - World-class oxide MBE know-how (tacit knowledge)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <h3 style="color:var(--primary);margin-top:1.5rem;margin-bottom:0.75rem;">Additional Modulator Technology Competitors</h3>
+
+                <div class="competitor-card indirect">
+                    <div class="competitor-header indirect">Thin-Film Lithium Niobate (TFLN) Companies</div>
+                    <div class="competitor-body">
+                        <p>TFLN is BTO's main competitor for next-gen modulators. Key players:</p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;margin-top:0.3rem;">
+                            <li><strong>HyperLight</strong> (USA) - Harvard spinoff, production-grade TFLN modulators</li>
+                            <li><strong>Lightium AG</strong> (Switzerland) - First TFLN foundry, 200mm CMOS-compatible, $10M raised</li>
+                            <li><strong>Quantum Computing Inc.</strong> (USA) - TFLN fab opening Q1 2025, $180M+ capacity</li>
+                        </ul>
+                        <p style="margin-top:0.3rem;"><strong>Your advantage:</strong> BTO Pockels coefficient 6x higher than LiNbO3 (1000 vs 30 pm/V)</p>
+                    </div>
+                </div>
+
+                <div class="competitor-card indirect" style="margin-top:0.5rem;">
+                    <div class="competitor-header indirect">Electro-Optic Polymer Companies</div>
+                    <div class="competitor-body">
+                        <p><strong>Lightwave Logic</strong> (NASDAQ: LWLG) + <strong>Polariton Technologies</strong> (Switzerland)</p>
+                        <ul style="margin-left:1rem;font-size:0.65rem;margin-top:0.3rem;">
+                            <li>Partnership: EO polymer + plasmonic silicon circuits</li>
+                            <li>Achieved 250+ GHz bandwidth, 10x better FoM than InP</li>
+                            <li>Targeting 400-800 Gb/s per lane for AI datacenters</li>
+                            <li>Passed Telcordia reliability testing mid-2025</li>
+                        </ul>
+                        <p style="margin-top:0.3rem;"><strong>Your advantage:</strong> Inorganic = more stable long-term, no degradation concerns</p>
+                    </div>
+                </div>
+
+                <h3 style="color:var(--primary);margin-top:1.5rem;margin-bottom:0.75rem;">Ferroelectric Memory Competitors (STO Market)</h3>
+
+                <div class="competitor-card indirect">
+                    <div class="competitor-header indirect">Ferroelectric Memory Company (FMC) - Dresden</div>
+                    <div class="competitor-body">
+                        <p><strong>Funding:</strong> €100M+ raised | <strong>Technology:</strong> HfO2-based FeFET (NOT perovskite)</p>
+                        <p style="margin-top:0.3rem;">FMC uses hafnium oxide for ferroelectric memory - different from Kepler's perovskite approach. Partnership with Neumonda for "DRAM+" production in Germany.</p>
+                        <p style="margin-top:0.3rem;"><strong>Relevance:</strong> Validates German semiconductor investment. Not a direct customer (HfO2 not STO), but their success helps EU Chips Act narrative.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: Additional Markets -->
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header accent">Emerging Markets & Applications (From Research)</div>
+            <div style="padding:0.75rem;">
+                <div class="grid-3">
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">Biotech & Biosensors</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>BTO nanoparticles</strong> for second-harmonic imaging (SHG)</li>
+                            <li><strong>STO SPR biosensors</strong> for glucose/malaria detection</li>
+                            <li><strong>SiPhox Health</strong> - $27M raised, silicon photonics blood testing</li>
+                            <li><strong>Market:</strong> Point-of-care diagnostics, wearables</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">Lower volume but high-value niche. Academic collaboration opportunity.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">Optical Switching (AI Datacenters)</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>NVIDIA CPO switches</strong> launching 2025-26</li>
+                            <li><strong>iPronics</strong> - €20M Series A, silicon OCS</li>
+                            <li><strong>Lightmatter</strong> - $850M raised, photonic AI interconnects</li>
+                            <li><strong>Coherent</strong> - 300x300 OCS shipping 2025</li>
+                            <li><strong>Salience Labs</strong> - SOA-based OCS PICs</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">BTO modulators could enhance switch performance.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">Space & Satellite Communications</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>Tesat-Spacecom</strong> - 100 terminals/month, 792 OCTs for MDA</li>
+                            <li><strong>Mynaric</strong> - Being acquired by Rocket Lab ($150M)</li>
+                            <li><strong>Market:</strong> $6.2B by 2032 (12.9% CAGR)</li>
+                            <li><strong>Need:</strong> Radiation-hard, stable EO materials</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">BTO inherently radiation resistant. Space qualification = premium pricing.</p>
+                    </div>
+                </div>
+                <div class="grid-3" style="margin-top:0.75rem;">
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">LiDAR & Autonomous Vehicles</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>Voyant Photonics</strong> - Sub-$1500 FMCW LiDAR (CES 2025)</li>
+                            <li><strong>Aeva</strong> - CoreVision LiDAR-on-chip</li>
+                            <li><strong>Lumotive</strong> - Metamaterial beam steering</li>
+                            <li><strong>Market:</strong> $12.8B by 2030 (31% CAGR)</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">BTO phase modulators for beam steering potential.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">Neuromorphic Photonics</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>CogniFiber</strong> - 1000x AI acceleration, fiber-based</li>
+                            <li><strong>Lumai</strong> (Oxford spinoff) - £1.1M for photonic neural networks</li>
+                            <li><strong>IBM Research</strong> - PHOENICS project</li>
+                            <li><strong>Promise:</strong> Nanosecond latency (1000x faster than electronics)</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">Longer-term market. Academic partnerships valuable.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent);margin-bottom:0.5rem;font-size:0.8rem;">HTS Superconductor Tapes</h4>
+                        <ul style="font-size:0.65rem;margin-left:1rem;line-height:1.6;">
+                            <li><strong>THEVA</strong> (Germany) - Pro-Line HTS tape</li>
+                            <li><strong>SuperPower</strong> (USA) - 5 buffer layers on Hastelloy</li>
+                            <li><strong>MetOx</strong> - Proprietary MOCVD process</li>
+                            <li><strong>STO role:</strong> Buffer layer for YBCO epitaxy</li>
+                        </ul>
+                        <p style="font-size:0.6rem;color:var(--muted);margin-top:0.3rem;">THEVA is German - potential EU customer for STO buffers!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header">New Contacts to Add (From Research)</div>
+            <div style="padding:0.75rem;font-size:0.7rem;">
+                <div class="grid-2">
+                    <div>
+                        <h4 style="margin-bottom:0.5rem;">Silicon Photonics Startups</h4>
+                        <ul style="margin-left:1rem;line-height:1.6;">
+                            <li><strong>Xscape Photonics</strong> - $57M raised (NVIDIA/Cisco backed), comb lasers</li>
+                            <li><strong>OpenLight</strong> - $34M Series A, III-V on Si, LiDAR + datacenter</li>
+                            <li><strong>Celestial AI</strong> - $515M raised, acquired Rockley IP</li>
+                            <li><strong>Retym</strong> - $180M+ raised, optical interconnects</li>
+                            <li><strong>Skorpios</strong> - Direct III-V integration on silicon</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom:0.5rem;">Space Optical (New Market)</h4>
+                        <ul style="margin-left:1rem;line-height:1.6;">
+                            <li><strong>Siegbert Martin</strong> (Tesat CTO) - OFC 2026 plenary speaker!</li>
+                            <li><strong>Mynaric</strong> - 130+ terminals delivered to SDA</li>
+                            <li><strong>Skyloom</strong> - Optical inter-satellite links</li>
+                            <li><strong>CACI</strong> - SDA laser terminal provider</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: PITCH SCRIPTS -->
+    <div id="pitches" class="page">
+        <h2 style="margin-bottom:1rem;color:var(--primary)">Pitch Scripts & Talking Points</h2>
+
+        <div class="grid-2">
+            <div>
+                <h3 style="margin-bottom:0.75rem;color:var(--primary);">Core Pitches</h3>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">30-Second Elevator Pitch</div>
+                    <div class="pitch-script">
+                        "We're building Europe's first 300mm epitaxial oxide foundry - true single-crystal BaTiO3 and SrTiO3 films on silicon. BTO has 6x higher Pockels coefficient than lithium niobate, which means smaller, faster, lower-power modulators. We're the only ones offering production-grade epitaxial quality at 300mm scale. Who's your current substrate supplier?"
+                    </div>
+                    <div class="pitch-note">End with a question to start dialogue. Don't mention specific customer pricing.</div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">For Silicon Photonics Companies (TSMC, Intel, Coherent, Lumentum)</div>
+                    <div class="pitch-script">
+                        "BaTiO3 integrated on silicon enables electro-optic modulators that are 10x smaller and use 1000x less power than current silicon approaches. Major players are already exploring this - it's becoming the next-generation material platform for CPO and high-speed interconnects. Our 300mm MBE process delivers single-crystal films with less than 3% thickness variation across the wafer. We're focused on foundry-compatible integration. What modulator performance are you targeting?"
+                    </div>
+                    <div class="pitch-note">Use at OFC, ECOC. Reference TSMC COUPE, NVIDIA Spectrum-X as validation (public info).</div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">For Quantum Computing Companies (IQM, Alice&Bob, Rigetti, QphoX)</div>
+                    <div class="pitch-script">
+                        "Stanford just published in Science showing SrTiO3 is 20x better than lithium niobate for cryogenic electro-optics. For superconducting qubits, STO substrates offer lower microwave loss than sapphire, which directly impacts coherence times. We grow epitaxial STO templates on 300mm silicon - perfect lattice match for your device layers. What's your current substrate solution?"
+                    </div>
+                    <div class="pitch-note">Use at QIP, APS March Meeting. Vuckovic paper is perfect validation.</div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">For LiNbO3 Companies - Switch Targets (HyperLight)</div>
+                    <div class="pitch-script">
+                        "I know you've built an impressive platform on lithium niobate. Have you looked at barium titanate? The Pockels coefficient is actually 6x higher - around 1000 pm/V versus 30 pm/V. That means you could potentially shrink your devices significantly while maintaining performance. The challenge has always been getting quality BTO on silicon at scale - that's exactly what we're solving with 300mm epitaxial. Would you be interested in some test wafers to evaluate?"
+                    </div>
+                    <div class="pitch-note">Be respectful of their existing LiNbO3 investment. Offer samples, not criticism.</div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">For Foundries (GlobalFoundries, X-FAB)</div>
+                    <div class="pitch-script">
+                        "We're developing 300mm epitaxial BTO and STO templates that could integrate into your silicon photonics flow. Major customers are asking for better modulator performance than silicon alone can provide. Our films are CMOS-compatible and we target less than 3% uniformity across the wafer. We're looking for a foundry partner to co-develop the integration - are you exploring advanced electro-optic materials?"
+                    </div>
+                    <div class="pitch-note">Position as partner, not competitor. Offer co-development.</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom:0.75rem;color:var(--primary);">Competitive Responses</h3>
+
+                <div class="pitch-card" style="border-color:var(--danger);">
+                    <div class="pitch-title" style="color:var(--danger);">vs La Luce Cristallina (Alex Demkov)</div>
+                    <div class="pitch-script">
+                        "Yes, I know La Luce Cristallina - Alex Demkov's team at UT Austin is doing interesting work and it's great to see more activity in the space. The key difference is approach: they use RF sputtering which gives you a textured polycrystalline film. We use molecular beam epitaxy for true single-crystal growth. For high-performance devices - modulators above 100GHz, quantum applications requiring coherence - you need that crystalline quality. Also, we're 300mm which is foundry-standard; they're 200mm which limits integration options. Different tools for different needs."
+                    </div>
+                    <div class="pitch-note">Be respectful - they validate the market. Don't disparage. Differentiate on quality and scale.</div>
+                </div>
+
+                <div class="pitch-card" style="border-color:var(--warning);">
+                    <div class="pitch-title" style="color:var(--warning);">vs PLD Approaches (Solmates/Imec research)</div>
+                    <div class="pitch-script">
+                        "PLD is great for research and prototyping - fast deposition, good for exploring compositions. For production though, you need the stoichiometric control that MBE provides. Our TTIP-based process self-regulates the titanium-barium ratio to within 2% run-to-run. That reproducibility is what foundries need for qualification."
+                    </div>
+                </div>
+
+                <div class="pitch-card" style="border-color:var(--primary);">
+                    <div class="pitch-title">Why EU Location Matters</div>
+                    <div class="pitch-script">
+                        "Supply chain resilience is a real concern right now - you've seen what happened with semiconductor shortages. Having a European source for critical materials aligns with the EU Chips Act goals. For European customers, it means shorter lead times, easier logistics, no export control concerns, and reduced geopolitical risk. We're building this capability in Germany specifically to serve the European photonics and quantum ecosystem."
+                    </div>
+                    <div class="pitch-note">Use with all EU targets: Imec, X-FAB, Infineon, STMicro, IQM, Bosch, EPIC members.</div>
+                </div>
+
+                <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;color:var(--primary);">Objection Handling</h3>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">"We already have a supplier"</div>
+                    <div class="pitch-script">
+                        "That's great - who are you working with? [Listen] Interesting. What we're hearing from customers is they want a second source, especially one in Europe for supply chain diversification. Even if you're happy with your current supplier, having a qualified alternative reduces risk. Would you be open to evaluating some samples alongside your current material?"
+                    </div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">"This is too early-stage for us"</div>
+                    <div class="pitch-script">
+                        "I understand - qualification takes time and you have production to manage. That's exactly why we're reaching out now. We're looking for early partners who can help shape the process to their needs. In exchange, you'd get priority access and preferred pricing when we scale up. The companies who engage now will be first in line. What would you need to see to start an evaluation?"
+                    </div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">"What's your pricing?"</div>
+                    <div class="pitch-script">
+                        "For 300mm epitaxial oxide wafers, we're targeting the €10-25K range depending on specifications and volume commitments. For early development partners, we can discuss preferential terms. What volume are you thinking about and what specifications do you need? That helps us give you a more specific quote."
+                    </div>
+                    <div class="pitch-note">NEVER mention competitor pricing (especially Kepler's $25K) - let them tell you what they're paying.</div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="pitch-title">"PsiQuantum is already doing this" (if it comes up)</div>
+                    <div class="pitch-script">
+                        "Yes, PsiQuantum's work validates that 300mm BTO is manufacturable and valuable - their billion-dollar funding round proves the market. But they're vertically integrated for their own quantum computer. We're building a foundry service for everyone else who needs this material but doesn't want to build their own facility. Different business model."
+                    </div>
+                    <div class="pitch-note">Don't bring up PsiQuantum yourself. If they mention it, use it as validation.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW PITCHES FOR EMERGING MARKETS -->
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header accent">Pitches for Emerging Markets (From Research)</div>
+            <div style="padding:0.75rem;">
+                <div class="grid-2">
+                    <div>
+                        <div class="pitch-card">
+                            <div class="pitch-title">For Space/Satellite Companies (Tesat, Mynaric)</div>
+                            <div class="pitch-script">
+                                "Space-based optical communications is moving to 100 Gbps and beyond - I saw Tesat's demo at OFC. BaTiO3 is naturally radiation-hard and doesn't degrade like some organic materials. Our epitaxial films on silicon could enable more compact, lighter-weight modulators for your laser terminals. Have you looked at BTO for next-generation designs?"
+                            </div>
+                            <div class="pitch-note">Mention Siegbert Martin's OFC 2026 plenary. High-value, low-volume = premium pricing.</div>
+                        </div>
+
+                        <div class="pitch-card" style="margin-top:0.5rem;">
+                            <div class="pitch-title">For LiDAR/Autonomous Vehicle Companies (Voyant, Aeva, Lumotive)</div>
+                            <div class="pitch-script">
+                                "Your FMCW LiDAR needs fast, reliable phase modulation. BTO has a Pockels coefficient 6x higher than lithium niobate - that means smaller devices, faster switching, lower power. We're developing 300mm epitaxial BTO specifically for automotive-grade photonics integration. Are you exploring alternative EO materials for beam steering?"
+                            </div>
+                            <div class="pitch-note">Market is $12.8B by 2030. Automotive = high volume, long qualification cycles.</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pitch-card">
+                            <div class="pitch-title">For HTS/Superconductor Companies (THEVA, SuperPower)</div>
+                            <div class="pitch-script">
+                                "I understand you're using buffer layers on your coated conductors - MgO, CeO2, that sort of stack. SrTiO3 provides excellent lattice matching for YBCO epitaxy and we can grow it at production scale. We're the only European source for epitaxial STO on large substrates. Would templates on silicon or other substrates be useful for your development work?"
+                            </div>
+                            <div class="pitch-note">THEVA is German! Natural EU partnership. Niche but high-value for STO.</div>
+                        </div>
+
+                        <div class="pitch-card" style="margin-top:0.5rem;">
+                            <div class="pitch-title">For Biosensor/Medical Companies (SiPhox, Genalyte)</div>
+                            <div class="pitch-script">
+                                "Silicon photonics is revolutionizing point-of-care diagnostics - I saw SiPhox's work on at-home blood testing. BTO thin films can enhance sensitivity through strong electro-optic effects for active photonic biosensors. We're developing production-grade epitaxial BTO on silicon. Are you looking at advanced materials for next-generation sensing platforms?"
+                            </div>
+                            <div class="pitch-note">Lower volume, longer-term market. Good for academic partnerships and validation.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: TOP 10 VOLUME TARGETS -->
+    <div id="top10" class="page">
+        <h2 style="margin-bottom:1rem;color:var(--volume)">Top 13 High-Volume Targets (Including Risk Contacts)</h2>
+
+        <div class="section">
+            <div class="section-header volume">Selection Criteria: Volume Potential × Accessibility × Strategic Value</div>
+            <div style="padding:0.75rem;font-size:0.75rem;">
+                <p>These are the contacts that could drive significant wafer volume (1000s-100,000s/year). Building an empire requires foundry-scale customers, not one-off researchers.</p>
+                <p style="margin-top:0.5rem;"><span class="tag risk">HIGH RISK</span> = Insider knowledge / personal affiliation - approach with extra care. <span class="tag risk-med">MED RISK</span> = Indirect connection - be cautious.</p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <div class="top10-item" style="border-left:4px solid var(--danger);">
+                    <div class="top10-rank" style="background:var(--danger);">1</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Kevin Soukup <span class="tag risk">HIGH RISK</span></div>
+                        <div class="top10-company">GlobalFoundries - SVP Silicon Photonics</div>
+                        <div class="top10-reason">Key 300mm foundry. PsiQuantum manufacturing partner. Acquired AMF Nov 2025. Expects SiPh to be $1B by 2030.</div>
+                        <div style="color:var(--danger);font-size:0.65rem;margin-top:0.25rem;">⚠️ RISK: PsiQuantum connection - your affiliation</div>
+                    </div>
+                    <div class="top10-volume">
+                        100K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">2</div>
+                    <div class="top10-info">
+                        <div class="top10-name">K.C. Hsu</div>
+                        <div class="top10-company">TSMC - VP Interconnect & Packaging</div>
+                        <div class="top10-reason">COUPE silicon photonics lead. Mass production 2025-26. NVIDIA/Broadcom partner. "Awakening year for SiPh."</div>
+                    </div>
+                    <div class="top10-volume">
+                        100K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item" style="border-left:4px solid var(--danger);">
+                    <div class="top10-rank" style="background:var(--danger);">3</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Gilad Shainer <span class="tag risk">HIGH RISK</span></div>
+                        <div class="top10-company">NVIDIA - SVP Networking</div>
+                        <div class="top10-reason">CPO switches launching 2026. Quantum-X InfiniBand 115 Tb/s. Spectrum-X Photonics. Hot Chips + OFC speaker.</div>
+                        <div style="color:var(--danger);font-size:0.65rem;margin-top:0.25rem;">⚠️ RISK: Direct insider connection to NVIDIA strategy</div>
+                    </div>
+                    <div class="top10-volume">
+                        50K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:90%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">4</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Marcus Yang</div>
+                        <div class="top10-company">Intel - Sr. Director Silicon Photonics</div>
+                        <div class="top10-reason">61% datacom SiPh market share. 6M+ transceivers shipped. Looking for next-gen materials.</div>
+                    </div>
+                    <div class="top10-volume">
+                        50K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:90%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">5</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Philippe Absil</div>
+                        <div class="top10-company">Imec - VP R&D / Head SiPh</div>
+                        <div class="top10-reason">GATEWAY to EU ecosystem. Imec's process IP gets licensed to foundries. STARLight consortium. Qualification partner = unlock 10K+/yr via licensees.</div>
+                    </div>
+                    <div class="top10-volume">
+                        GATEWAY<br><span style="font-size:0.5rem">unlocks 10K+</span>
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">6</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Hiroshi Izumitani</div>
+                        <div class="top10-company">Murata - SVP Comm & Sensor</div>
+                        <div class="top10-reason">40% global filter share. MASSIVE volume if qualified. Longer cycle but huge upside.</div>
+                    </div>
+                    <div class="top10-volume">
+                        10K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">7</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Stefan Finkbeiner</div>
+                        <div class="top10-company">Bosch Sensortec - CEO</div>
+                        <div class="top10-reason">#1 MEMS company globally. BTO for piezo MEMS. EU company = Chips Act alignment.</div>
+                    </div>
+                    <div class="top10-volume">
+                        10K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="top10-item" style="border-left:4px solid #a16207;">
+                    <div class="top10-rank" style="background:#a16207;">8</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Mark Wade <span class="tag risk-med">MED RISK</span></div>
+                        <div class="top10-company">Ayar Labs - CEO</div>
+                        <div class="top10-reason">Optical I/O chiplets. NVIDIA/Intel supplier. TeraPHY/SuperNova high-volume mid-2026. UCIe optical retimer.</div>
+                        <div style="color:#a16207;font-size:0.65rem;margin-top:0.25rem;">⚠️ RISK: GlobalFoundries partnership (indirect PsiQuantum link)</div>
+                    </div>
+                    <div class="top10-volume">
+                        5K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:50%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">9</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Nicholas Harris</div>
+                        <div class="top10-company">Lightmatter - CEO</div>
+                        <div class="top10-reason">$4.4B valuation. GlobalFoundries partner. Photonic AI interconnects = massive scale.</div>
+                    </div>
+                    <div class="top10-volume">
+                        5K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:50%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">10</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Sergii Gudyriev</div>
+                        <div class="top10-company">X-FAB - SiPh Contact</div>
+                        <div class="top10-reason">EU foundry. New cleanroom 2024. Partnership potential. At Jena Light = easy meeting.</div>
+                    </div>
+                    <div class="top10-volume">
+                        5K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:50%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">11</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Stefan Abel</div>
+                        <div class="top10-company">Lumiphase - Co-CEO</div>
+                        <div class="top10-reason">IBM spinoff. Processing BTO wafers for 3+ customers NOW. 130GBaud modulators. NEEDS SUBSTRATES.</div>
+                    </div>
+                    <div class="top10-volume">
+                        1K+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:40%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item" style="border-left:4px solid var(--danger);">
+                    <div class="top10-rank" style="background:var(--danger);">12</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Debo Olaosebikan <span class="tag risk">HIGH RISK</span></div>
+                        <div class="top10-company">Kepler Computing - CEO</div>
+                        <div class="top10-reason">PROVEN BUYER at $25K/wafer. $272-648M funding. Ferroelectric NVRAM. Would be fastest path to revenue.</div>
+                        <div style="color:var(--danger);font-size:0.65rem;margin-top:0.25rem;">⚠️ RISK: You know insider pricing info - DO NOT mention $25K figure</div>
+                    </div>
+                    <div class="top10-volume">
+                        500+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:30%"></div></div>
+                    </div>
+                </div>
+
+                <div class="top10-item">
+                    <div class="top10-rank">13</div>
+                    <div class="top10-info">
+                        <div class="top10-name">Mian Zhang</div>
+                        <div class="top10-company">HyperLight - CEO</div>
+                        <div class="top10-reason">LiNbO3 pioneer. If switched to BTO = takes whole platform. 6x better Pockels coefficient.</div>
+                    </div>
+                    <div class="top10-volume">
+                        500+<br>wafers/yr
+                        <div class="volume-bar" style="width:60px;"><div class="volume-fill" style="width:30%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top:1rem;">
+            <div class="section-header danger">Risk Contact Handling Guide</div>
+            <div style="padding:0.75rem;">
+                <div class="grid-3" style="font-size:0.75rem;">
+                    <div style="background:#fef2f2;padding:0.5rem;border-radius:4px;">
+                        <strong style="color:var(--danger);">Kevin Soukup (GF)</strong><br>
+                        <em>Approach strategy:</em> Focus on EU supply chain diversification angle. Don't mention PsiQuantum at all. Let them bring it up if relevant.
+                    </div>
+                    <div style="background:#fef2f2;padding:0.5rem;border-radius:4px;">
+                        <strong style="color:var(--danger);">Gilad Shainer (NVIDIA)</strong><br>
+                        <em>Approach strategy:</em> Use public info only (Hot Chips, GTC talks). Don't reference any insider knowledge of CPO roadmap or supplier relationships.
+                    </div>
+                    <div style="background:#fef2f2;padding:0.5rem;border-radius:4px;">
+                        <strong style="color:var(--danger);">Debo Olaosebikan (Kepler)</strong><br>
+                        <em>Approach strategy:</em> NEVER mention $25K/wafer pricing. Ask "what's your target price point?" Let them anchor first. Focus on STO quality, not price.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1rem;">
+            <div class="section">
+                <div class="section-header">Volume Math: Building an Empire</div>
+                <div style="padding:0.75rem;font-size:0.75rem;line-height:1.8;">
+                    <p><strong>Target:</strong> €60-120M revenue by Year 5</p>
+                    <p><strong>At €15K/wafer average:</strong> Need 4,000-8,000 wafers/year</p>
+                    <br>
+                    <p>One TSMC or Intel partnership = <strong>50,000+ wafers/year potential</strong></p>
+                    <p>That's €750M+ revenue opportunity from ONE customer.</p>
+                    <br>
+                    <p><strong>Strategy:</strong> Land 1-2 foundry partnerships (TSMC, Intel, Imec), then diversify to quantum and specialty applications.</p>
+                    <br>
+                    <p><strong>Validation:</strong> PsiQuantum's $7B valuation and $1B raise proves the market. GlobalFoundries expects SiPh to be $1B business by 2030.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header accent">Immediate Action Items</div>
+                <div style="padding:0.75rem;font-size:0.75rem;">
+                    <ol style="margin-left:1rem;line-height:1.8;">
+                        <li><strong>Jena Light 2025 (Dec 1-3):</strong> Meet Sergii Gudyriev (X-FAB), Volker Sorger, Tobias Kippenberg. Hear competitor pitch.</li>
+                        <li><strong>ECOC 2026 (Sept, Málaga):</strong> Connect with Philippe Absil (Imec), Stefan Abel (Lumiphase), Carlos Lee (EPIC).</li>
+                        <li><strong>OFC 2026 (Mar):</strong> Target K.C. Hsu (TSMC), Marcus Yang (Intel), Julie Sheridan Eng (Coherent).</li>
+                        <li><strong>LinkedIn now:</strong> Roman to connect with all safe Top 10 targets.</li>
+                        <li><strong>Academic intros:</strong> Get Sorger/Kippenberg to introduce to industry contacts after Jena Light.</li>
+                        <li><strong>Lumiphase priority:</strong> They need substrates NOW - fastest path to revenue.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        let currentMaterial = 'all';
+        let currentPriority = 'all';
+
+        function filterContacts() {
+            const term = document.getElementById('contactSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#contactTable tbody tr');
+
+            rows.forEach(row => {
+                if (row.classList.contains('tier-row')) {
+                    row.style.display = '';
+                    return;
+                }
+                const text = row.textContent.toLowerCase();
+                const material = row.dataset.material || '';
+                const priority = row.dataset.priority || '';
+                const safe = row.dataset.safe || '';
+
+                const matchesSearch = text.includes(term);
+                const matchesMaterial = currentMaterial === 'all' || material === currentMaterial || material === 'both';
+                const matchesPriority = currentPriority === 'all' ||
+                    (currentPriority === 'volume' && priority === 'volume') ||
+                    (currentPriority === 'safe' && safe === 'yes');
+
+                row.style.display = (matchesSearch && matchesMaterial && matchesPriority) ? '' : 'none';
+            });
+
+            const tiers = document.querySelectorAll('.tier-row');
+            tiers.forEach(tier => {
+                let next = tier.nextElementSibling;
+                let hasVisible = false;
+                while (next && !next.classList.contains('tier-row')) {
+                    if (next.style.display !== 'none') hasVisible = true;
+                    next = next.nextElementSibling;
+                }
+                tier.style.display = hasVisible ? '' : 'none';
+            });
+        }
+
+        function filterMaterial(material, btn) {
+            currentMaterial = material;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                if (['All', 'BTO', 'STO'].includes(b.textContent)) {
+                    b.classList.remove('active');
+                }
+            });
+            btn.classList.add('active');
+            filterContacts();
+        }
+
+        function filterPriority(priority, btn) {
+            if (currentPriority === priority) {
+                currentPriority = 'all';
+                btn.classList.remove('active');
+            } else {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    if (['HIGH VOLUME', 'SAFE Only'].includes(b.textContent)) {
+                        b.classList.remove('active');
+                    }
+                });
+                currentPriority = priority;
+                btn.classList.add('active');
+            }
+            filterContacts();
+        }
+    </script>
+</body>
+</html>

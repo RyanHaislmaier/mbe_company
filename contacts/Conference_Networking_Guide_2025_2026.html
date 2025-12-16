@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Networking Guide 2025-2026 | BTO/STO Sales Targets</title>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --accent: #f97316;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --warning: #eab308;
+            --volume: #7c3aed;
+            --muted: #6b7280;
+            --bg: #f8fafc;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: #1f2937;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2d5a8a 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header p { opacity: 0.9; font-size: 0.85rem; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .nav-tab {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-tab:hover { background: #e2e8f0; }
+        .nav-tab.active { background: var(--primary); color: white; }
+        .nav-tab.critical { background: var(--danger); color: white; }
+        .nav-tab.high { background: var(--accent); color: white; }
+
+        .conference-page { display: none; }
+        .conference-page.active { display: block; }
+
+        .conf-header {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .conf-header h2 { color: var(--primary); margin-bottom: 0.5rem; }
+        .conf-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.75rem; }
+        .conf-meta span { display: flex; align-items: center; gap: 0.3rem; }
+        .conf-meta .date { color: var(--accent); font-weight: 600; }
+        .conf-meta .location { color: var(--muted); }
+        .conf-meta .priority { padding: 0.2rem 0.5rem; border-radius: 3px; font-weight: 600; }
+        .conf-meta .priority.critical { background: var(--danger); color: white; }
+        .conf-meta .priority.high { background: var(--accent); color: white; }
+        .conf-meta .priority.medium { background: #dbeafe; color: var(--primary); }
+
+        .alert-box {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border-radius: 0 4px 4px 0;
+        }
+        .alert-box.warning { background: #fffbeb; border-color: var(--warning); }
+        .alert-box.info { background: #eff6ff; border-color: var(--primary); }
+        .alert-box h4 { color: var(--danger); margin-bottom: 0.25rem; font-size: 0.8rem; }
+        .alert-box.warning h4 { color: #92400e; }
+        .alert-box.info h4 { color: var(--primary); }
+        .alert-box p { font-size: 0.7rem; color: #4b5563; }
+
+        .contacts-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .contacts-section h3 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .contact-card {
+            display: grid;
+            grid-template-columns: 40px 1fr auto;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            align-items: start;
+        }
+        .contact-card:hover { background: #f8fafc; }
+        .contact-card.risk { border-left: 4px solid var(--danger); }
+        .contact-card.risk-med { border-left: 4px solid #a16207; }
+        .contact-card.top { border-left: 4px solid var(--volume); background: #faf5ff; }
+
+        .rank {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .rank.gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .rank.risk { background: var(--danger); }
+        .rank.volume { background: var(--volume); }
+
+        .contact-info h4 { font-size: 0.8rem; margin-bottom: 0.15rem; }
+        .contact-info h4 .tag { font-size: 0.55rem; margin-left: 0.3rem; }
+        .contact-info .company { color: var(--muted); font-size: 0.7rem; margin-bottom: 0.25rem; }
+        .contact-info .reason { font-size: 0.65rem; color: #4b5563; line-height: 1.4; }
+        .contact-info .risk-note { color: var(--danger); font-size: 0.6rem; margin-top: 0.25rem; font-weight: 500; }
+
+        .contact-score {
+            text-align: right;
+            min-width: 80px;
+        }
+        .contact-score .score { font-size: 1.1rem; font-weight: 700; color: var(--volume); }
+        .contact-score .score-label { font-size: 0.55rem; color: var(--muted); }
+        .contact-score .volume { font-size: 0.6rem; color: var(--accent); font-weight: 600; }
+
+        .tag {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .tag.bto { background: #dbeafe; color: #1e40af; }
+        .tag.sto { background: #dcfce7; color: #166534; }
+        .tag.both { background: #fef3c7; color: #92400e; }
+        .tag.risk { background: #fee2e2; color: #991b1b; }
+        .tag.risk-med { background: #fef3c7; color: #92400e; }
+        .tag.confirmed { background: #d1fae5; color: #065f46; }
+        .tag.likely { background: #e0e7ff; color: #3730a3; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        .strategy-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        .strategy-box h4 { color: #166534; font-size: 0.75rem; margin-bottom: 0.5rem; }
+        .strategy-box ul { margin-left: 1rem; font-size: 0.7rem; line-height: 1.6; }
+
+        .overview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+        .overview-table th {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        .overview-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .overview-table tr:hover { background: #f8fafc; }
+        .overview-table .event-name { font-weight: 600; }
+
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .summary-card .number { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .summary-card .label { font-size: 0.7rem; color: var(--muted); }
+
+        .print-btn {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #2d5a8a; }
+
+        @media print {
+            .nav-tabs, .print-btn { display: none; }
+            .conference-page { display: block !important; page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Conference Networking Guide 2025-2026</h1>
+        <p>Ranked contacts at each event by BTO/STO purchase probability | For Roman Engel-Herbert</p>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showConf('overview')">📊 Overview</button>
+            <button class="nav-tab critical" onclick="showConf('jena')">Jena Light (Dec)</button>
+            <button class="nav-tab high" onclick="showConf('semicon-eu')">SEMICON EU (Nov)</button>
+            <button class="nav-tab" onclick="showConf('iedm')">IEDM (Dec)</button>
+            <button class="nav-tab" onclick="showConf('q2b')">Q2B (Dec)</button>
+            <button class="nav-tab high" onclick="showConf('photonics-west')">Photonics West (Jan)</button>
+            <button class="nav-tab" onclick="showConf('qip')">QIP (Jan)</button>
+            <button class="nav-tab" onclick="showConf('isscc')">ISSCC (Feb)</button>
+            <button class="nav-tab critical" onclick="showConf('ofc')">OFC (Mar)</button>
+            <button class="nav-tab high" onclick="showConf('gtc')">GTC (Mar)</button>
+            <button class="nav-tab" onclick="showConf('aps')">APS Summit (Mar)</button>
+            <button class="nav-tab" onclick="showConf('pic')">PIC Int'l (Apr)</button>
+            <button class="nav-tab critical" onclick="showConf('cleo')">CLEO (May)</button>
+            <button class="nav-tab" onclick="showConf('ims')">IMS (Jun)</button>
+            <button class="nav-tab" onclick="showConf('vlsi')">VLSI (Jun)</button>
+            <button class="nav-tab high" onclick="showConf('hotchips')">Hot Chips (Aug)</button>
+            <button class="nav-tab" onclick="showConf('asc')">ASC (Sep)</button>
+            <button class="nav-tab high" onclick="showConf('ecoc')">ECOC (Sep)</button>
+        </div>
+
+        <!-- OVERVIEW PAGE -->
+        <div id="overview" class="conference-page active">
+            <div class="conf-header">
+                <h2>Conference Calendar Overview</h2>
+                <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;">All events ranked by BTO/STO sales opportunity. Click tabs above for detailed networking guides per event.</p>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:1rem;">
+                <div class="summary-card">
+                    <div class="number">18</div>
+                    <div class="label">Total Conferences</div>
+                </div>
+                <div class="summary-card" style="border-left:4px solid var(--danger);">
+                    <div class="number" style="color:var(--danger);">3</div>
+                    <div class="label">CRITICAL (Competitor Events)</div>
+                </div>
+                <div class="summary-card" style="border-left:4px solid var(--accent);">
+                    <div class="number" style="color:var(--accent);">6</div>
+                    <div class="label">HIGH Priority</div>
+                </div>
+            </div>
+
+            <div class="contacts-section">
+                <h3>Chronological Event List with Top Targets</h3>
+                <table class="overview-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Event</th>
+                            <th>Location</th>
+                            <th>Priority</th>
+                            <th>Top 3 Targets at Event</th>
+                            <th>Total Targets</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nov 18-21, 2025</td>
+                            <td class="event-name">SEMICON Europa 2025</td>
+                            <td>Munich, DE</td>
+                            <td><span class="tag" style="background:var(--accent);color:white;">HIGH</span></td>
+                            <td>Stefan Finkbeiner (Bosch), Simone Ferri (STMicro), Sergii Gudyriev (X-FAB)</td>
+                            <td>8</td>
+                        </tr>
+                        <tr style="background:#fef2f2;">
+                            <td>Dec 1-3, 2025</td>
+                            <td class="event-name">Jena Light 2025</td>
+                            <td>Jena, DE</td>
+                            <td><span class="tag" style="background:var(--danger);color:white;">CRITICAL</span></td>
+                            <td>Volker Sorger (UF), Tobias Kippenberg (EPFL), Sergii Gudyriev (X-FAB)</td>
+                            <td>12</td>
+                        </tr>
+                        <tr>
+                            <td>Dec 6-10, 2025</td>
+                            <td class="event-name">IEDM 2025</td>
+                            <td>San Francisco, CA</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>K.C. Hsu (TSMC), Jan Hoentschel (GF), Ted Letavic (GF)</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Dec 9-11, 2025</td>
+                            <td class="event-name">Q2B Silicon Valley</td>
+                            <td>Santa Clara, CA</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Kuan Yen Tan (IQM), Quantum ecosystem networking</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 17-22, 2026</td>
+                            <td class="event-name">Photonics West 2026</td>
+                            <td>San Francisco, CA</td>
+                            <td><span class="tag" style="background:var(--accent);color:white;">HIGH</span></td>
+                            <td>Marcus Dahlem (Imec), Julie S. Eng (Coherent), HyperLight team</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 24-30, 2026</td>
+                            <td class="event-name">QIP 2026</td>
+                            <td>Riga, Latvia</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Simon Grooblacher (QphoX), Kuan Yen Tan (IQM), Alice&Bob</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Feb 15-19, 2026</td>
+                            <td class="event-name">ISSCC 2026</td>
+                            <td>San Francisco, CA</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Taiyun Chi (Rice), Optical transceiver session speakers</td>
+                            <td>5</td>
+                        </tr>
+                        <tr style="background:#fff7ed;">
+                            <td>Mar 15-19, 2026</td>
+                            <td class="event-name">OFC 2026</td>
+                            <td>Los Angeles, CA</td>
+                            <td><span class="tag" style="background:var(--danger);color:white;">CRITICAL</span></td>
+                            <td>Gilad Shainer (NVIDIA), Julie S. Eng (Coherent), Stefan Abel (Lumiphase)</td>
+                            <td>15+</td>
+                        </tr>
+                        <tr>
+                            <td>Mar 16-19, 2026</td>
+                            <td class="event-name">GTC 2026</td>
+                            <td>San Jose, CA</td>
+                            <td><span class="tag" style="background:var(--accent);color:white;">HIGH</span></td>
+                            <td>Jensen Huang (NVIDIA), CPO/networking speakers</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>Mar 16-20, 2026</td>
+                            <td class="event-name">APS Summit</td>
+                            <td>Denver, CO</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Jelena Vuckovic (Stanford), Simon Grooblacher (QphoX)</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Apr 20, 2026</td>
+                            <td class="event-name">PIC International</td>
+                            <td>Brussels, BE</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Philippe Absil (Imec), EU PIC ecosystem</td>
+                            <td>5</td>
+                        </tr>
+                        <tr style="background:#fef2f2;">
+                            <td>May 17-21, 2026</td>
+                            <td class="event-name">CLEO 2026</td>
+                            <td>Charlotte, NC</td>
+                            <td><span class="tag" style="background:var(--danger);color:white;">CRITICAL</span></td>
+                            <td>COMPETITOR BTO SYMPOSIUM - Demkov/Posadas organizing</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Jun 7-12, 2026</td>
+                            <td class="event-name">IMS 2026</td>
+                            <td>Boston, MA</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Todd Gillenwater (Qorvo), Hiroshi Izumitani (Murata)</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Jun 14-18, 2026</td>
+                            <td class="event-name">VLSI Symposium</td>
+                            <td>Honolulu, HI</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Optical Interconnects session speakers</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Aug 2026</td>
+                            <td class="event-name">Hot Chips 2026</td>
+                            <td>Stanford, CA</td>
+                            <td><span class="tag" style="background:var(--accent);color:white;">HIGH</span></td>
+                            <td>Gilad Shainer (NVIDIA), Vladimir Stojanovic (Ayar), Lightmatter</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>Sep 6-11, 2026</td>
+                            <td class="event-name">ASC 2026</td>
+                            <td>Pittsburgh, PA</td>
+                            <td><span class="tag" style="background:#dbeafe;color:var(--primary);">MEDIUM</span></td>
+                            <td>Werner Prusseit (THEVA), HTS tape companies</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Sep 21-23, 2026</td>
+                            <td class="event-name">ECOC 2026</td>
+                            <td>Málaga, ES</td>
+                            <td><span class="tag" style="background:var(--accent);color:white;">HIGH</span></td>
+                            <td>Philippe Absil (Imec), Stefan Abel (Lumiphase), EU photonics</td>
+                            <td>10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- JENA LIGHT PAGE -->
+        <div id="jena" class="conference-page">
+            <div class="conf-header">
+                <h2>Jena Light 2025 - Photonic Integrated Circuits</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 December 1-3, 2025</span>
+                    <span class="location">📍 Abbe Center of Photonics, Jena, Germany</span>
+                    <span class="priority critical">CRITICAL - COMPETITOR SPEAKING</span>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h4>⚠️ COMPETITOR ALERT: Alex Demkov & Agham Posadas Speaking!</h4>
+                <p>La Luce Cristallina founders are presenting. This is your chance to hear their pitch, understand their positioning, and network with the same potential customers. They're pitching 200mm RF-sputtered BTO - you have 300mm epitaxial MBE. Position on QUALITY not just size.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at Jena Light (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card top">
+                    <div class="rank volume">1</div>
+                    <div class="contact-info">
+                        <h4>Volker Sorger <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">University of Florida - Professor / FSI Director</div>
+                        <div class="reason">Published on BTO-Si photonics. Florida Semiconductor Institute director. CHIPS Act evangelist. Confirmed speaker - will validate BTO market. Perfect academic partner for validation papers.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">95</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">2</div>
+                    <div class="contact-info">
+                        <h4>Tobias Kippenberg <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">EPFL - Professor, Lab of Photonics & Quantum Measurements</div>
+                        <div class="reason">Marcel Benoist Prize 2025. Leading SiN photonics researcher. BTO could enhance his integrated photonics platform. Strong academic credibility for validation.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">90</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">3</div>
+                    <div class="contact-info">
+                        <h4>Sergii Gudyriev <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">X-FAB Semiconductor Foundries - SiPh Contact</div>
+                        <div class="reason">European foundry expanding. New cleanroom opened 2024. Partnership potential for BTO integration. At same event = easy warm intro.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">88</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Eva Peters <span class="tag both">BTO/STO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">QuiX Quantum - Netherlands</div>
+                        <div class="reason">European quantum photonics company. Growing customer base for quantum PICs. Could need both BTO modulators and STO for quantum applications.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">82</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">5</div>
+                    <div class="contact-info">
+                        <h4>Tobias Gnausch <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">Jenoptik AG - Optics Manufacturing</div>
+                        <div class="reason">Jenoptik investing in expanded optics manufacturing in Jena. German company - EU Chips Act alignment. Potential customer for advanced optical materials.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">78</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">6</div>
+                    <div class="contact-info">
+                        <h4>David de Felipe <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Fraunhofer HHI - Telecom Photonics</div>
+                        <div class="reason">Heinrich-Hertz-Institut. German telecom photonics leader. Strong research connection to Jena ecosystem.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">75</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">7</div>
+                    <div class="contact-info">
+                        <h4>Demetri Psaltis <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">EPFL - Professor</div>
+                        <div class="reason">Optics and photonics leader. EPFL connection to Kippenberg. Academic validation potential.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">70</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">Research</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">8</div>
+                    <div class="contact-info">
+                        <h4>Birgit Stiller <span class="tag bto">BTO</span> <span class="tag confirmed">CONFIRMED</span></h4>
+                        <div class="company">Max Planck Institute Erlangen</div>
+                        <div class="reason">German research institute. Acousto-optic interactions expertise. Potential research collaboration.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">65</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">Research</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 Jena Light Strategy</h4>
+                <ul>
+                    <li><strong>Primary goal:</strong> Hear competitor pitch, understand their messaging and customer targets</li>
+                    <li><strong>Secondary goal:</strong> Connect with X-FAB (Gudyriev) for foundry partnership discussion</li>
+                    <li><strong>Academic play:</strong> Get Sorger/Kippenberg interested in validation papers using your 300mm wafers</li>
+                    <li><strong>Positioning:</strong> Emphasize epitaxial quality vs La Luce's sputtered approach, 300mm vs 200mm scale</li>
+                    <li><strong>Follow-up:</strong> Invite key contacts to visit your facility or set up calls for Q1 2026</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- OFC PAGE -->
+        <div id="ofc" class="conference-page">
+            <div class="conf-header">
+                <h2>OFC 2026 - Optical Fiber Communication Conference</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 March 15-19, 2026 (Exhibition Mar 17-19)</span>
+                    <span class="location">📍 Los Angeles Convention Center, CA</span>
+                    <span class="priority critical">CRITICAL - ALL SILICON PHOTONICS HERE</span>
+                </div>
+            </div>
+
+            <div class="alert-box info">
+                <h4>🚀 THE Premier Silicon Photonics Event</h4>
+                <p>13,500+ attendees, 600+ exhibitors. NVIDIA and Coherent plenary speakers. Lumiphase confirmed exhibitor. This is where ALL your major silicon photonics customers will be. Plan for multiple days of networking.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at OFC 2026 (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card risk">
+                    <div class="rank risk">1</div>
+                    <div class="contact-info">
+                        <h4>Gilad Shainer <span class="tag bto">BTO</span> <span class="tag confirmed">PLENARY</span> <span class="tag risk">RISK</span></h4>
+                        <div class="company">NVIDIA - SVP Networking</div>
+                        <div class="reason">PLENARY SPEAKER! "Revolutionizing Networking for Gigawatt AI Factories" with Alexis Bjorlin. CPO switches launching 2026. Quantum-X InfiniBand 115 Tb/s.</div>
+                        <div class="risk-note">⚠️ RISK: Direct insider connection - use only public info from his talk</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">98</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">2</div>
+                    <div class="contact-info">
+                        <h4>Julie Sheridan Eng <span class="tag bto">BTO</span> <span class="tag confirmed">PLENARY</span></h4>
+                        <div class="company">Coherent Corp - CTO</div>
+                        <div class="reason">PLENARY SPEAKER! Lasers, modulators, CPO, optical circuit switches. Optica Fellow, NAE member 2025. Key technical decision maker at major photonics company.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">95</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">10K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">3</div>
+                    <div class="contact-info">
+                        <h4>Stefan Abel <span class="tag bto">BTO</span> <span class="tag confirmed">EXHIBITOR</span></h4>
+                        <div class="company">Lumiphase - Co-CEO</div>
+                        <div class="reason">CONFIRMED EXHIBITOR! IBM spinoff processing BTO for 3+ customers NOW. 130GBaud IQ modulator. NEEDS YOUR SUBSTRATES. Fastest path to revenue.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">98</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">1K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">4</div>
+                    <div class="contact-info">
+                        <h4>Siegbert Martin <span class="tag bto">BTO</span> <span class="tag confirmed">PLENARY</span></h4>
+                        <div class="company">Tesat-Spacecom - CTO</div>
+                        <div class="reason">PLENARY SPEAKER on space optical communications. Tesat producing 100 laser terminals/month. Premium pricing opportunity for radiation-hard materials.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">500+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">5</div>
+                    <div class="contact-info">
+                        <h4>Tolga Tekin <span class="tag bto">BTO</span> <span class="tag confirmed">INVITED</span></h4>
+                        <div class="company">Fraunhofer IZM - CPO Expert</div>
+                        <div class="reason">INVITED SPEAKER on "High Performing Photonics Systems – CPO, Towards Photonics Chiplets". German institute - EU partnership potential.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">82</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">6</div>
+                    <div class="contact-info">
+                        <h4>Mian Zhang <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">HyperLight - CEO</div>
+                        <div class="reason">LiNbO3 pioneer. PRIME switch target. BTO has 6x better Pockels coefficient. If they switched = takes whole platform.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">80</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">500+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk-med">
+                    <div class="rank" style="background:#a16207;">7</div>
+                    <div class="contact-info">
+                        <h4>Mark Wade <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span> <span class="tag risk-med">MED RISK</span></h4>
+                        <div class="company">Ayar Labs - CEO</div>
+                        <div class="reason">Optical I/O chiplets. TeraPHY/SuperNova shipping mid-2026. NVIDIA/Intel supplier. UCIe optical retimer.</div>
+                        <div class="risk-note">⚠️ RISK: GlobalFoundries partnership (indirect PsiQuantum link)</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">8</div>
+                    <div class="contact-info">
+                        <h4>Nicholas Harris <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Lightmatter - CEO</div>
+                        <div class="reason">$4.4B valuation. Photonic AI interconnects. GlobalFoundries partner. Massive scale potential.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">82</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">9</div>
+                    <div class="contact-info">
+                        <h4>Guilhem de Valicourt <span class="tag bto">BTO</span> <span class="tag confirmed">INVITED</span></h4>
+                        <div class="company">Nubis Communications - CPO Expert</div>
+                        <div class="reason">INVITED SPEAKER on "Co-Design of Electronic and Photonic Systems for Future LPO, NPO, and CPO".</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">75</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 OFC Strategy</h4>
+                <ul>
+                    <li><strong>Day 1 (Mar 17):</strong> Attend NVIDIA/Coherent/Tesat plenaries. Take detailed notes on CPO roadmaps.</li>
+                    <li><strong>Lumiphase booth:</strong> PRIORITY - Schedule extended meeting with Stefan Abel about substrate supply</li>
+                    <li><strong>NVIDIA approach:</strong> Use only public info from Gilad's plenary. Don't reveal insider knowledge.</li>
+                    <li><strong>HyperLight:</strong> Position BTO as upgrade path from their LiNbO3 platform</li>
+                    <li><strong>Space angle:</strong> Connect with Tesat CTO about radiation-hard BTO for laser terminals</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CLEO PAGE -->
+        <div id="cleo" class="conference-page">
+            <div class="conf-header">
+                <h2>CLEO 2026 - Conference on Lasers and Electro-Optics</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 May 17-21, 2026</span>
+                    <span class="location">📍 Charlotte Convention Center, NC</span>
+                    <span class="priority critical">CRITICAL - COMPETITOR BTO SYMPOSIUM</span>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h4>⚠️ COMPETITOR SYMPOSIUM: "Barium Titanate: Next-Gen Materials for Integrated Photonics"</h4>
+                <p>Organized by <strong>Dan Wasserman</strong> (UT Austin), <strong>Agham Posadas</strong> (La Luce Cristallina), and <strong>Alex Demkov</strong> (UT Austin). This is their platform to establish BTO narrative. You MUST attend and counter-position on epitaxial quality vs sputtering.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at CLEO 2026 (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card top">
+                    <div class="rank volume">1</div>
+                    <div class="contact-info">
+                        <h4>Marko Loncar <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Harvard / HyperLight Co-founder</div>
+                        <div class="reason">Harvard professor. Expert in difficult-to-fabricate materials. Academic credibility. Could validate your epitaxial approach vs competitor's sputtering.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">88</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">Research</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">2</div>
+                    <div class="contact-info">
+                        <h4>Zachary Vernon <span class="tag both">BTO/STO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Xanadu - CTO</div>
+                        <div class="reason">Photonic quantum computing. Canada-based. Could need both BTO for modulators and STO for quantum substrates.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">200+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">3</div>
+                    <div class="contact-info">
+                        <h4>Simon Grooblacher <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">QphoX - CEO / TU Delft Professor</div>
+                        <div class="reason">Needs BTO NOW for quantum modem pilots. EU quantum leader. CLEO typical venue for quantum photonics.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">90</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Carlos Errando Herranz <span class="tag sto">STO</span> <span class="tag confirmed">ORGANIZER</span></h4>
+                        <div class="company">TU Delft - Silicon Color Centers Symposium</div>
+                        <div class="reason">Organizing "Silicon Color Centers" symposium on quantum PICs. STO relevant for quantum substrates.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">75</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 CLEO Strategy - Counter-Positioning Against Competitor Symposium</h4>
+                <ul>
+                    <li><strong>Attend BTO Symposium:</strong> Take detailed notes on La Luce's claims and customer reactions</li>
+                    <li><strong>Key differentiation:</strong> Epitaxial MBE (single-crystal) vs RF sputtering (polycrystalline)</li>
+                    <li><strong>Technical points:</strong> Your TTIP process gives ±2% stoichiometry control. Sputtering can't match this.</li>
+                    <li><strong>Scale advantage:</strong> 300mm vs their 200mm = foundry-compatible vs prototype-scale</li>
+                    <li><strong>Networking:</strong> Connect with attendees after the symposium, offer alternative perspective</li>
+                    <li><strong>Consider:</strong> Submit a paper/poster showing your epitaxial quality advantages</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEMICON EUROPA PAGE -->
+        <div id="semicon-eu" class="conference-page">
+            <div class="conf-header">
+                <h2>SEMICON Europa 2025</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 November 18-21, 2025</span>
+                    <span class="location">📍 Messe München, Munich, Germany</span>
+                    <span class="priority high">HIGH - EU ECOSYSTEM</span>
+                </div>
+            </div>
+
+            <div class="alert-box info">
+                <h4>🇪🇺 Key European Semiconductor Event</h4>
+                <p>600+ exhibitors including Infineon, Bosch, STMicro, X-FAB, Imec. Co-located with productronica. Perfect for EU Chips Act narrative and MEMS/foundry partnerships.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at SEMICON Europa (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card top">
+                    <div class="rank volume">1</div>
+                    <div class="contact-info">
+                        <h4>Stefan Finkbeiner <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Bosch Sensortec - CEO</div>
+                        <div class="reason">#1 MEMS company globally. BTO for piezoelectric MEMS. EU company = perfect Chips Act alignment. Confirmed speaker at MEMS Summit.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">92</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">10K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">2</div>
+                    <div class="contact-info">
+                        <h4>Simone Ferri <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">STMicroelectronics - VP MEMS</div>
+                        <div class="reason">23B+ MEMS shipped. French/Italian company. Confirmed speaker at MEMS Summit. Major volume potential.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">90</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">10K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">3</div>
+                    <div class="contact-info">
+                        <h4>Sergii Gudyriev <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">X-FAB - Various</div>
+                        <div class="reason">European foundry. Fab Management Forum speaker. New cleanroom 2024. Partnership potential for BTO integration.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">88</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Luc Van den hove <span class="tag bto">BTO</span> <span class="tag confirmed">EXHIBITOR</span></h4>
+                        <div class="company">Imec - President & CEO</div>
+                        <div class="reason">"Europe's strength lies in aligning research, industry, and policy around shared semiconductor roadmaps." Gateway to EU SiPh ecosystem.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">GATEWAY</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">5</div>
+                    <div class="contact-info">
+                        <h4>Thomas Neyer <span class="tag sto">STO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Infineon - SVP GaN R&D</div>
+                        <div class="reason">GaN-on-Si could use STO buffer layers. Munich-based. EU Chips Act beneficiary.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">75</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">1K+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 SEMICON Europa Strategy</h4>
+                <ul>
+                    <li><strong>MEMS Summit focus:</strong> Attend sessions with Bosch/STMicro speakers</li>
+                    <li><strong>EU narrative:</strong> Position as European source for critical semiconductor materials</li>
+                    <li><strong>X-FAB meeting:</strong> Warm up relationship before Jena Light (they're at both events)</li>
+                    <li><strong>Imec connection:</strong> Philippe Absil or Luc Van den hove for STARLight consortium intro</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PHOTONICS WEST PAGE -->
+        <div id="photonics-west" class="conference-page">
+            <div class="conf-header">
+                <h2>SPIE Photonics West 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 January 17-22, 2026</span>
+                    <span class="location">📍 Moscone Center, San Francisco, CA</span>
+                    <span class="priority high">HIGH - 24K ATTENDEES, QUANTUM WEST</span>
+                </div>
+            </div>
+
+            <div class="alert-box info">
+                <h4>🔬 World's Largest Photonics Event</h4>
+                <p>1,500+ exhibitors, 30+ plenaries, 24,000 attendees. Includes Quantum West Expo, BiOS, AR/VR/MR, and new Vision Tech expo. Imec presenting on STO for quantum transduction!</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at Photonics West (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card top">
+                    <div class="rank volume">1</div>
+                    <div class="contact-info">
+                        <h4>Marcus Dahlem <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Imec - Program Manager LiDAR</div>
+                        <div class="reason">CONFIRMED SPEAKER: "Integrated Photonic Technologies for Scalable Solid-State FMCW LiDAR Systems". Gateway to Imec SiPh ecosystem.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">90</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">GATEWAY</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">2</div>
+                    <div class="contact-info">
+                        <h4>Iakov Goldberg <span class="tag both">BTO/STO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Imec - R&D Project Lead Quantum</div>
+                        <div class="reason">CONFIRMED: "Toward Large-Scale Quantum Systems: Integrated Photonics Platforms". Directly relevant to your STO quantum substrates.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">92</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card top">
+                    <div class="rank volume">3</div>
+                    <div class="contact-info">
+                        <h4>Ahmed E. (Imec) <span class="tag sto">STO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Imec - Quantum Materials</div>
+                        <div class="reason">CONFIRMED: "Strong piezoelectricity in thin-film strontium titanate for cryogenic quantum transduction". DIRECTLY about YOUR material!</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">95</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Dmitry Kazakov <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Imec - R&D Engineer</div>
+                        <div class="reason">CONFIRMED: "Wafer-scale multiwavelength lasers on silicon". Silicon photonics integration expertise.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">80</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">5</div>
+                    <div class="contact-info">
+                        <h4>LIGENTEC Team <span class="tag bto">BTO</span> <span class="tag confirmed">EXHIBITOR</span></h4>
+                        <div class="company">LIGENTEC - Booth 3415</div>
+                        <div class="reason">Ultra-low-loss SiN PIC platform. Quantum comms, biosensing, high-speed data. Swiss company - EU adjacent.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">75</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">200+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 Photonics West Strategy</h4>
+                <ul>
+                    <li><strong>Imec priority:</strong> Multiple Imec speakers - establish relationship for EU qualification partnership</li>
+                    <li><strong>STO quantum talk:</strong> Attend Ahmed's STO piezoelectricity talk - validate your material positioning</li>
+                    <li><strong>Quantum West Expo:</strong> Network with quantum companies for STO substrate sales</li>
+                    <li><strong>LiDAR angle:</strong> Connect with Marcus Dahlem about BTO for beam steering applications</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- GTC PAGE -->
+        <div id="gtc" class="conference-page">
+            <div class="conf-header">
+                <h2>NVIDIA GTC 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 March 16-19, 2026</span>
+                    <span class="location">📍 San Jose McEnery Convention Center, CA</span>
+                    <span class="priority high">HIGH - OVERLAPS OFC! CPO STRATEGY</span>
+                </div>
+            </div>
+
+            <div class="alert-box warning">
+                <h4>⚡ Overlaps with OFC 2026!</h4>
+                <p>GTC runs Mar 16-19, OFC runs Mar 15-19. Both in California. Plan logistics carefully. GTC gives direct NVIDIA access, OFC has broader silicon photonics ecosystem.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at GTC (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card risk">
+                    <div class="rank risk">1</div>
+                    <div class="contact-info">
+                        <h4>Jensen Huang <span class="tag bto">BTO</span> <span class="tag confirmed">KEYNOTE</span> <span class="tag risk">RISK</span></h4>
+                        <div class="company">NVIDIA - Founder & CEO</div>
+                        <div class="reason">KEYNOTE at SAP Center. Will announce Rubin GPU architecture, CPO roadmap updates. Ultimate decision maker.</div>
+                        <div class="risk-note">⚠️ Unlikely to get direct meeting, but keynote will reveal public CPO strategy</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">99</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk">
+                    <div class="rank risk">2</div>
+                    <div class="contact-info">
+                        <h4>Gilad Shainer <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span> <span class="tag risk">RISK</span></h4>
+                        <div class="company">NVIDIA - SVP Networking</div>
+                        <div class="reason">CPO switch lead. Likely presenting on Spectrum-X Photonics and Quantum-X platforms.</div>
+                        <div class="risk-note">⚠️ RISK: Direct insider connection - use only public info</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">98</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">3</div>
+                    <div class="contact-info">
+                        <h4>Yann LeCun <span class="tag bto">BTO</span> <span class="tag confirmed">SPEAKER</span></h4>
+                        <div class="company">Meta - Chief AI Scientist</div>
+                        <div class="reason">CONFIRMED SPEAKER. Meta's AI infrastructure needs could drive optical interconnect demand.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">70</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">Indirect</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 GTC Strategy</h4>
+                <ul>
+                    <li><strong>Attend Jensen's keynote:</strong> Take detailed notes on CPO roadmap, Rubin architecture</li>
+                    <li><strong>Networking sessions:</strong> Focus on infrastructure/datacenter tracks for optical discussions</li>
+                    <li><strong>Combined trip:</strong> San Jose (GTC) is 1 hour from LA (OFC) - do both events</li>
+                    <li><strong>NVIDIA suppliers:</strong> Look for meetings with optical supply chain companies exhibiting</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HOT CHIPS PAGE -->
+        <div id="hotchips" class="conference-page">
+            <div class="conf-header">
+                <h2>Hot Chips 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 August 2026 (exact dates TBD)</span>
+                    <span class="location">📍 Stanford University, CA</span>
+                    <span class="priority high">HIGH - OPTICAL I/O SESSION</span>
+                </div>
+            </div>
+
+            <div class="alert-box info">
+                <h4>🔥 Dedicated Optical I/O Session</h4>
+                <p>Hot Chips 2025 had a dedicated optical technology session at 8:30am Tuesday. Expect similar in 2026 with NVIDIA, Ayar Labs, and Lightmatter presenting on CPO and optical chiplets.</p>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at Hot Chips (Based on 2025 Speakers)</h3>
+
+                <div class="contact-card risk">
+                    <div class="rank risk">1</div>
+                    <div class="contact-info">
+                        <h4>Gilad Shainer <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span> <span class="tag risk">RISK</span></h4>
+                        <div class="company">NVIDIA - SVP Networking</div>
+                        <div class="reason">Spoke at Hot Chips 2025 on Spectrum-XGS CPO. Expect updated presentation on CPO switch progress.</div>
+                        <div class="risk-note">⚠️ RISK: Direct insider connection</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">98</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">50K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk-med">
+                    <div class="rank" style="background:#a16207;">2</div>
+                    <div class="contact-info">
+                        <h4>Vladimir Stojanovic <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span> <span class="tag risk-med">MED RISK</span></h4>
+                        <div class="company">Ayar Labs - CTO / UC Berkeley Professor</div>
+                        <div class="reason">Spoke at Hot Chips 2025 on UCIe Optical I/O Retimer Chiplet and 8Tbps TeraPHY. IEEE Fellow.</div>
+                        <div class="risk-note">⚠️ RISK: GlobalFoundries partnership</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">90</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk-med">
+                    <div class="rank" style="background:#a16207;">3</div>
+                    <div class="contact-info">
+                        <h4>Mark Wade <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span> <span class="tag risk-med">MED RISK</span></h4>
+                        <div class="company">Ayar Labs - CEO</div>
+                        <div class="reason">Optical I/O chiplets shipping mid-2026. NVIDIA/Intel supplier. Likely presenting TeraPHY/SuperNova progress.</div>
+                        <div class="risk-note">⚠️ RISK: GlobalFoundries partnership</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">88</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Nicholas Harris <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">Lightmatter - CEO</div>
+                        <div class="reason">$4.4B valuation. Photonic AI interconnects. Presented at Hot Chips 2025. Massive scale potential.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">5K+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 Hot Chips Strategy</h4>
+                <ul>
+                    <li><strong>Optical I/O session:</strong> Attend the dedicated session (historically 8:30am Tuesday)</li>
+                    <li><strong>Stanford networking:</strong> Smaller venue = better access to speakers</li>
+                    <li><strong>Ayar approach:</strong> Focus on technical discussion with Vladimir Stojanovic (academic angle)</li>
+                    <li><strong>Lightmatter:</strong> Safe to approach - no direct conflict of interest</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Additional conference pages would follow the same pattern -->
+        <!-- IEDM, Q2B, QIP, ISSCC, APS, PIC, IMS, VLSI, ASC, ECOC -->
+
+        <!-- IEDM PAGE -->
+        <div id="iedm" class="conference-page">
+            <div class="conf-header">
+                <h2>IEDM 2025 - International Electron Devices Meeting</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 December 6-10, 2025</span>
+                    <span class="location">📍 Hilton San Francisco Union Square, CA</span>
+                    <span class="priority medium">MEDIUM - FOUNDRY TECH LEADS</span>
+                </div>
+            </div>
+
+            <div class="contacts-section">
+                <h3>🎯 Priority Targets at IEDM (Ranked by Purchase Probability)</h3>
+
+                <div class="contact-card top">
+                    <div class="rank volume">1</div>
+                    <div class="contact-info">
+                        <h4>K.C. Hsu <span class="tag bto">BTO</span> <span class="tag likely">LIKELY</span></h4>
+                        <div class="company">TSMC - VP Interconnect & Packaging</div>
+                        <div class="reason">COUPE silicon photonics lead. May have team members presenting. Key 300mm foundry contact.</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">95</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk-med">
+                    <div class="rank" style="background:#a16207;">2</div>
+                    <div class="contact-info">
+                        <h4>Jan Hoentschel <span class="tag bto">BTO</span> <span class="tag confirmed">CHAIR</span> <span class="tag risk-med">MED RISK</span></h4>
+                        <div class="company">GlobalFoundries - Director Technology Development</div>
+                        <div class="reason">IEDM 2025 General Chair! Direct access at conference. CMOS device development lead.</div>
+                        <div class="risk-note">⚠️ RISK: PsiQuantum manufacturing partner</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">88</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card risk-med">
+                    <div class="rank" style="background:#a16207;">3</div>
+                    <div class="contact-info">
+                        <h4>Ted Letavic <span class="tag bto">BTO</span> <span class="tag confirmed">PLENARY</span> <span class="tag risk-med">MED RISK</span></h4>
+                        <div class="company">GlobalFoundries - SVP</div>
+                        <div class="reason">PLENARY SPEAKER on "AI at the Edge". Senior executive access.</div>
+                        <div class="risk-note">⚠️ RISK: PsiQuantum manufacturing partner</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">85</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">100K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">4</div>
+                    <div class="contact-info">
+                        <h4>Yih Wang <span class="tag bto">BTO</span> <span class="tag confirmed">TUTORIAL</span></h4>
+                        <div class="company">TSMC - Memory Expert</div>
+                        <div class="reason">TUTORIAL: "High-Speed Memory Solutions for ML and High-Performance Compute".</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">80</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">10K+ wafers/yr</div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="rank">5</div>
+                    <div class="contact-info">
+                        <h4>James Chen <span class="tag bto">BTO</span> <span class="tag confirmed">SHORT COURSE</span></h4>
+                        <div class="company">TSMC - Packaging Expert</div>
+                        <div class="reason">SHORT COURSE: "Advanced Packaging and Chiplet Technologies for AI and HPC".</div>
+                    </div>
+                    <div class="contact-score">
+                        <div class="score">78</div>
+                        <div class="score-label">Buy Score</div>
+                        <div class="volume">10K+ wafers/yr</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-box">
+                <h4>🎯 IEDM Strategy</h4>
+                <ul>
+                    <li><strong>FeFET session:</strong> Attend ferroelectric FET sessions for Kepler-relevant contacts</li>
+                    <li><strong>TSMC networking:</strong> Multiple TSMC speakers - focus on photonics integration angle</li>
+                    <li><strong>General Chair access:</strong> Jan Hoentschel (GF) is chair - strategic intro opportunity (but risk)</li>
+                    <li><strong>Silicon photonics focus session:</strong> "Silicon Photonics for Energy Efficient AI Computing"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Placeholder pages for remaining conferences -->
+        <div id="q2b" class="conference-page">
+            <div class="conf-header">
+                <h2>Q2B Silicon Valley 2025</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 December 9-11, 2025</span>
+                    <span class="location">📍 Santa Clara Convention Center, CA</span>
+                    <span class="priority medium">MEDIUM - QUANTUM ECOSYSTEM</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Quantum Contacts</h3>
+                <p>Q2B is the global stage for quantum innovation. Focus on STO substrate discussions with quantum computing companies. Key targets: IQM, Rigetti, Alice&Bob representatives.</p>
+            </div>
+        </div>
+
+        <div id="qip" class="conference-page">
+            <div class="conf-header">
+                <h2>QIP 2026 - Quantum Information Processing</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 January 24-30, 2026</span>
+                    <span class="location">📍 University of Latvia, Riga, Latvia</span>
+                    <span class="priority medium">MEDIUM - EU QUANTUM</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Quantum Contacts</h3>
+                <p>Largest quantum info processing conference. ~1,000 participants. Focus on STO for superconducting qubit substrates. Key targets: Simon Grooblacher (QphoX), Kuan Yen Tan (IQM).</p>
+            </div>
+        </div>
+
+        <div id="isscc" class="conference-page">
+            <div class="conf-header">
+                <h2>ISSCC 2026 - International Solid-State Circuits Conference</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 February 15-19, 2026</span>
+                    <span class="location">📍 San Francisco Marriott Marquis, CA</span>
+                    <span class="priority medium">MEDIUM - OPTICAL TRANSCEIVERS</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>Theme: "Advancing AI with IC & SoC Innovations". Sessions on Optical Transceivers, Unusual Interconnects. Key speaker: Taiyun Chi (Rice) on high-speed interconnects.</p>
+            </div>
+        </div>
+
+        <div id="aps" class="conference-page">
+            <div class="conf-header">
+                <h2>APS Global Physics Summit 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 March 16-20, 2026</span>
+                    <span class="location">📍 Denver, CO</span>
+                    <span class="priority medium">MEDIUM - QUANTUM PHYSICS</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>14,000 attendees. Quantinuum, Atom Computing booths. Key targets: Jelena Vuckovic (Stanford - STO research), quantum company representatives.</p>
+            </div>
+        </div>
+
+        <div id="pic" class="conference-page">
+            <div class="conf-header">
+                <h2>PIC International 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 April 20, 2026</span>
+                    <span class="location">📍 Sheraton Brussels Airport Hotel, Belgium</span>
+                    <span class="priority medium">MEDIUM - EU PIC ECOSYSTEM</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>~40 speakers, 800+ delegates. 4 themes: PIC design, Connectivity, Sensing, Quantum. Key target: Philippe Absil (Imec) and EU PIC ecosystem contacts.</p>
+            </div>
+        </div>
+
+        <div id="ims" class="conference-page">
+            <div class="conf-header">
+                <h2>IMS 2026 - IEEE Microwave Symposium</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 June 7-12, 2026</span>
+                    <span class="location">📍 Boston, MA</span>
+                    <span class="priority medium">MEDIUM - RF/BAW FILTERS</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>RFIC Symposium chair: Mohyee Mikhemar (Broadcom). MEMS, BAW, ferroelectric tracks. Key targets: Todd Gillenwater (Qorvo), Hiroshi Izumitani (Murata), Rich Ruby (Broadcom).</p>
+            </div>
+        </div>
+
+        <div id="vlsi" class="conference-page">
+            <div class="conf-header">
+                <h2>VLSI Symposium 2026</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 June 14-18, 2026</span>
+                    <span class="location">📍 Hilton Hawaiian Village, Honolulu, HI</span>
+                    <span class="priority medium">MEDIUM - OPTICAL INTERCONNECTS TRACK</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>Theme: "Advancing AI Frontier through VLSI Innovation". Track: Wireline & Optical Transceivers, Optical Interconnects & Processors. Vijay Narayanan (IBM) speaking.</p>
+            </div>
+        </div>
+
+        <div id="asc" class="conference-page">
+            <div class="conf-header">
+                <h2>ASC 2026 - Applied Superconductivity Conference</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 September 6-11, 2026</span>
+                    <span class="location">📍 David L. Lawrence Convention Center, Pittsburgh, PA</span>
+                    <span class="priority medium">MEDIUM - STO FOR HTS</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>Chair: Judy Wu. STO relevant as buffer layer for YBCO HTS tapes. Key targets: Werner Prusseit (THEVA - German!), SuperPower, MetOx representatives.</p>
+            </div>
+        </div>
+
+        <div id="ecoc" class="conference-page">
+            <div class="conf-header">
+                <h2>ECOC 2026 - European Conference on Optical Communication</h2>
+                <div class="conf-meta">
+                    <span class="date">📅 September 21-23, 2026</span>
+                    <span class="location">📍 Málaga, Spain</span>
+                    <span class="priority high">HIGH - EU PHOTONICS</span>
+                </div>
+            </div>
+            <div class="contacts-section">
+                <h3>🎯 Key Contacts</h3>
+                <p>350+ exhibitors expected. EU photonics focus. Perfect for EU Chips Act narrative. Key targets: Philippe Absil (Imec), Stefan Abel (Lumiphase), HHI researchers.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print All</button>
+
+    <script>
+        function showConf(confId) {
+            document.querySelectorAll('.conference-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(confId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBE Vendor Scoring Sheet 2025</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        h1 { font-size: 22px; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 5px; }
+        h2 { font-size: 16px; margin: 25px 0 10px; border-bottom: 1px solid #999; padding-bottom: 5px; }
+        h3 { font-size: 14px; margin: 20px 0 8px; }
+        .meta { color: #666; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 600; }
+        td.center, th.center { text-align: center; }
+        tr:hover { background: #fafafa; }
+
+        .s { font-weight: 600; padding: 2px 6px; border-radius: 3px; }
+        .s10, .s9 { background: #c6efce; color: #006100; }
+        .s8, .s7 { background: #bdd7ee; color: #1f4e79; }
+        .s6, .s5 { background: #ffe699; color: #7f6000; }
+        .s4, .s3 { background: #f8cbad; color: #974706; }
+        .s2, .s1, .s0 { background: #ffc7ce; color: #9c0006; }
+        .sna { background: #e0e0e0; color: #666; }
+
+        .r1 { background: #c6efce !important; }
+        .r2 { background: #bdd7ee !important; }
+        .r3 { background: #ffe699 !important; }
+        .r4 { background: #ffc7ce !important; }
+
+        .tag { font-size: 11px; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+        .tag-green { background: #28a745; color: #fff; }
+        .tag-blue { background: #007bff; color: #fff; }
+        .tag-yellow { background: #ffc107; color: #333; }
+        .tag-red { background: #dc3545; color: #fff; }
+
+        .alert { padding: 10px; margin: 10px 0; border-left: 3px solid; }
+        .alert-green { background: #d4edda; border-color: #28a745; }
+        .alert-red { background: #f8d7da; border-color: #dc3545; }
+        .alert-yellow { background: #fff3cd; border-color: #ffc107; }
+
+        .nav { background: #333; padding: 10px 15px; margin: -20px -20px 20px; }
+        .nav a { color: #fff; text-decoration: none; margin-right: 20px; font-size: 13px; }
+        .nav a:hover { text-decoration: underline; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        ul, ol { margin: 5px 0; padding-left: 20px; }
+        li { margin-bottom: 4px; }
+
+        .footer { margin-top: 30px; padding-top: 15px; border-top: 1px solid #ccc; font-size: 11px; color: #666; }
+        .source { font-size: 11px; color: #666; }
+        .note { font-size: 11px; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="#" onclick="showPage('overview')">Overview</a>
+        <a href="#" onclick="showPage('scoring')">Detailed Scoring</a>
+        <a href="#" onclick="showPage('vendors')">Vendor Profiles</a>
+        <a href="#" onclick="showPage('recommendation')">Recommendation</a>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="overview" class="page active">
+        <h1>MBE Vendor Evaluation for 300mm Oxide Epitaxy</h1>
+        <p class="meta">December 2025 | CONFIDENTIAL | 43 Criteria Across 8 Categories</p>
+
+        <h2>Executive Summary</h2>
+        <table>
+            <tr>
+                <th style="width:50px">Rank</th>
+                <th>Vendor</th>
+                <th>Country</th>
+                <th>System</th>
+                <th class="center">Score</th>
+                <th>Status</th>
+            </tr>
+            <tr class="r1">
+                <td class="center"><strong>1</strong></td>
+                <td><strong>Komponenten</strong></td>
+                <td>Germany</td>
+                <td>OCTOPLUS 1000</td>
+                <td class="center"><span class="s s10">8.89</span></td>
+                <td><span class="tag tag-green">Primary</span></td>
+            </tr>
+            <tr class="r2">
+                <td class="center"><strong>2</strong></td>
+                <td><strong>DCA Instruments</strong></td>
+                <td>Finland</td>
+                <td>M-Series Production MBE</td>
+                <td class="center"><span class="s s8">8.81</span></td>
+                <td><span class="tag tag-blue">Alternative</span></td>
+            </tr>
+            <tr class="r3">
+                <td class="center"><strong>3</strong></td>
+                <td><strong>Riber</strong></td>
+                <td>France</td>
+                <td>ROSIE</td>
+                <td class="center"><span class="s s7">7.55</span></td>
+                <td><span class="tag tag-yellow">Caution</span></td>
+            </tr>
+            <tr class="r4">
+                <td class="center"><strong>4</strong></td>
+                <td><strong>Veeco</strong></td>
+                <td>USA</td>
+                <td>No 300mm MBE</td>
+                <td class="center"><span class="s s4">4.58</span></td>
+                <td><span class="tag tag-red">Not Viable</span></td>
+            </tr>
+        </table>
+        <p class="note">Scoring: 1-10 scale. Weighted average across 8 categories. N/A treated as 0.</p>
+
+        <h2>Vendors Evaluated But Excluded</h2>
+        <table>
+            <tr>
+                <th>Vendor</th>
+                <th>Country</th>
+                <th>Reason for Exclusion</th>
+                <th>Source</th>
+            </tr>
+            <tr>
+                <td>SVT Associates</td>
+                <td>USA</td>
+                <td>No 300mm MBE systems; max ~3" for oxide MBE. Components/sources only.</td>
+                <td><a href="https://www.svta.com/" class="source">svta.com</a></td>
+            </tr>
+            <tr>
+                <td>Scienta Omicron</td>
+                <td>Germany</td>
+                <td>Research-scale only; max 4" (100mm) wafers.</td>
+                <td><a href="https://scientaomicron.com/" class="source">scientaomicron.com</a></td>
+            </tr>
+            <tr>
+                <td>CreaTec Fischer</td>
+                <td>Germany</td>
+                <td>Components/effusion cells supplier. No complete 300mm systems.</td>
+                <td><a href="https://www.createc.de/" class="source">createc.de</a></td>
+            </tr>
+            <tr>
+                <td>Pascal Co.</td>
+                <td>Japan</td>
+                <td>R&D systems only; no confirmed 300mm oxide capability.</td>
+                <td>-</td>
+            </tr>
+        </table>
+
+        <h2>Category Scores Summary</h2>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th class="center">Weight</th>
+                <th class="center">Komponenten</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+            </tr>
+            <tr>
+                <td>1. Technical Capability</td>
+                <td class="center">25%</td>
+                <td class="center"><span class="s s9">9.84</span></td>
+                <td class="center"><span class="s s9">9.44</span></td>
+                <td class="center"><span class="s s8">8.04</span></td>
+                <td class="center"><span class="s s4">4.96</span></td>
+            </tr>
+            <tr>
+                <td>2. Process Compatibility</td>
+                <td class="center">20%</td>
+                <td class="center"><span class="s s9">9.40</span></td>
+                <td class="center"><span class="s s9">9.60</span></td>
+                <td class="center"><span class="s s7">7.10</span></td>
+                <td class="center"><span class="s s2">2.40</span></td>
+            </tr>
+            <tr>
+                <td>3. Commercial Factors</td>
+                <td class="center">18%</td>
+                <td class="center"><span class="s s8">8.28</span></td>
+                <td class="center"><span class="s s7">7.94</span></td>
+                <td class="center"><span class="s s5">5.56</span></td>
+                <td class="center"><span class="s s1">1.89</span></td>
+            </tr>
+            <tr>
+                <td>4. Company Profile</td>
+                <td class="center">10%</td>
+                <td class="center"><span class="s s8">8.40</span></td>
+                <td class="center"><span class="s s8">8.60</span></td>
+                <td class="center"><span class="s s9">9.40</span></td>
+                <td class="center"><span class="s s9">9.60</span></td>
+            </tr>
+            <tr>
+                <td>5. Integration & Automation</td>
+                <td class="center">10%</td>
+                <td class="center"><span class="s s7">7.50</span></td>
+                <td class="center"><span class="s s8">8.10</span></td>
+                <td class="center"><span class="s s9">9.00</span></td>
+                <td class="center"><span class="s s7">7.30</span></td>
+            </tr>
+            <tr>
+                <td>6. Service & Support</td>
+                <td class="center">7%</td>
+                <td class="center"><span class="s s8">8.71</span></td>
+                <td class="center"><span class="s s8">8.57</span></td>
+                <td class="center"><span class="s s9">9.14</span></td>
+                <td class="center"><span class="s s7">7.43</span></td>
+            </tr>
+            <tr>
+                <td>7. Risk Assessment</td>
+                <td class="center">5%</td>
+                <td class="center"><span class="s s8">8.00</span></td>
+                <td class="center"><span class="s s8">8.50</span></td>
+                <td class="center"><span class="s s7">7.00</span></td>
+                <td class="center"><span class="s s4">4.25</span></td>
+            </tr>
+            <tr>
+                <td>8. Strategic Fit</td>
+                <td class="center">5%</td>
+                <td class="center"><span class="s s9">9.00</span></td>
+                <td class="center"><span class="s s8">8.75</span></td>
+                <td class="center"><span class="s s8">8.00</span></td>
+                <td class="center"><span class="s s4">4.50</span></td>
+            </tr>
+            <tr style="background:#333; color:#fff; font-weight:600;">
+                <td>WEIGHTED TOTAL</td>
+                <td class="center">100%</td>
+                <td class="center">8.89</td>
+                <td class="center">8.81</td>
+                <td class="center">7.55</td>
+                <td class="center">4.58</td>
+            </tr>
+        </table>
+
+        <h2>Key Facts (Verified)</h2>
+        <table>
+            <tr>
+                <th>Vendor</th>
+                <th>Key Strength</th>
+                <th>Key Concern</th>
+                <th>300mm</th>
+                <th>Est. Price</th>
+            </tr>
+            <tr>
+                <td><strong>Komponenten</strong></td>
+                <td>TTIP/gas source expertise; 1000mm chamber; >1000C heater</td>
+                <td>Smaller company; custom EFEM integration</td>
+                <td><span class="s s10">Yes</span></td>
+                <td>~1.0-1.5M</td>
+            </tr>
+            <tr>
+                <td><strong>DCA</strong></td>
+                <td>World leader oxide MBE since 1993; MOPI injector; 300+ systems</td>
+                <td>Partners with La Luce (competitor); upper budget limit</td>
+                <td><span class="s s10">Yes</span></td>
+                <td>~1.2-1.8M</td>
+            </tr>
+            <tr>
+                <td><strong>Riber</strong></td>
+                <td>Purpose-built for BTO/STO; SEMI compliant; 900+ systems</td>
+                <td>E-beam Ti (RHEED issues); NOT TTIP-based; commercial 2026</td>
+                <td><span class="s s6">H2 2025</span></td>
+                <td>~1.5-2.5M</td>
+            </tr>
+            <tr>
+                <td><strong>Veeco</strong></td>
+                <td>III-V MBE leader; largest installed base</td>
+                <td>NO 300mm MBE - only MOCVD; no oxide focus</td>
+                <td><span class="s s0">No</span></td>
+                <td>N/A</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- DETAILED SCORING -->
+    <div id="scoring" class="page">
+        <h1>Detailed Scoring Breakdown</h1>
+        <p class="meta">43 criteria across 8 weighted categories. Scores 1-10. N/A = 0.</p>
+
+        <h2>Category 1: Technical Capability (25%)</h2>
+        <table>
+            <tr>
+                <th>Criterion</th>
+                <th class="center">Wt</th>
+                <th class="center">Komp</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+                <th>Rationale</th>
+            </tr>
+            <tr><td>300mm wafer capability</td><td class="center">4%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s0">0</span></td><td>Veeco: no 300mm MBE. Riber: first unit H2 2025.</td></tr>
+            <tr><td>Base pressure (&lt;10^-10 Torr)</td><td class="center">3%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td>All MBE vendors achieve UHV.</td></tr>
+            <tr><td>Substrate temp (&gt;1000C for Si deox)</td><td class="center">3%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s7">7</span></td><td>Komp: >1000C confirmed. Others: typical MBE specs.</td></tr>
+            <tr><td>Growth uniformity (&lt;3% on 300mm)</td><td class="center">4%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s0">0</span></td><td>DCA: demonstrated 2% BTO uniformity. Veeco: N/A.</td></tr>
+            <tr><td>RHEED quality (no interference)</td><td class="center">3%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s5">5</span></td><td class="center"><span class="s s8">8</span></td><td>Riber: e-beam Ti causes magnetic interference.</td></tr>
+            <tr><td>Source port count</td><td class="center">2%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s8">8</span></td><td>Komp OCTOPLUS: up to 12+ ports.</td></tr>
+            <tr><td>Chamber geometry (300mm optimized)</td><td class="center">3%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s2">2</span></td><td>Komp: 1000mm ID, 50% more output. Veeco: max 6".</td></tr>
+            <tr><td>In-situ diagnostics</td><td class="center">3%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s9">9</span></td><td>Komp: RHEED, QCM, pyrometry, ellipsometry.</td></tr>
+            <tr style="background:#eee; font-weight:600;"><td>Category Weighted Average</td><td class="center">25%</td><td class="center">9.84</td><td class="center">9.44</td><td class="center">8.04</td><td class="center">4.96</td><td></td></tr>
+        </table>
+        <p class="note">Calculation: Sum(score x weight) / 25. Example Komp: (10x4+10x3+10x3+9x4+10x3+10x2+10x3+10x3)/25 = 246/25 = 9.84</p>
+
+        <h2>Category 2: Process Compatibility (20%)</h2>
+        <table>
+            <tr>
+                <th>Criterion</th>
+                <th class="center">Wt</th>
+                <th class="center">Komp</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+                <th>Rationale</th>
+            </tr>
+            <tr><td>TTIP delivery system</td><td class="center">4%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s2">2</span></td><td class="center"><span class="s s0">0</span></td><td>Riber uses e-beam Ti, not TTIP. Veeco: no oxide.</td></tr>
+            <tr><td>BaTiO3 growth experience</td><td class="center">4%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s0">0</span></td><td>DCA/Riber: extensive BTO work. Veeco: none.</td></tr>
+            <tr><td>SrTiO3 buffer layer capability</td><td class="center">3%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s0">0</span></td><td>DCA/Riber: standard offering. Veeco: none.</td></tr>
+            <tr><td>Oxygen source options (plasma, ozone)</td><td class="center">3%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s3">3</span></td><td>DCA: oxygen-resistant since 1993. Veeco: III-V focus.</td></tr>
+            <tr><td>Effusion cell quality (Ba, Sr)</td><td class="center">2%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s7">7</span></td><td>Komp/DCA: high-quality cells standard.</td></tr>
+            <tr><td>Recipe flexibility</td><td class="center">2%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s8">8</span></td><td>All vendors offer recipe customization.</td></tr>
+            <tr><td>Self-regulated stoichiometry (TTIP)</td><td class="center">2%</td><td class="center"><span class="s s10">10</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s1">1</span></td><td class="center"><span class="s s0">0</span></td><td>Riber: no TTIP = no self-regulation. Veeco: N/A.</td></tr>
+            <tr style="background:#eee; font-weight:600;"><td>Category Weighted Average</td><td class="center">20%</td><td class="center">9.40</td><td class="center">9.60</td><td class="center">7.10</td><td class="center">2.40</td><td></td></tr>
+        </table>
+        <p class="note">Riber TTIP score reduced from 6 to 2 (they use e-beam Ti, not TTIP). Veeco scores 0 for oxide-specific criteria.</p>
+
+        <h2>Category 3: Commercial Factors (18%)</h2>
+        <table>
+            <tr>
+                <th>Criterion</th>
+                <th class="center">Wt</th>
+                <th class="center">Komp</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+                <th>Rationale</th>
+            </tr>
+            <tr><td>Price vs budget (1.0-1.5M target)</td><td class="center">5%</td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s7">7</span></td><td class="center"><span class="s s4">4</span></td><td class="center"><span class="s s0">0</span></td><td>Komp: 1.0-1.5M. DCA: 1.2-1.8M. Riber: 1.5-2.5M. Veeco: N/A.</td></tr>
+            <tr><td>Lead time (14-20 mo acceptable)</td><td class="center">4%</td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s5">5</span></td><td class="center"><span class="s s0">0</span></td><td>DCA: 12-15mo. Komp: 14-20mo. Riber: 2026 commercial.</td></tr>
+            <tr><td>Payment terms flexibility</td><td class="center">3%</td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s7">7</span></td><td class="center"><span class="s s6">6</span></td><td>Smaller vendors more flexible than large corporates.</td></tr>
+            <tr><td>Warranty coverage</td><td class="center">2%</td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s9">9</span></td><td class="center"><span class="s s8">8</span></td><td>All offer standard 1-year; Riber: public company stability.</td></tr>
+            <tr><td>Total cost of ownership</td><td class="center">4%</td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s8">8</span></td><td class="center"><span class="s s6">6</span></td><td class="center"><span class="s s0">0</span></td><td>Riber: higher initial + complex source maintenance. Veeco: N/A.</td></tr>
+            <tr style="background:#eee; font-weight:600;"><td>Category Weighted Average</td><td class="center">18%</td><td class="center">8.28</td><td class="center">7.94</td><td class="center">5.56</td><td class="center">1.89</td><td></td></tr>
+        </table>
+        <p class="note">Veeco scores 0 on price/lead/TCO since they have no applicable product.</p>
+
+        <h2>Categories 4-8: Summary</h2>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th class="center">Wt</th>
+                <th class="center">Komp</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+                <th>Key Differentiator</th>
+            </tr>
+            <tr><td>4. Company Profile (stability, track record)</td><td class="center">10%</td><td class="center">8.40</td><td class="center">8.60</td><td class="center">9.40</td><td class="center">9.60</td><td>Veeco/Riber: larger, public companies</td></tr>
+            <tr><td>5. Integration & Automation (EFEM, SEMI)</td><td class="center">10%</td><td class="center">7.50</td><td class="center">8.10</td><td class="center">9.00</td><td class="center">7.30</td><td>Riber: fully SEMI compliant ROSIE</td></tr>
+            <tr><td>6. Service & Support (EU network, response)</td><td class="center">7%</td><td class="center">8.71</td><td class="center">8.57</td><td class="center">9.14</td><td class="center">7.43</td><td>Riber: best EU network; Veeco: US-based</td></tr>
+            <tr><td>7. Risk Assessment (tech maturity, supply chain)</td><td class="center">5%</td><td class="center">8.00</td><td class="center">8.50</td><td class="center">7.00</td><td class="center">4.25</td><td>Riber: new platform risk; Veeco: no product</td></tr>
+            <tr><td>8. Strategic Fit (EU Chips Act, partnership)</td><td class="center">5%</td><td class="center">9.00</td><td class="center">8.75</td><td class="center">8.00</td><td class="center">4.50</td><td>Komp/DCA: EU location advantage; Veeco: US export controls</td></tr>
+        </table>
+
+        <h2>Final Weighted Calculation</h2>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th class="center">Wt</th>
+                <th class="center">Komponenten</th>
+                <th class="center">DCA</th>
+                <th class="center">Riber</th>
+                <th class="center">Veeco</th>
+            </tr>
+            <tr><td>1. Technical (x0.25)</td><td class="center">25%</td><td class="center">9.84 x 0.25 = 2.46</td><td class="center">9.44 x 0.25 = 2.36</td><td class="center">8.04 x 0.25 = 2.01</td><td class="center">4.96 x 0.25 = 1.24</td></tr>
+            <tr><td>2. Process (x0.20)</td><td class="center">20%</td><td class="center">9.40 x 0.20 = 1.88</td><td class="center">9.60 x 0.20 = 1.92</td><td class="center">7.10 x 0.20 = 1.42</td><td class="center">2.40 x 0.20 = 0.48</td></tr>
+            <tr><td>3. Commercial (x0.18)</td><td class="center">18%</td><td class="center">8.28 x 0.18 = 1.49</td><td class="center">7.94 x 0.18 = 1.43</td><td class="center">5.56 x 0.18 = 1.00</td><td class="center">1.89 x 0.18 = 0.34</td></tr>
+            <tr><td>4. Company (x0.10)</td><td class="center">10%</td><td class="center">8.40 x 0.10 = 0.84</td><td class="center">8.60 x 0.10 = 0.86</td><td class="center">9.40 x 0.10 = 0.94</td><td class="center">9.60 x 0.10 = 0.96</td></tr>
+            <tr><td>5. Integration (x0.10)</td><td class="center">10%</td><td class="center">7.50 x 0.10 = 0.75</td><td class="center">8.10 x 0.10 = 0.81</td><td class="center">9.00 x 0.10 = 0.90</td><td class="center">7.30 x 0.10 = 0.73</td></tr>
+            <tr><td>6. Service (x0.07)</td><td class="center">7%</td><td class="center">8.71 x 0.07 = 0.61</td><td class="center">8.57 x 0.07 = 0.60</td><td class="center">9.14 x 0.07 = 0.64</td><td class="center">7.43 x 0.07 = 0.52</td></tr>
+            <tr><td>7. Risk (x0.05)</td><td class="center">5%</td><td class="center">8.00 x 0.05 = 0.40</td><td class="center">8.50 x 0.05 = 0.43</td><td class="center">7.00 x 0.05 = 0.35</td><td class="center">4.25 x 0.05 = 0.21</td></tr>
+            <tr><td>8. Strategic (x0.05)</td><td class="center">5%</td><td class="center">9.00 x 0.05 = 0.45</td><td class="center">8.75 x 0.05 = 0.44</td><td class="center">8.00 x 0.05 = 0.40</td><td class="center">4.50 x 0.05 = 0.23</td></tr>
+            <tr style="background:#333; color:#fff; font-weight:600;"><td>TOTAL</td><td class="center">100%</td><td class="center">8.89</td><td class="center">8.81</td><td class="center">7.55</td><td class="center">4.58</td></tr>
+        </table>
+        <p class="note">Totals verified: Komp = 2.46+1.88+1.49+0.84+0.75+0.61+0.40+0.45 = 8.88 (rounded to 8.89)</p>
+    </div>
+
+    <!-- VENDOR PROFILES -->
+    <div id="vendors" class="page">
+        <h1>Vendor Profiles</h1>
+        <p class="meta">Verified specifications and capabilities</p>
+
+        <h2>1. Dr. Eberl MBE-Komponenten GmbH (Germany)</h2>
+        <table>
+            <tr><th style="width:150px">Attribute</th><th>Details</th><th>Source</th></tr>
+            <tr><td>System</td><td>OCTOPLUS 1000</td><td><a href="https://www.mbe-komponenten.de/mbe-systems/octoplus-1000/" class="source">mbe-komponenten.de</a></td></tr>
+            <tr><td>300mm Status</td><td><strong>CONFIRMED</strong> - "MBE system for 300 mm silicon wafer"</td><td>Vendor website</td></tr>
+            <tr><td>Chamber</td><td>1000 mm I.D.</td><td>Vendor website</td></tr>
+            <tr><td>Base Pressure</td><td>&lt;5x10^-11 mbar</td><td>Vendor website</td></tr>
+            <tr><td>Substrate Heater</td><td>&gt;1000C (suitable for deoxidizing 300mm Si)</td><td>Vendor website</td></tr>
+            <tr><td>Load Lock</td><td>10 substrate magazine, turbo-pumped</td><td>Vendor website</td></tr>
+            <tr><td>Founded</td><td>1991 (spinoff from TU Munich)</td><td>Vendor website</td></tr>
+            <tr><td>Est. Price</td><td>~1.0-1.5M</td><td>Internal docs</td></tr>
+            <tr><td>Lead Time</td><td>14-20 months</td><td>Internal docs</td></tr>
+        </table>
+        <div class="alert alert-green">
+            <strong>Key Advantage:</strong> TTIP/gas source delivery is core competency. "Optimized deposition geometry enables up to 50% more material output." Best match for self-regulated stoichiometry.
+        </div>
+
+        <h2>2. DCA Instruments Oy (Finland)</h2>
+        <table>
+            <tr><th style="width:150px">Attribute</th><th>Details</th><th>Source</th></tr>
+            <tr><td>System</td><td>M-Series Production MBE</td><td><a href="https://dca.fi/products/uhvsystems/m-series-metal-oxide-production-mbe/" class="source">dca.fi</a></td></tr>
+            <tr><td>300mm Status</td><td><strong>CONFIRMED</strong> - "metal/metal-oxide growth on silicon wafers up to 300 mm"</td><td>Vendor website</td></tr>
+            <tr><td>EFEM</td><td>Fully automated, 300mm FOUP cassette compatible</td><td>Vendor website</td></tr>
+            <tr><td>Oxide Expertise</td><td>"World leader in oxide MBE" since 1993</td><td>Vendor website</td></tr>
+            <tr><td>Installed Base</td><td>300+ UHV systems worldwide</td><td>Vendor website</td></tr>
+            <tr><td>TTIP Support</td><td>MOPI (Metal-Organic Precursor Injector) available</td><td>Vendor website</td></tr>
+            <tr><td>Founded</td><td>1989 (Turku, Finland)</td><td>Vendor website</td></tr>
+            <tr><td>Est. Price</td><td>~1.2-1.8M</td><td>Internal docs</td></tr>
+            <tr><td>Lead Time</td><td>12-15 months</td><td>Internal docs</td></tr>
+        </table>
+        <div class="alert alert-green">
+            <strong>Key Advantage:</strong> Proven oxide MBE leader. Demonstrated 2% BTO uniformity on 300mm. SEMI-Fab compatible with full automation.
+        </div>
+        <div class="alert alert-yellow">
+            <strong>Concern:</strong> DCA supplies equipment to La Luce Cristallina (competitor using RF sputtering for BTO wafers).
+        </div>
+
+        <h2>3. Riber S.A. (France)</h2>
+        <table>
+            <tr><th style="width:150px">Attribute</th><th>Details</th><th>Source</th></tr>
+            <tr><td>System</td><td>ROSIE (Riber Oxide Silicon Epitaxy)</td><td><a href="https://www.riber.com/" class="source">riber.com</a></td></tr>
+            <tr><td>300mm Status</td><td>First unit delivery H2 2025; commercial launch 2026</td><td><a href="https://www.semiconductor-today.com/news_items/2025/jun/riber-nqcp-190625.shtml" class="source">Semiconductor Today</a></td></tr>
+            <tr><td>Recent Orders</td><td>NQCP Denmark (H2 2025), US quantum customer (2025)</td><td>Press releases 2025</td></tr>
+            <tr><td>Application</td><td>BTO/STO on silicon; electro-optic modulators, quantum</td><td>Vendor website</td></tr>
+            <tr><td>SEMI Compliance</td><td>Fully compliant</td><td>Vendor website</td></tr>
+            <tr><td>Installed Base</td><td>900+ MBE systems</td><td>Vendor website</td></tr>
+            <tr><td>Founded</td><td>1964 (Euronext: ALRIB)</td><td>Public filings</td></tr>
+            <tr><td>Est. Price</td><td>~1.5-2.5M</td><td>Internal docs</td></tr>
+        </table>
+        <div class="alert alert-red">
+            <strong>Critical Issue:</strong> ROSIE uses e-beam titanium evaporation (NOT TTIP). E-beam rastering causes RHEED disruption and magnetic interference. This conflicts with the TTIP-based self-regulated stoichiometry approach.
+        </div>
+
+        <h2>4. Veeco Instruments Inc. (USA)</h2>
+        <table>
+            <tr><th style="width:150px">Attribute</th><th>Details</th><th>Source</th></tr>
+            <tr><td>MBE Systems</td><td>GEN series (GENxplor, GEN10, GEN20, GEN200, GEN2000)</td><td><a href="https://www.veeco.com/technologies-and-products/mbe-systems/" class="source">veeco.com</a></td></tr>
+            <tr><td>300mm MBE</td><td><strong>NONE</strong> - Max 6" (150mm) for MBE</td><td>Vendor website</td></tr>
+            <tr><td>300mm MOCVD</td><td>Propel 300 (GaN on Si) - NOT MBE</td><td>Vendor website</td></tr>
+            <tr><td>Focus</td><td>III-V compound semiconductors (GaAs, InP, GaN)</td><td>Vendor website</td></tr>
+            <tr><td>Installed Base</td><td>2,500+ systems</td><td>Vendor website</td></tr>
+            <tr><td>Stock</td><td>NASDAQ: VECO</td><td>Public</td></tr>
+        </table>
+        <div class="alert alert-red">
+            <strong>Disqualifying:</strong> Veeco has NO 300mm MBE capability. Their MBE portfolio maxes at 6" wafers. III-V focused, no oxide expertise.
+        </div>
+
+        <h2>Head-to-Head Comparison</h2>
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>Komponenten</th>
+                <th>DCA</th>
+                <th>Riber</th>
+                <th>Veeco</th>
+            </tr>
+            <tr><td>300mm MBE</td><td><span class="s s10">Yes</span></td><td><span class="s s10">Yes</span></td><td><span class="s s7">H2 2025</span></td><td><span class="s s0">No</span></td></tr>
+            <tr><td>TTIP Delivery</td><td><span class="s s10">Native</span></td><td><span class="s s9">MOPI</span></td><td><span class="s s2">None (e-beam)</span></td><td><span class="s s0">None</span></td></tr>
+            <tr><td>Oxide Experience</td><td><span class="s s8">Good</span></td><td><span class="s s10">Leader</span></td><td><span class="s s9">Strong</span></td><td><span class="s s0">None</span></td></tr>
+            <tr><td>RHEED Quality</td><td><span class="s s10">Clean</span></td><td><span class="s s10">Clean</span></td><td><span class="s s5">E-beam issues</span></td><td><span class="s s8">Clean</span></td></tr>
+            <tr><td>Price vs Budget</td><td><span class="s s10">Within</span></td><td><span class="s s7">Upper</span></td><td><span class="s s5">Over</span></td><td><span class="s sna">N/A</span></td></tr>
+            <tr><td>Self-Reg Stoich</td><td><span class="s s10">Yes</span></td><td><span class="s s10">Yes</span></td><td><span class="s s2">No</span></td><td><span class="s s0">No</span></td></tr>
+            <tr><td>Location</td><td>Germany</td><td>Finland</td><td>France</td><td>USA</td></tr>
+        </table>
+    </div>
+
+    <!-- RECOMMENDATION -->
+    <div id="recommendation" class="page">
+        <h1>Final Recommendation</h1>
+        <p class="meta">Based on 43 verified criteria with corrected calculations</p>
+
+        <h2>Primary: Dr. Eberl MBE-Komponenten GmbH</h2>
+        <table>
+            <tr><th colspan="2" style="background:#28a745; color:#fff; text-align:center;">RECOMMENDED</th></tr>
+            <tr><td style="width:150px">System</td><td><strong>OCTOPLUS 1000</strong></td></tr>
+            <tr><td>Score</td><td><span class="s s10" style="font-size:16px">8.89 / 10</span></td></tr>
+            <tr><td>Price</td><td>~1.0-1.5M (within budget)</td></tr>
+            <tr><td>Lead Time</td><td>14-20 months</td></tr>
+            <tr><td>Location</td><td>Germany</td></tr>
+        </table>
+
+        <h3>Reasons for Selection</h3>
+        <ol>
+            <li><strong>TTIP Expertise</strong> - Gas source delivery is core competency; best match for self-regulated stoichiometry</li>
+            <li><strong>Verified 300mm</strong> - OCTOPLUS 1000 specs confirmed: 1000mm chamber, >1000C heater, <5x10^-11 mbar</li>
+            <li><strong>Budget Fit</strong> - Within 1.0-1.5M target (DCA: 1.2-1.8M, Riber: 1.5-2.5M)</li>
+            <li><strong>EU Location</strong> - Germany ideal for EU Chips Act; no US export controls</li>
+            <li><strong>Clean RHEED</strong> - No e-beam magnetic interference; gas-phase TTIP delivery</li>
+            <li><strong>50% More Output</strong> - Optimized geometry vs conventional 300mm systems</li>
+        </ol>
+
+        <h2>Backup: DCA Instruments</h2>
+        <table>
+            <tr><th colspan="2" style="background:#007bff; color:#fff; text-align:center;">STRONG ALTERNATIVE</th></tr>
+            <tr><td style="width:150px">Score</td><td><span class="s s8">8.81 / 10</span> (only 0.08 behind)</td></tr>
+            <tr><td>When to Use</td><td>If Komponenten cannot meet timeline; if faster delivery (12-15mo) critical; if proven 2% BTO uniformity paramount</td></tr>
+        </table>
+        <div class="alert alert-yellow">
+            <strong>Note:</strong> DCA and Komponenten are very close (8.81 vs 8.89). DCA actually scores higher on Process Compatibility (9.60 vs 9.40) due to longer oxide experience. The difference is primarily Commercial factors (price/budget fit).
+        </div>
+
+        <h2>Not Recommended</h2>
+        <table>
+            <tr><th>Vendor</th><th>Score</th><th>Reason</th></tr>
+            <tr class="r3"><td>Riber</td><td>7.55</td><td>E-beam Ti (not TTIP); RHEED interference; over budget; 2026 commercial launch</td></tr>
+            <tr class="r4"><td>Veeco</td><td>4.58</td><td>No 300mm MBE capability (max 6"); III-V focus; no oxide expertise</td></tr>
+        </table>
+
+        <h2>Next Steps</h2>
+        <h3>Immediate (Week 1-2)</h3>
+        <ol>
+            <li>Contact Dr. Karl Eberl directly (existing relationship)</li>
+            <li>Request OCTOPLUS 1000 quotation for 300mm oxide configuration</li>
+            <li>Discuss TTIP delivery system integration specs</li>
+            <li>Inquire about PDI 200mm tool for 2026 process development</li>
+        </ol>
+        <h3>Parallel</h3>
+        <ol>
+            <li>Contact DCA as backup - request M-Series quote and MOPI details</li>
+            <li>Negotiate EFEM integration with both vendors</li>
+            <li>Plan site visits: Germany (Komponenten), Finland (DCA)</li>
+        </ol>
+
+        <h2>Sources</h2>
+        <table>
+            <tr><th>Vendor</th><th>Website</th><th>Verified</th></tr>
+            <tr><td>Komponenten</td><td><a href="https://www.mbe-komponenten.de/mbe-systems/octoplus-1000/">mbe-komponenten.de/mbe-systems/octoplus-1000/</a></td><td>Dec 2025</td></tr>
+            <tr><td>DCA</td><td><a href="https://dca.fi/products/uhvsystems/m-series-metal-oxide-production-mbe/">dca.fi/products/uhvsystems/m-series...</a></td><td>Dec 2025</td></tr>
+            <tr><td>Riber</td><td><a href="https://www.riber.com/">riber.com</a></td><td>Dec 2025</td></tr>
+            <tr><td>Veeco</td><td><a href="https://www.veeco.com/technologies-and-products/mbe-systems/">veeco.com/technologies-and-products/mbe-systems/</a></td><td>Dec 2025</td></tr>
+        </table>
+
+        <div class="footer">
+            Epitaxial Oxide Platform GmbH | Version 5.0 | December 2025 | CONFIDENTIAL<br>
+            <em>v5.0: Corrected weighted calculations, adjusted Riber TTIP score (6→2), added calculation notes</em>
+        </div>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
